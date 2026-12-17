@@ -167,23 +167,22 @@ svg.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-l
 .mid{display:flex;align-items:flex-end;justify-content:center;padding-bottom:10px;font:700 12px var(--font);color:#7d8899;transition:color .3s}
 .mid.on{color:var(--earn)}
 /* Earn: 58px pearl-steel 3D button, always active; it sits on the flat bar's top edge, ringed in the bar color.
-   Only the label color, the bob and the pulse ring mark that Earn is the open section. */
+   Its glow, bob and pulse ring run in every section; only the label turns orange while Earn is open. */
 .earn{position:absolute;left:50%;top:-25px;width:58px;height:58px;margin-left:-29px;border-radius:50%;overflow:hidden;display:grid;place-items:center;z-index:2;
   background:radial-gradient(circle at 36% 26%,#ffffff 0,#f1f4f9 26%,#d3dae5 60%,#a9b4c6 100%);
-  box-shadow:inset 0 -5px 0 rgba(72,84,106,.42),inset 0 4px 7px rgba(255,255,255,.9),0 0 0 1.5px rgba(255,255,255,.35),0 0 0 6px var(--bar),0 0 0 7.2px rgba(0,0,0,.8),0 10px 18px 4px rgba(0,0,0,.35);
-  transition:transform .45s cubic-bezier(.3,1.7,.5,1),box-shadow .3s}
-.earn.on{box-shadow:inset 0 -5px 0 rgba(72,84,106,.42),inset 0 4px 7px rgba(255,255,255,.9),0 0 0 1.5px rgba(255,255,255,.35),0 0 0 6px var(--bar),0 0 0 7.2px rgba(255,154,61,.55),0 10px 22px 6px rgba(255,140,50,.22)}
+  box-shadow:inset 0 -5px 0 rgba(72,84,106,.42),inset 0 4px 7px rgba(255,255,255,.9),0 0 0 1.5px rgba(255,255,255,.35),0 0 0 6px var(--bar),0 0 0 7.2px rgba(255,154,61,.55),0 10px 22px 6px rgba(255,140,50,.22);
+  transition:transform .45s cubic-bezier(.3,1.7,.5,1)}
 .earn:active{transform:translateY(2px) scale(.97)}
 .earn .gl{position:absolute;left:11px;right:11px;top:4px;height:17px;border-radius:50%;background:radial-gradient(ellipse at 50% 30%,rgba(255,255,255,.95),rgba(255,255,255,0) 70%)}
 .earn::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.6) 50%,transparent 62%);background-size:260% 100%;background-position:130% 0;animation:eshine 4.2s ease-in-out infinite}
 @keyframes eshine{0%,62%{background-position:130% 0}100%{background-position:-130% 0}}
 .earn svg{position:relative;width:42px;height:42px;filter:drop-shadow(0 2px 0 rgba(40,48,62,.35))}
-.earn.on svg{animation:bob 2.6s ease-in-out infinite}
+.earn svg{animation:bob 2.6s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-1.5px) rotate(-4deg)}}
 .ring{position:absolute;left:50%;top:-25px;width:58px;height:58px;margin-left:-29px;border-radius:50%;pointer-events:none;z-index:1}
-.earn.on+.ring{animation:ring 2.6s ease-out infinite}
+.earn+.ring{animation:ring 2.6s ease-out infinite}
 @keyframes ring{0%{box-shadow:0 0 0 7px rgba(255,154,61,.4)}70%,100%{box-shadow:0 0 0 19px rgba(255,154,61,0)}}
-@media (prefers-reduced-motion:reduce){.segs i.run,.segs i.next,.earn::after,.earn.on svg,.earn.on+.ring,.coin,.coin .f::after{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.segs i.run,.segs i.next,.earn::after,.earn svg,.earn+.ring,.coin,.coin .f::after{animation:none!important}}
 /* ---------- maintenance screen ---------- */
 .maint{display:none;position:absolute;inset:0;z-index:999;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px 28px;
   background:radial-gradient(420px 340px at 50% 42%,rgba(61,157,242,.16),transparent 65%),var(--bg)}
