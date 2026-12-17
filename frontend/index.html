@@ -184,7 +184,7 @@ svg.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-l
 
 /* wallet: "Assets" header + payout proof */
 .wl-hd{grid-column:1/-1;display:flex;flex-direction:column;align-items:center;gap:5px;margin:-2px 0 -2px;color:#dfe6ef;font:700 12.5px var(--font);letter-spacing:.02em}
-.wl-hd i{width:18px;height:2px;border-radius:1px;background:linear-gradient(90deg,#3d9df2,#ff4f8b)}
+.wl-hd i{width:18px;height:2px;border-radius:1px;background:#1f5fc4}
 .wl-proof{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:40px;margin-top:10px;border-radius:14px;overflow:hidden;color:#fff;font:700 14px var(--font);
   background:repeating-linear-gradient(115deg,rgba(255,255,255,.06) 0 1px,transparent 1px 13px),linear-gradient(90deg,rgba(61,157,242,.26),rgba(157,123,255,.22) 50%,rgba(255,79,139,.26));
   border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
@@ -246,7 +246,7 @@ svg.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-l
 
 /* ---------- tab bar ---------- */
 .nav{position:absolute;left:max(14px,env(safe-area-inset-left,0px));right:max(14px,env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));height:72px;z-index:20}
-.nav svg.bg{position:absolute;left:0;top:-50px;width:100%;height:122px;overflow:visible;filter:drop-shadow(0 16px 26px rgba(0,0,0,.5))}
+.nav svg.bg{position:absolute;left:0;top:-50px;width:100%;height:122px;overflow:visible;pointer-events:none;filter:drop-shadow(0 16px 26px rgba(0,0,0,.5))}
 .nav svg.bg path{fill:var(--bar);stroke:rgba(0,0,0,.8);stroke-width:1.2}
 .nav svg.bg path.hl{fill:none;stroke:rgba(255,255,255,.06);stroke-width:1}
 .tabs{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr 80px 1fr 1fr;padding:0 4px}
@@ -579,10 +579,15 @@ function go(k){if(k===cur)return;const prev=cur;cur=k;$('#scroll').dataset.v=k;b
   const dist=Math.abs(b.x-a.x),mw=Math.round((a.w+b.w)/2+Math.min(26,dist*.12)),ms=Math.max(.55,(a.s+b.s)/2),mx=(a.x+a.w/2+b.x+b.w/2)/2-mw/2;
   const anim=blob.animate([{transform:`translateX(${a.x}px) scale(${a.s})`,width:a.w+'px'},{transform:`translateX(${mx}px) scale(${ms},${.88*ms})`,width:mw+'px',offset:.5},{transform:`translateX(${b.x}px) scale(${b.s})`,width:b.w+'px'}],{duration:CAPSULE_MS,easing:'cubic-bezier(.6,0,.3,1)',fill:'forwards'});
   anim.onfinish=()=>{blob.style.width=b.w+'px';blob.style.transform=`translateX(${b.x}px) scale(${b.s})`;anim.cancel();if(k!=='earn'&&cur===k)bubble(b,colOf(k))};
-  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.dataset.v===k));$('#scroll').scrollTop=0;
+  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.dataset.v===k));$('#scroll').scrollTop=0;if(k==='wallet')fitWallet();
   if(k==='earn')Mascot.resume();else{Mascot.pause();document.getElementById('sky').replaceChildren()}}
 tabs.forEach(t=>t.addEventListener('click',()=>go(t.dataset.k)));earn.addEventListener('click',()=>go('earn'));
 addEventListener('resize',shape);shape();
+function fitWallet(){if(cur!=='wallet')return;const ic=$('#walletIcon'),pf=$('.wl-proof'),sc=$('#scroll'),vw=pf.closest('.view');
+  /* measured against the view itself so its slide-in animation doesn't skew the result */
+  const bottom=sc.getBoundingClientRect().top+vw.offsetTop-sc.scrollTop+pf.getBoundingClientRect().bottom-vw.getBoundingClientRect().top,target=nav.getBoundingClientRect().top-43;
+  const sz=Math.round(Math.max(58,Math.min(132,ic.offsetHeight+target-bottom)));ic.style.width=ic.style.height=sz+'px'}
+addEventListener('resize',fitWallet);
 document.fonts&&document.fonts.ready.then(shape);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)Mascot.pause();else if(cur==='earn')Mascot.resume()});
 render();Mascot.set('idle');
