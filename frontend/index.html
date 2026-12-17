@@ -208,7 +208,11 @@ svg.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-l
 .tk-cat .tile svg{width:24px;height:24px;stroke:var(--k);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:stroke .3s}
 .tk-cat .nm{padding:3px 10px;border-radius:11px;color:#c3ccd8;font:700 12.5px var(--font);transition:background .3s,color .3s}
 .tk-cat.on .tile{background:linear-gradient(180deg,var(--k),var(--k2));border-color:rgba(255,255,255,.28);transform:translateY(-2px);
-  box-shadow:0 8px 18px color-mix(in srgb,var(--k) 45%,transparent),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -3px 0 rgba(0,0,0,.15)}
+  box-shadow:0 3px 0 color-mix(in srgb,var(--k2) 65%,#000),0 8px 18px color-mix(in srgb,var(--k) 45%,transparent),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -3px 0 rgba(0,0,0,.15)}
+/* press: the selected tile sinks onto its edge like a 3D button; others shrink a little (class set from JS so quick taps show too) */
+.tk-cat.press .tile{transform:scale(.92);transition-duration:.08s}
+.tk-cat.on.press .tile{transform:translateY(1px);transition-duration:.08s;
+  box-shadow:0 0 0 color-mix(in srgb,var(--k2) 65%,#000),0 3px 8px color-mix(in srgb,var(--k) 35%,transparent),inset 0 1px 0 rgba(255,255,255,.35),inset 0 -2px 0 rgba(0,0,0,.15)}
 .tk-cat.on .tile svg{stroke:#fff}
 .tk-cat.on .nm{background:linear-gradient(180deg,var(--k),var(--k2));color:#fff}
 .tk-cat .badge{top:-6px;left:auto;right:-7px;border-color:#1c2430}
@@ -272,7 +276,7 @@ svg.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-l
 .tab .lb{font:600 11px var(--font);letter-spacing:-.01em;transition:color .3s .08s}
 .tab[data-k="friends"] .lb{font-size:10px;letter-spacing:-.02em} /* fits inside the 50px capsule */
 .tab.on .ic{color:#fff;transform:translateY(-1px) scale(1.06)}.tab.on .lb{color:#fff;text-shadow:0 1px 1px rgba(0,0,0,.2)}
-.tab:active .ic,.tk-cat:active .tile{transform:scale(.9);transition-duration:.1s} /* press feedback */
+.tab:active .ic{transform:scale(.9);transition-duration:.1s} /* press feedback */
 .badge{position:absolute;top:4px;left:calc(50% + 6px);min-width:18px;height:18px;border-radius:9px;background:#ff3b4a;color:#fff;font:700 11px var(--font);display:grid;place-items:center;padding:0 5px;border:2px solid var(--bar);z-index:2}
 .mid{position:relative;display:flex;align-items:flex-end;justify-content:center;padding-bottom:10px;font:700 12px var(--font);color:#7d8899;transition:color .3s}
 .mid.on{color:var(--earn);text-shadow:0 0 6px rgba(225,235,250,.6);padding-bottom:12px}
@@ -595,7 +599,10 @@ function tkRefresh(){let left=0;
     const b=document.querySelector(`.tk-cat[data-p="${pn.dataset.p}"] .badge`);b.textContent=all.length-done.length||''});
   $('#steVal').textContent=left.toLocaleString('en-US')}
 function tkShow(p){tkCats.forEach(c=>c.classList.toggle('on',c.dataset.p===p));tkPans.forEach(pn=>pn.hidden=pn.dataset.p!==p)}
-tkCats.forEach(c=>c.addEventListener('click',()=>tkShow(c.dataset.p)));
+tkCats.forEach(c=>{c.addEventListener('click',()=>tkShow(c.dataset.p));
+  /* hold the pressed look ≥120 ms so even a quick tap visibly sinks */
+  let t0=0;const up=()=>{if(!c.classList.contains('press'))return;setTimeout(()=>c.classList.remove('press'),Math.max(0,120-(performance.now()-t0)))};
+  c.addEventListener('pointerdown',()=>{t0=performance.now();c.classList.add('press')});['pointerup','pointercancel','pointerleave'].forEach(e=>c.addEventListener(e,up))});
 tkRefresh();
 
 /* ---------- Canvas 2D art (planet + moon), drawn at 3x+ for crisp edges ---------- */
