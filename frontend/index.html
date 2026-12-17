@@ -178,6 +178,7 @@ svg.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-l
 .sx-icon::before{content:"";position:absolute;inset:8px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--g) 32%,transparent),transparent 70%);filter:blur(8px)}
 .sx-icon>*{position:relative;width:100%;height:100%;object-fit:contain}
 .view[data-v="wallet"] .ne-h{margin:6px 0 12px}
+.view:not([data-v="wallet"]) .ne-h+.sx-icon{margin-top:-12px}
 .scroll[data-v="wallet"]{padding-bottom:118px}
 /* short phones: tighten the wallet so it still fits on one screen */
 @media (max-height:690px){.view[data-v="wallet"] .ne-h{margin:2px 0 8px}#walletIcon{width:58px;height:58px;margin-bottom:8px}.wl-acts{margin:10px 6px 8px}.wl-bal{padding-top:10px;padding-bottom:11px}}
