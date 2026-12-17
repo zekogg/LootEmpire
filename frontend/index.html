@@ -152,8 +152,13 @@ svg.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-l
 .nav svg.bg path.hl{fill:none;stroke:rgba(255,255,255,.06);stroke-width:1}
 .tabs{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr 80px 1fr 1fr;padding:0 4px}
 /* capsule hugs icon + label (width set per tab), 58px tall, kept ≥7px from the bar's rounded ends */
-.blob{position:absolute;left:0;top:7px;width:50px;height:58px;border-radius:29px;background-color:var(--bc,#9d7bff);box-shadow:0 6px 16px -6px var(--bc,#9d7bff);transition:background-color .35s,box-shadow .35s;transform:scale(0);pointer-events:none}
-.blob::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,rgba(255,255,255,.32),rgba(255,255,255,0) 50%,rgba(0,0,0,.12))}
+.blob{position:absolute;left:0;top:7px;width:50px;height:58px;border-radius:29px;background-color:var(--bc,#9d7bff);transition:background-color .25s,box-shadow .25s;transform:scale(0);pointer-events:none;
+  box-shadow:0 8px 18px -8px var(--bc,#9d7bff),0 0 0 1px rgba(0,0,0,.25),inset 0 0 0 1px rgba(255,255,255,.22),inset 0 2px 3px rgba(255,255,255,.3),inset 0 -4px 8px rgba(0,0,0,.18)}
+/* bubble look: soft top gloss + a small shine spot */
+.blob::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,rgba(255,255,255,.26),rgba(255,255,255,0) 46%,rgba(0,0,0,.12))}
+.blob::before{content:"";position:absolute;left:16%;top:7%;width:36%;height:20%;border-radius:50%;background:radial-gradient(ellipse at 50% 45%,rgba(255,255,255,.6),rgba(255,255,255,0) 70%);transform:rotate(-18deg);z-index:1}
+/* ring that pops out when the capsule lands */
+.bub{position:absolute;left:0;top:7px;height:58px;border-radius:29px;border:2px solid var(--bc,#9d7bff);pointer-events:none;opacity:0}
 .tab{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding-top:14px;color:#7d8899;z-index:1}
 .tab .ic{height:26px;display:grid;place-items:center;transition:color .3s .08s,transform .35s cubic-bezier(.3,1.6,.5,1)}
 .tab .lb{font:600 11px var(--font);letter-spacing:-.01em;transition:color .3s .08s}
@@ -360,6 +365,7 @@ act.addEventListener('click',()=>{
 
 /* ---------- tab bar ---------- */
 const nav=$('#nav'),blob=$('#blob'),tabs=[...document.querySelectorAll('.tab')],earn=$('#earn');let cur='earn';
+const CAPSULE_MS=300; /* capsule travel time between tabs, in ms */
 const INSET=7,CW=50; /* one capsule width for every tab (VIP size) */
 function shape(){const W=nav.clientWidth,cx=W/2,h=72,r=36;
   /* bump: arc r=40 centred on the Earn button (button centre y=4) */
@@ -373,13 +379,19 @@ function geo(k){const W=nav.clientWidth;if(k==='earn')return{x:W/2-CW/2,w:CW,s:0
   return{x:Math.max(INSET,Math.min(W-INSET-w,c-w/2)),w,s:1}}
 const colOf=k=>getComputedStyle(tabs.find(x=>x.dataset.k===k)).getPropertyValue('--c').trim();
 function place(){const g=geo(cur);blob.getAnimations().forEach(a=>a.cancel());blob.style.width=g.w+'px';blob.style.transform=`translateX(${g.x}px) scale(${g.s})`}
-function go(k){if(k===cur)return;const prev=cur;cur=k;
+/* landing: jelly wobble + a ring that pops out and fades */
+function bubble(b,col){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const T=(sx,sy)=>`translateX(${b.x}px) scale(${sx},${sy})`;
+  blob.animate([{transform:T(1,1)},{transform:T(1.13,.87),offset:.22},{transform:T(.94,1.07),offset:.5},{transform:T(1.03,.97),offset:.75},{transform:T(1,1)}],{duration:460,easing:'ease-out'});
+  const r=document.createElement('i');r.className='bub';r.style.cssText=`width:${b.w}px;--bc:${col}`;blob.after(r);
+  r.animate([{transform:`translateX(${b.x}px) scale(1)`,opacity:.75},{transform:`translateX(${b.x}px) scale(1.35,1.25)`,opacity:0}],{duration:480,easing:'cubic-bezier(.2,.7,.3,1)'}).onfinish=()=>r.remove()}
+function go(k){if(k===cur)return;const prev=cur;cur=k;blob.getAnimations().forEach(a=>a.cancel());
   tabs.forEach(t=>t.classList.toggle('on',t.dataset.k===k));earn.classList.toggle('on',k==='earn');$('#midlb').classList.toggle('on',k==='earn');
   const a=geo(prev),b=geo(k);if(prev==='earn'){a.w=b.w;a.x=nav.clientWidth/2-b.w/2}if(k==='earn'){b.w=a.w;b.x=nav.clientWidth/2-a.w/2}
   if(k!=='earn')blob.style.setProperty('--bc',colOf(k));
   const dist=Math.abs(b.x-a.x),mw=Math.round((a.w+b.w)/2+Math.min(26,dist*.12)),ms=Math.max(.55,(a.s+b.s)/2),mx=(a.x+a.w/2+b.x+b.w/2)/2-mw/2;
-  const anim=blob.animate([{transform:`translateX(${a.x}px) scale(${a.s})`,width:a.w+'px'},{transform:`translateX(${mx}px) scale(${ms},${.88*ms})`,width:mw+'px',offset:.5},{transform:`translateX(${b.x}px) scale(${b.s})`,width:b.w+'px'}],{duration:440,easing:'cubic-bezier(.6,0,.3,1)',fill:'forwards'});
-  anim.onfinish=()=>{blob.style.width=b.w+'px';blob.style.transform=`translateX(${b.x}px) scale(${b.s})`;anim.cancel()};
+  const anim=blob.animate([{transform:`translateX(${a.x}px) scale(${a.s})`,width:a.w+'px'},{transform:`translateX(${mx}px) scale(${ms},${.88*ms})`,width:mw+'px',offset:.5},{transform:`translateX(${b.x}px) scale(${b.s})`,width:b.w+'px'}],{duration:CAPSULE_MS,easing:'cubic-bezier(.6,0,.3,1)',fill:'forwards'});
+  anim.onfinish=()=>{blob.style.width=b.w+'px';blob.style.transform=`translateX(${b.x}px) scale(${b.s})`;anim.cancel();if(k!=='earn'&&cur===k)bubble(b,colOf(k))};
   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.dataset.v===k));$('#scroll').scrollTop=0;
   if(k==='earn')Mascot.resume();else{Mascot.pause();document.getElementById('sky').replaceChildren()}}
 tabs.forEach(t=>t.addEventListener('click',()=>go(t.dataset.k)));earn.addEventListener('click',()=>go('earn'));
