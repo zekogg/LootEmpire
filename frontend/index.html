@@ -166,12 +166,13 @@ svg.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-l
 .badge{position:absolute;top:4px;left:calc(50% + 6px);min-width:18px;height:18px;border-radius:9px;background:#ff3b4a;color:#fff;font:700 11px var(--font);display:grid;place-items:center;padding:0 5px;border:2px solid var(--bar);z-index:2}
 .mid{display:flex;align-items:flex-end;justify-content:center;padding-bottom:10px;font:700 12px var(--font);color:#7d8899;transition:color .3s}
 .mid.on{color:var(--earn)}
-/* Earn: 58px (was 78px) pearl-steel 3D button; bar bump is redrawn to match */
+/* Earn: 58px pearl-steel 3D button, always active; it sits on the flat bar's top edge, ringed in the bar color.
+   Only the label color, the bob and the pulse ring mark that Earn is the open section. */
 .earn{position:absolute;left:50%;top:-25px;width:58px;height:58px;margin-left:-29px;border-radius:50%;overflow:hidden;display:grid;place-items:center;z-index:2;
   background:radial-gradient(circle at 36% 26%,#ffffff 0,#f1f4f9 26%,#d3dae5 60%,#a9b4c6 100%);
-  box-shadow:inset 0 -5px 0 rgba(72,84,106,.42),inset 0 4px 7px rgba(255,255,255,.9),0 0 0 4px #3a4558,0 5px 0 4px #222a38,0 0 0 5.5px rgba(255,154,61,.5),0 12px 20px 3px rgba(255,140,50,.2);
-  transform:scale(.9) translateY(2px);filter:saturate(.6) brightness(.86);transition:transform .45s cubic-bezier(.3,1.7,.5,1),filter .3s}
-.earn.on{transform:none;filter:none}
+  box-shadow:inset 0 -5px 0 rgba(72,84,106,.42),inset 0 4px 7px rgba(255,255,255,.9),0 0 0 1.5px rgba(255,255,255,.35),0 0 0 6px var(--bar),0 0 0 7.2px rgba(0,0,0,.8),0 10px 18px 4px rgba(0,0,0,.35);
+  transition:transform .45s cubic-bezier(.3,1.7,.5,1),box-shadow .3s}
+.earn.on{box-shadow:inset 0 -5px 0 rgba(72,84,106,.42),inset 0 4px 7px rgba(255,255,255,.9),0 0 0 1.5px rgba(255,255,255,.35),0 0 0 6px var(--bar),0 0 0 7.2px rgba(255,154,61,.55),0 10px 22px 6px rgba(255,140,50,.22)}
 .earn:active{transform:translateY(2px) scale(.97)}
 .earn .gl{position:absolute;left:11px;right:11px;top:4px;height:17px;border-radius:50%;background:radial-gradient(ellipse at 50% 30%,rgba(255,255,255,.95),rgba(255,255,255,0) 70%)}
 .earn::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.6) 50%,transparent 62%);background-size:260% 100%;background-position:130% 0;animation:eshine 4.2s ease-in-out infinite}
@@ -181,7 +182,7 @@ svg.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-l
 @keyframes bob{50%{transform:translateY(-1.5px) rotate(-4deg)}}
 .ring{position:absolute;left:50%;top:-25px;width:58px;height:58px;margin-left:-29px;border-radius:50%;pointer-events:none;z-index:1}
 .earn.on+.ring{animation:ring 2.6s ease-out infinite}
-@keyframes ring{0%{box-shadow:0 0 0 5px rgba(255,154,61,.4)}70%,100%{box-shadow:0 0 0 17px rgba(255,154,61,0)}}
+@keyframes ring{0%{box-shadow:0 0 0 7px rgba(255,154,61,.4)}70%,100%{box-shadow:0 0 0 19px rgba(255,154,61,0)}}
 @media (prefers-reduced-motion:reduce){.segs i.run,.segs i.next,.earn::after,.earn.on svg,.earn.on+.ring,.coin,.coin .f::after{animation:none!important}}
 /* ---------- maintenance screen ---------- */
 .maint{display:none;position:absolute;inset:0;z-index:999;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px 28px;
@@ -368,11 +369,10 @@ const nav=$('#nav'),blob=$('#blob'),tabs=[...document.querySelectorAll('.tab')],
 const CAPSULE_MS=300; /* capsule travel time between tabs, in ms */
 const INSET=7,CW=50; /* one capsule width for every tab (VIP size) */
 function shape(){const W=nav.clientWidth,cx=W/2,h=72,r=36;
-  /* bump: arc r=40 centred on the Earn button (button centre y=4) */
-  const R=40,dx=Math.sqrt(R*R-100).toFixed(2),R2=R-1.2,dx2=Math.sqrt(R2*R2-(10-1.2)**2).toFixed(2);
-  const d=`M${r} 0H${cx-48}Q${cx-40.5} 0 ${cx-dx} -6A${R} ${R} 0 0 1 ${cx+ +dx} -6Q${cx+40.5} 0 ${cx+48} 0H${W-r}A${r} ${r} 0 0 1 ${W-r} ${h}H${r}A${r} ${r} 0 0 1 ${r} 0Z`;
+  /* flat bar (no bump): the Earn button sits on its top edge */
+  const d=`M${r} 0H${W-r}A${r} ${r} 0 0 1 ${W-r} ${h}H${r}A${r} ${r} 0 0 1 ${r} 0Z`;
   const svg=$('#navbg');svg.setAttribute('viewBox',`0 -50 ${W} 122`);$('#nb').setAttribute('d',d);
-  $('#nbh').setAttribute('d',`M${r} 1.2H${cx-48}Q${cx-40.5} 1.2 ${cx-dx2} -4.8A${R2} ${R2} 0 0 1 ${cx+ +dx2} -4.8Q${cx+40.5} 1.2 ${cx+48} 1.2H${W-r}`);place()}
+  $('#nbh').setAttribute('d',`M${r} 1.2H${W-r}`);place()}
 /* capsule geometry for tab k: width hugs icon+label, x clamped inside the bar */
 function geo(k){const W=nav.clientWidth;if(k==='earn')return{x:W/2-CW/2,w:CW,s:0};const t=tabs.find(x=>x.dataset.k===k);
   const w=CW,c=t.offsetLeft+t.offsetWidth/2;
