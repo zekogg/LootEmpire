@@ -331,14 +331,16 @@ border:1px solid rgba(94,196,243,.32);box-shadow:inset 0 1px 0 rgba(170,225,255,
 .f3 .fx-top{display:flex;align-items:center;justify-content:space-between}
 .f3 .fx-lab{display:flex;align-items:center;gap:6px;color:#9fdcf7;font:800 10.5px var(--font);letter-spacing:.16em}
 .f3 .fx-lab svg{width:15px;height:15px;stroke-width:2.2}
-.f3 .fx-usd{margin-left:auto;align-self:flex-end;margin-bottom:3px;display:flex;align-items:center;gap:4px;color:#7af2bf;font:700 11px var(--font);text-shadow:0 0 10px rgba(72,220,164,.35)}
-.f3 .fx-usd b{font:800 13px var(--font);color:#8ff7c9}
-.f3 .fx-usd .usdtCoin{width:18px;height:18px}.f3 .fx-usd .usdtCoin svg{width:11px}
-.f3 .fx-row{display:flex;align-items:center;gap:7px;margin-top:4px}
-.f3 .fx-up{color:#b9c8d8;font:700 11.5px/1.15 var(--font);padding-right:3px;border-right:1px solid rgba(255,255,255,.14);margin-right:2px;padding-right:8px}
-.f3 .fx-row .goldCoin{width:27px;height:27px}.f3 .fx-row .goldCoin svg{width:16px;height:16px}
-.f3 .fx-big{font:900 30px/1 var(--font);letter-spacing:-.025em;background:linear-gradient(180deg,#fff6cf 0%,#ffd34d 48%,#e39b10 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 8px rgba(255,190,50,.3))}
-.f3 .fx-pct{align-self:flex-end;margin-bottom:3px;color:#ffd45c;font:800 15px var(--font);text-shadow:0 0 10px rgba(255,190,50,.3)}
+.f3 .fx-usd{margin-left:auto;align-self:flex-end;margin-bottom:calc(3*var(--u));display:flex;align-items:center;gap:calc(4*var(--u));white-space:nowrap;flex:none;color:#7af2bf;font:700 calc(11*var(--u)) var(--font);text-shadow:0 0 10px rgba(72,220,164,.35)}
+.f3 .fx-usd b{font:800 calc(13*var(--u)) var(--font);color:#8ff7c9}
+.f3 .fx-usd .usdtCoin{width:calc(18*var(--u));height:calc(18*var(--u))}.f3 .fx-usd .usdtCoin svg{width:calc(11*var(--u))}
+/* row scales with the phone width (1px at 375+, smaller below) so it never wraps */
+.f3 .fx-row{--u:min(1px,(100vw - 60px)/315);display:flex;align-items:center;gap:calc(7*var(--u));margin-top:4px;white-space:nowrap}
+.f3 .fx-row>*{flex:none}
+.f3 .fx-up{color:#b9c8d8;font:700 calc(11.5*var(--u))/1.15 var(--font);border-right:1px solid rgba(255,255,255,.14);margin-right:calc(2*var(--u));padding-right:calc(8*var(--u))}
+.f3 .fx-row .goldCoin{width:calc(27*var(--u));height:calc(27*var(--u))}.f3 .fx-row .goldCoin svg{width:calc(16*var(--u));height:calc(16*var(--u))}
+.f3 .fx-big{font:900 calc(30*var(--u))/1 var(--font);letter-spacing:-.025em;background:linear-gradient(180deg,#fff6cf 0%,#ffd34d 48%,#e39b10 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 8px rgba(255,190,50,.3))}
+.f3 .fx-pct{align-self:flex-end;margin-bottom:calc(3*var(--u));color:#ffd45c;font:800 calc(15*var(--u)) var(--font);text-shadow:0 0 10px rgba(255,190,50,.3)}
 .f3 .fx-path{position:relative;display:grid;grid-template-columns:repeat(3,1fr);margin-top:1px}
 .f3 .fx-ln{position:absolute;left:16.6%;right:16.6%;top:14px;height:2px;background:linear-gradient(90deg,#5ec4f3,#a98bff,#ff7ab8);opacity:.55}
 .f3 .fx-s{position:relative;display:flex;flex-direction:column;align-items:center}
