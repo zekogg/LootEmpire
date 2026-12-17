@@ -18,7 +18,7 @@
   --acc:#3d9df2;
   --acc2:#6cc0ff;
   --bar:#0f141b;
-  --earn:#ff9a3d;
+  --earn:#ffc93c;
   --font:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   color-scheme:dark;
 }
@@ -265,27 +265,16 @@ svg.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-l
 .badge{position:absolute;top:4px;left:calc(50% + 6px);min-width:18px;height:18px;border-radius:9px;background:#ff3b4a;color:#fff;font:700 11px var(--font);display:grid;place-items:center;padding:0 5px;border:2px solid var(--bar);z-index:2}
 .mid{display:flex;align-items:flex-end;justify-content:center;padding-bottom:10px;font:700 12px var(--font);color:#7d8899;transition:color .3s}
 .mid.on{color:var(--earn)}
-/* Earn: 58px glossy orange 3D button, always active; it sits on the flat bar's top edge, ringed in the bar color.
-   Its glow, bob and pulse ring run in every section; only the label turns orange while Earn is open. */
-.earn{position:absolute;left:50%;top:-25px;width:58px;height:58px;margin-left:-29px;border-radius:50%;overflow:hidden;display:grid;place-items:center;z-index:2;
-  background:radial-gradient(circle at 36% 24%,#ffe3bf 0,#ffb066 22%,#ff7f2a 55%,#e2480c 85%,#b5340a 100%);
-  box-shadow:inset 0 -6px 9px rgba(130,28,0,.55),inset 0 3px 6px rgba(255,255,255,.55),inset 0 0 0 1.5px rgba(255,255,255,.38),0 0 0 6px var(--bar),0 10px 22px 6px rgba(255,120,40,.32);
-  transition:transform .45s cubic-bezier(.3,1.7,.5,1)}
+/* Earn: 58px button holding a 76px Canvas 2D vault dial (drawn by Vault below), seated on the bar's top edge in the bar color.
+   The dial turns, the sapphire glints and the gold pulse ring runs only while Earn is the active section. */
+.earn{position:absolute;left:50%;top:-25px;width:58px;height:58px;margin-left:-29px;border-radius:50%;overflow:visible;display:grid;place-items:center;z-index:2;padding:0;border:0;
+  background:var(--bar);box-shadow:0 0 0 6px var(--bar),0 10px 22px 4px rgba(0,0,0,.35);transition:transform .45s cubic-bezier(.3,1.7,.5,1)}
 .earn:active{transform:translateY(2px) scale(.97)}
-.earn .gl{position:absolute;left:10px;right:10px;top:3px;height:19px;border-radius:50%;background:radial-gradient(ellipse at 50% 30%,rgba(255,255,255,.85),rgba(255,255,255,0) 72%)}
-/* orange-to-gold ring around the Earn button, turning slowly */
-.cring{position:absolute;left:50%;top:-33.5px;width:75px;height:75px;margin-left:-37.5px;border-radius:50%;z-index:1;pointer-events:none;background:conic-gradient(#ff7a1f,#ffd25a,#ff9a3c,#ffd25a,#ff7a1f);filter:drop-shadow(0 0 4px rgba(255,120,40,.35));
-  -webkit-mask:radial-gradient(circle,transparent 34.6px,#000 35.2px,#000 37.4px,transparent 38px);mask:radial-gradient(circle,transparent 34.6px,#000 35.2px,#000 37.4px,transparent 38px);animation:cring 8s linear infinite}
-@keyframes cring{to{transform:rotate(360deg)}}
-.earn::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.6) 50%,transparent 62%);background-size:260% 100%;background-position:130% 0;animation:eshine 4.2s ease-in-out infinite}
-@keyframes eshine{0%,62%{background-position:130% 0}100%{background-position:-130% 0}}
-.earn svg{position:relative;width:42px;height:42px;filter:drop-shadow(0 2px 0 rgba(40,48,62,.35))}
-.earn svg{animation:bob 2.6s ease-in-out infinite}
-@keyframes bob{50%{transform:translateY(-1.5px) rotate(-4deg)}}
+.earn canvas{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;pointer-events:none}
 .ring{position:absolute;left:50%;top:-25px;width:58px;height:58px;margin-left:-29px;border-radius:50%;pointer-events:none;z-index:1}
-.earn+.ring{animation:ring 2.6s ease-out infinite}
-@keyframes ring{0%{box-shadow:0 0 0 7px rgba(255,154,61,.4)}70%,100%{box-shadow:0 0 0 19px rgba(255,154,61,0)}}
-@media (prefers-reduced-motion:reduce){.cring,.stat::before,.ring5 .run,.ring5 .next,.earn::after,.earn svg,.earn+.ring,.coin,.coin .f::after{animation:none!important}}
+.earn.on+.ring{animation:ring 2.6s ease-out infinite}
+@keyframes ring{0%{box-shadow:0 0 0 8px rgba(255,201,60,.38)}70%,100%{box-shadow:0 0 0 20px rgba(255,201,60,0)}}
+@media (prefers-reduced-motion:reduce){.stat::before,.ring5 .run,.ring5 .next,.earn+.ring,.coin,.coin .f::after{animation:none!important}}
 /* ---------- maintenance screen ---------- */
 .maint{display:none;position:absolute;inset:0;z-index:999;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px 28px;
   background:radial-gradient(420px 340px at 50% 42%,rgba(61,157,242,.16),transparent 65%),var(--bg)}
@@ -467,21 +456,7 @@ svg.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-l
       <button class="tab" data-k="vip" style="--c:#f5b400" type="button"><span class="ic"><svg class="i" width="24" height="24" viewBox="0 0 24 24"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z"/><path d="M5 21h14"/></svg></span><span class="lb">VIP</span></button>
       <button class="tab" data-k="wallet" style="--c:#ff4f8b" type="button"><span class="ic"><svg class="i" width="24" height="24" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg></span><span class="lb">Wallet</span></button>
     </div>
-    <span class="cring" aria-hidden="true"></span><button class="earn on" id="earn" data-k="earn" type="button" aria-label="Earn"><span class="gl"></span>
-      <svg viewBox="0 0 64 64" aria-hidden="true"><defs>
-        <linearGradient id="gpb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b5f68"/><stop offset=".55" stop-color="#3a3d44"/><stop offset="1" stop-color="#25272c"/></linearGradient>
-        <radialGradient id="gpk" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#fff6d0"/><stop offset="1" stop-color="#ffc93c"/></radialGradient>
-        <radialGradient id="gps" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#f4f5f7"/><stop offset="1" stop-color="#a7acb5"/></radialGradient></defs>
-        <path d="M19 17h26c8.5 0 13.8 5.4 15 13l2.6 15.2c1.2 7-2.6 11.8-8 11.8-3.2 0-5.4-1.6-7.6-4l-3.6-4H20.6l-3.6 4c-2.2 2.4-4.4 4-7.6 4-5.4 0-9.2-4.8-8-11.8L4 30c1.2-7.6 6.5-13 15-13z" fill="url(#gpb)" stroke="#18191d" stroke-width="1.4"/>
-        <path d="M14 20.6h36" stroke="#fff" stroke-opacity=".28" stroke-width="1.8" stroke-linecap="round"/>
-        <circle cx="18.5" cy="30.5" r="8.4" fill="#2c2e34" stroke="#ffc93c" stroke-width="2"/>
-        <path d="M16.6 25.4h3.8v3.2h3.2v3.8h-3.2v3.2h-3.8v-3.2h-3.2v-3.8h3.2z" fill="#9aa0aa"/>
-        <circle cx="45.5" cy="30.5" r="9" fill="#2c2e34"/>
-        <circle cx="45.5" cy="25.6" r="2.9" fill="url(#gpk)"/><circle cx="50.4" cy="30.5" r="2.9" fill="url(#gpk)"/><circle cx="45.5" cy="35.4" r="2.9" fill="url(#gps)"/><circle cx="40.6" cy="30.5" r="2.9" fill="url(#gps)"/>
-        <circle cx="32" cy="29" r="2" fill="#ffc93c"/>
-        <circle cx="25" cy="42" r="5" fill="#2c2e34"/><circle cx="25" cy="42" r="3.6" fill="url(#gps)"/>
-        <circle cx="39" cy="42" r="5" fill="#2c2e34"/><circle cx="39" cy="42" r="3.6" fill="url(#gps)"/></svg>
-    </button><span class="ring"></span>
+    <button class="earn on" id="earn" data-k="earn" type="button" aria-label="Earn"><canvas id="vault" aria-hidden="true"></canvas></button><span class="ring"></span>
   </nav>
   <!-- Maintenance Screen -->
   <div class="maint" id="maintenance-screen" role="alert">
@@ -580,7 +555,7 @@ function go(k){if(k===cur)return;const prev=cur;cur=k;$('#scroll').dataset.v=k;b
   const anim=blob.animate([{transform:`translateX(${a.x}px) scale(${a.s})`,width:a.w+'px'},{transform:`translateX(${mx}px) scale(${ms},${.88*ms})`,width:mw+'px',offset:.5},{transform:`translateX(${b.x}px) scale(${b.s})`,width:b.w+'px'}],{duration:CAPSULE_MS,easing:'cubic-bezier(.6,0,.3,1)',fill:'forwards'});
   anim.onfinish=()=>{blob.style.width=b.w+'px';blob.style.transform=`translateX(${b.x}px) scale(${b.s})`;anim.cancel();if(k!=='earn'&&cur===k)bubble(b,colOf(k))};
   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.dataset.v===k));$('#scroll').scrollTop=0;if(k==='wallet')fitWallet();
-  if(k==='earn')Mascot.resume();else{Mascot.pause();document.getElementById('sky').replaceChildren()}}
+  if(k==='earn')Mascot.resume();else{Mascot.pause();document.getElementById('sky').replaceChildren()}Vault.sync()}
 tabs.forEach(t=>t.addEventListener('click',()=>go(t.dataset.k)));earn.addEventListener('click',()=>go('earn'));
 addEventListener('resize',shape);shape();
 function fitWallet(){if(cur!=='wallet')return;const ic=$('#walletIcon'),pf=$('.wl-proof'),sc=$('#scroll'),vw=pf.closest('.view');
@@ -674,6 +649,142 @@ function meteor(){
   fly(sky,0,0);fly(skyIn,S.left-P.left,S.top-P.top);
 }
 setTimeout(function loop(){meteor();setTimeout(loop,3000+Math.random()*1200)},900);
+/* ---------- Earn button: Canvas 2D vault dial ----------
+   Three pre-rendered layers: fixed chrome bezel + dial plate, the gold knob with the sapphire (turns), glass and highlights on top.
+   The knob swings like a combination being dialed and the sapphire glints only while Earn is the active section. */
+const Vault=(()=>{
+const TAU=Math.PI*2,LA=-2.36;
+function R(s){return function(){s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const lg=(c,a,b,d,e,st)=>{const g=c.createLinearGradient(a,b,d,e);st.forEach(([o,k])=>g.addColorStop(o,k));return g};
+const rg=(c,a,b,r0,d,e,r1,st)=>{const g=c.createRadialGradient(a,b,r0,d,e,r1);st.forEach(([o,k])=>g.addColorStop(o,k));return g};
+const poly=(c,p)=>{c.beginPath();p.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath()};
+const circ=(c,x,y,r)=>{c.beginPath();c.arc(x,y,r,0,TAU)};
+const ell=(c,x,y,a,b,rot=0)=>{c.beginPath();c.ellipse(x,y,a,b,rot,0,TAU)};
+const hsl=(h,s,l,a=1)=>`hsla(${h},${s}%,${Math.max(0,Math.min(100,l))}%,${a})`;
+const lit=a=>.5+.5*Math.cos(a-LA);
+function grain(c,seed,alpha,op='overlay',sx=1,sy=sx){const W=c.canvas.width,H=c.canvas.height,w=Math.ceil(W/sx),h=Math.ceil(H/sy);const o=document.createElement('canvas');o.width=w;o.height=h;const x=o.getContext('2d');const id=x.createImageData(w,h),r=R(seed);for(let i=0;i<id.data.length;i+=4){const v=r()*255;id.data[i]=id.data[i+1]=id.data[i+2]=v;id.data[i+3]=255}x.putImageData(id,0,0);c.save();c.resetTransform();c.globalAlpha=alpha;c.globalCompositeOperation=op;c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';c.drawImage(o,0,0,W,H);c.restore()}
+function sparkle(c,x,y,r,a=1){c.save();c.globalCompositeOperation='lighter';c.globalAlpha=a;c.fillStyle=rg(c,x,y,0,x,y,r*1.4,[[0,'rgba(255,255,255,.85)'],[.3,'rgba(255,240,200,.3)'],[1,'rgba(255,240,200,0)']]);circ(c,x,y,r*1.4);c.fill();const k=r*.13;c.beginPath();c.moveTo(x,y-r);c.quadraticCurveTo(x+k,y-k,x+r,y);c.quadraticCurveTo(x+k,y+k,x,y+r);c.quadraticCurveTo(x-k,y+k,x-r,y);c.quadraticCurveTo(x-k,y-k,x,y-r);c.fillStyle='#fff';c.fill();c.restore()}
+
+const GOLD=[[0,'#fff7d6'],[.3,'#ffd84a'],[.68,'#e09a12'],[1,'#8a5000']];
+const flare=(c,x,y,L,a)=>{c.save();c.globalCompositeOperation='lighter';c.globalAlpha=a;for(const [dx,dy,l] of [[1,0,L],[0,1,L*.7]]){c.strokeStyle=lg(c,x-dx*l,y-dy*l,x+dx*l,y+dy*l,[[0,'rgba(255,255,255,0)'],[.5,'rgba(255,255,255,.85)'],[1,'rgba(255,255,255,0)']]);c.lineWidth=.22;c.beginPath();c.moveTo(x-dx*l,y-dy*l);c.lineTo(x+dx*l,y+dy*l);c.stroke()}c.restore()};
+function part(c,w){const r=R(5),X=50,Y=50,P=Math.PI;
+ const ring=(r1,r0)=>{c.beginPath();c.arc(X,Y,r1,0,TAU);c.arc(X,Y,r0,0,TAU,true)};
+ const conic=(st,a)=>{const g=c.createConicGradient(a,X,Y);st.forEach(([o,k])=>g.addColorStop(o,k));return g};
+ const pt=(a,rr)=>[X+Math.cos(a)*rr,Y+Math.sin(a)*rr];
+ const CH=[[0,'#ffffff'],[.08,'#aab3c1'],[.17,'#f5f8fb'],[.3,'#4e5867'],[.4,'#c9d1dc'],[.5,'#ffffff'],[.6,'#7d8899'],[.7,'#eef2f6'],[.83,'#424b59'],[.92,'#dfe5ec'],[1,'#ffffff']];
+ const horizon=(a)=>lg(c,0,8,0,92,[[0,`rgba(255,255,255,${.3*a})`],[.44,`rgba(255,255,255,${.12*a})`],[.5,`rgba(10,18,30,${.5*a})`],[.58,`rgba(120,140,165,${.12*a})`],[1,`rgba(0,0,0,${.28*a})`]]);
+ if(w==='base'){
+ // cast shadow
+ c.save();c.shadowColor='rgba(0,0,0,.75)';c.shadowBlur=5*c.S;c.shadowOffsetY=2*c.S;circ(c,X,Y,42);c.fillStyle='#2a2f38';c.fill();c.restore();
+ // ── outer grip ring: diamond knurling
+ ring(42,39);c.fillStyle=conic(CH,-.9);c.fill();c.save();ring(42,39);c.clip();
+ const NK=96,dk=TAU/NK*.9;for(let i=0;i<NK;i++){const a=i/NK*TAU;for(const sg of [1,-1]){const p0=pt(a,39),p1=pt(a+sg*dk,42);c.beginPath();c.moveTo(...p0);c.lineTo(...p1);c.strokeStyle='rgba(15,20,30,.55)';c.lineWidth=.22;c.stroke();c.beginPath();c.moveTo(p0[0]+.18,p0[1]+.18);c.lineTo(p1[0]+.18,p1[1]+.18);c.strokeStyle='rgba(255,255,255,.35)';c.lineWidth=.12;c.stroke()}}
+ c.fillStyle=horizon(.8);c.fillRect(0,0,100,100);c.fillStyle=lg(c,22,12,78,88,[[0,'rgba(255,255,255,.25)'],[.5,'rgba(255,255,255,0)'],[1,'rgba(0,0,0,.4)']]);c.fillRect(0,0,100,100);c.restore();
+ c.lineWidth=.55;c.strokeStyle=lg(c,20,10,80,90,[[0,'#ffffff'],[1,'#2e3642']]);circ(c,X,Y,41.75);c.stroke();
+ c.lineWidth=.5;c.strokeStyle='rgba(10,14,20,.8)';circ(c,X,Y,39.05);c.stroke();
+ // ── polished bezel
+ ring(39,34.4);c.fillStyle=conic(CH,-1.55);c.fill();c.save();ring(39,34.4);c.clip();
+ for(let k=0;k<80;k++){c.strokeStyle=r()<.5?`rgba(255,255,255,${.06+r()*.18})`:`rgba(0,0,0,${.04+r()*.09})`;c.lineWidth=.08+r()*.12;circ(c,X,Y,34.5+r()*4.4);c.stroke()}
+ c.fillStyle=horizon(1);c.fillRect(0,0,100,100);
+ c.globalCompositeOperation='lighter';c.fillStyle=rg(c,27,19,0,27,19,20,[[0,'rgba(255,248,235,.55)'],[1,'rgba(255,248,235,0)']]);c.fillRect(0,0,100,100);
+ c.fillStyle=rg(c,77,80,0,77,80,16,[[0,'rgba(120,175,255,.35)'],[1,'rgba(120,175,255,0)']]);c.fillRect(0,0,100,100);c.restore();
+ c.lineWidth=.8;c.strokeStyle=lg(c,20,10,80,90,[[0,'#ffffff'],[.5,'#a4aebd'],[1,'#39424f']]);circ(c,X,Y,38.65);c.stroke();
+ ring(35.6,34.4);c.fillStyle=lg(c,26,26,74,74,[[0,'#151a21'],[.5,'#5d6776'],[1,'#e8edf3']]);c.fill();
+ // screws with contact shadows
+ for(let k=0;k<4;k++){const a=-P/4+k*P/2+(k>1?0:0),[x,y]=pt(P/4+k*P/2,36.75);circ(c,x+.15,y+.4,1.55);c.fillStyle='rgba(0,0,0,.45)';c.fill();
+  circ(c,x,y,1.45);c.fillStyle=rg(c,x-.55,y-.6,0,x,y,1.6,[[0,'#ffffff'],[.45,'#c8d0da'],[1,'#3a4350']]);c.fill();c.lineWidth=.15;c.strokeStyle='rgba(30,36,46,.6)';c.stroke();
+  c.save();c.translate(x,y);c.rotate(.5+k*.9);c.fillStyle='rgba(30,35,45,.9)';c.fillRect(-1,-.17,2,.34);c.fillRect(-.17,-1,.34,2);c.fillStyle='rgba(255,255,255,.6)';c.fillRect(-1,.17,2,.12);c.restore()}
+ // ── dial plate: guilloché enamel
+ circ(c,X,Y,34.4);c.fillStyle=rg(c,45,41,0,X,Y,34.5,[[0,'#2c3a55'],[.6,'#172033'],[1,'#0a0e17']]);c.fill();
+ c.save();circ(c,X,Y,34.4);c.clip();
+ for(let k=0;k<46;k++){const rr=8+k*.58;c.beginPath();for(let j=0;j<=360;j++){const t=j/360*TAU,q=rr+.42*Math.sin(16*t+k*.55);j?c.lineTo(X+Math.cos(t)*q,Y+Math.sin(t)*q):c.moveTo(X+Math.cos(t)*q,Y+Math.sin(t)*q)}c.closePath();c.strokeStyle=k%2?'rgba(170,200,255,.09)':'rgba(0,0,0,.18)';c.lineWidth=.2;c.stroke()}
+ grain(c,51,.08);
+ c.fillStyle=rg(c,X,Y,30,X,Y,34.6,[[0,'rgba(0,0,0,0)'],[1,'rgba(0,0,0,.55)']]);c.fillRect(0,0,100,100);c.restore();
+ // chapter ring + ticks
+ c.lineWidth=.18;c.strokeStyle='rgba(210,220,235,.45)';circ(c,X,Y,33.7);c.stroke();circ(c,X,Y,29.7);c.stroke();
+ for(let i=0;i<100;i++){if(i%10==0)continue;const a=i/100*TAU-P/2,md=i%5==0,[x1,y1]=pt(a,33.6),[x2,y2]=pt(a,md?31:32.4);c.strokeStyle=md?'#eef2f8':'rgba(195,207,226,.55)';c.lineWidth=md?.45:.24;c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke()}
+ for(let i=0;i<10;i++){const a=i/10*TAU-P/2,[x,y]=pt(a,31.6);c.save();c.translate(x,y);c.rotate(a);c.fillStyle='rgba(0,0,0,.55)';c.fillRect(-1.85,-.42,3.9,1.15);
+  c.fillStyle=lg(c,0,-.55,0,.55,[[0,'#fff4c4'],[.45,'#f2bd3a'],[1,'#8a5600']]);c.fillRect(-1.9,-.55,3.8,1.1);c.fillStyle='rgba(255,255,240,.8)';c.fillRect(-1.9,-.55,3.8,.18);c.restore()}
+ c.font='700 2.35px Inter,system-ui,sans-serif';c.textAlign='center';c.textBaseline='middle';
+ for(let i=0;i<10;i++){const a=i/10*TAU-P/2,[x,y]=pt(a,27.7);c.save();c.translate(x,y);c.rotate(a+P/2);c.fillStyle='rgba(0,0,0,.7)';c.fillText(i*10,.1,.17);c.fillStyle='#e9eef6';c.fillText(i*10,0,0);c.restore()}
+ // ── knob: ambient occlusion + knurled gold
+ c.save();c.shadowColor='rgba(0,0,0,.85)';c.shadowBlur=3.2*c.S;c.shadowOffsetX=.5*c.S;c.shadowOffsetY=1.7*c.S;circ(c,X,Y,25.3);c.fillStyle='#5e3a03';c.fill();c.restore();
+ }else if(w==='knob'){
+ const n=60;for(let i=0;i<n;i++){const a0=i/n*TAU,a1=(i+1)/n*TAU,l=lit((a0+a1)/2);c.beginPath();c.arc(X,Y,25.3,a0,a1);c.arc(X,Y,22.3,a1,a0,true);c.closePath();c.fillStyle=hsl(38,85,11+l*18);c.fill();
+  const ra=a0+(a1-a0)*.16,rb=a1-(a1-a0)*.16,[xa,ya]=pt(ra,24),[xb,yb]=pt(rb,24);c.beginPath();c.arc(X,Y,25.05,ra,rb);c.arc(X,Y,22.5,rb,ra,true);c.closePath();
+  c.fillStyle=lg(c,xa,ya,xb,yb,[[0,hsl(48,100,58+l*40)],[.3,hsl(45,95,50+l*30)],[.7,hsl(40,90,30+l*24)],[1,hsl(36,85,14+l*18)]]);c.fill()}
+ // polished chamfer
+ ring(22.4,21.2);c.fillStyle=conic([[0,'#fff6cf'],[.15,'#b77a10'],[.3,'#ffe48a'],[.45,'#7a4a00'],[.6,'#ffeaa0'],[.78,'#9a6206'],[1,'#fff6cf']],-1.9);c.fill();
+ // brushed sunray face
+ circ(c,X,Y,21.2);c.fillStyle=rg(c,43,40,1,X,Y,21.5,[[0,'#fff6d4'],[.3,'#ffd65c'],[.72,'#d49416'],[1,'#946006']]);c.fill();
+ c.save();circ(c,X,Y,21.2);c.clip();const bc=c.createConicGradient(.3,X,Y);for(let k=0;k<=180;k++)bc.addColorStop(k/180,r()<.5?`rgba(255,255,240,${.08+r()*.22})`:`rgba(110,60,0,${.05+r()*.16})`);c.fillStyle=bc;c.globalCompositeOperation='overlay';c.fillRect(0,0,100,100);
+ c.restore();
+ for(const a of [P,0]){const [x,y]=pt(a,17.6);sparkle(c,x,y,1.1,.0);c.save();c.translate(x,y);c.rotate(P/4);c.fillStyle='rgba(110,62,0,.8)';c.fillRect(-.6,-.6,1.2,1.2);c.restore()}
+ // recess with inner wall
+ circ(c,X,Y,14.3);c.fillStyle=rg(c,X,Y,9,X,Y,14.3,[[0,'#1c1000'],[1,'#5e3a03']]);c.fill();
+ ring(14.3,13.5);c.fillStyle=lg(c,40,40,60,60,[[0,'#2e1c00'],[.5,'#8a5a0a'],[1,'#fff0b4']]);c.fill();
+ for(let k=0;k<40;k++){const [x,y]=pt(k/40*TAU,12.85);circ(c,x,y,.36);c.fillStyle=rg(c,x-.14,y-.14,0,x,y,.42,[[0,'#fffbe2'],[1,'#8a5604']]);c.fill()}
+ // ── sapphire, full brilliant crown
+ const s=11.7,h=220,Tt=[],S=[],V=[],M=[];for(let i=0;i<8;i++){const a=i/8*TAU-P/2;Tt.push(pt(a,s*.54));S.push(pt(a+P/8,s*.79));V.push(pt(a,s));M.push(pt(a+P/8,s))}
+ c.save();circ(c,X,Y,s);c.shadowColor='rgba(0,0,0,.9)';c.shadowBlur=1.6*c.S;c.fillStyle='#04102e';c.fill();c.restore();
+ const cen=p=>Math.atan2(p.reduce((a,q)=>a+q[1],0)/p.length-Y,p.reduce((a,q)=>a+q[0],0)/p.length-X);
+ const shade=(p,o)=>{const a=cen(p),l=Math.max(0,Math.min(1.1,.62*lit(a)+.38*lit(a+P)*(.4+r()*.9)+o));const e=p[1];poly(c,p);c.fillStyle=lg(c,X,Y,e[0],e[1],[[0,hsl(h-6,95,10+l*62)],[1,hsl(h+6,90,5+l*44)]]);c.fill()};
+ for(let i=0;i<8;i++){const j=(i+1)%8,pi=(i+7)%8;shade([Tt[i],Tt[j],S[i]],.12);shade([Tt[i],S[pi],V[i],S[i]],-.08);shade([S[i],V[i],M[i]],.04);shade([S[i],M[i],V[j]],-.14)}
+ poly(c,Tt);c.fillStyle=lg(c,X-6,Y-7,X+5,Y+7,[[0,hsl(h-10,100,70)],[.45,hsl(h,95,44)],[1,hsl(h+6,95,16)]]);c.fill();
+ c.save();poly(c,Tt);c.clip();for(let i=0;i<16;i++){const a0=i/16*TAU-P/2+P/16,a1=(i+1)/16*TAU-P/2+P/16;poly(c,[[X,Y],pt(a0,s*.6),pt(a1,s*.6)]);c.fillStyle=i%2?`rgba(0,10,40,${(.08+.16*(1-lit(a0)))*(.5+r())})`:`rgba(150,200,255,${(.04+.14*lit(a0))*(.5+r())})`;c.fill()}
+ c.globalCompositeOperation='lighter';poly(c,[[X-4.2,Y-5.6],[X+1.2,Y-5.6],[X-5.6,Y+3.2],[X-6.4,Y-1]]);c.fillStyle='rgba(185,222,255,.38)';c.fill();c.restore();
+ c.strokeStyle='rgba(215,236,255,.42)';c.lineWidth=.13;c.lineJoin='round';for(let i=0;i<8;i++){const j=(i+1)%8;c.beginPath();c.moveTo(...Tt[i]);c.lineTo(...S[i]);c.lineTo(...Tt[j]);c.moveTo(...S[i]);c.lineTo(...V[j]);c.moveTo(...S[i]);c.lineTo(...V[i]);c.moveTo(...S[i]);c.lineTo(...M[i]);c.stroke()}poly(c,Tt);c.stroke();
+ // fire glints
+ for(const [x,y,cl,rr] of [[X+4.2,Y+5,'255,110,190',1],[X-5.4,Y+3.4,'90,255,225',.9],[X+6.2,Y-2.6,'255,225,90',.8]]){c.save();c.globalCompositeOperation='lighter';c.fillStyle=rg(c,x,y,0,x,y,rr,[[0,`rgba(${cl},.75)`],[1,`rgba(${cl},0)`]]);circ(c,x,y,rr);c.fill();c.restore()}
+ // gold prongs
+ c.lineWidth=.35;c.strokeStyle='rgba(255,236,170,.9)';circ(c,X,Y,s);c.stroke();
+ for(let k=0;k<6;k++){const a=k/6*TAU-P/2,[x,y]=pt(a,s-.2);c.save();c.translate(x,y);c.rotate(a);c.shadowColor='rgba(0,0,0,.6)';c.shadowBlur=.6*c.S;ell(c,0,0,1.25,.95);c.fillStyle=rg(c,-.4,-.4,0,0,0,1.3,[[0,'#fffbe6'],[.5,'#f0c048'],[1,'#7a4a00']]);c.fill();c.restore()}
+ }else{
+ c.save();ring(25.3,22.3);c.clip();c.globalCompositeOperation='lighter';c.fillStyle=rg(c,33,30,0,33,30,14,[[0,'rgba(255,250,220,.5)'],[1,'rgba(255,250,220,0)']]);c.fillRect(0,0,100,100);c.restore();
+ c.save();circ(c,X,Y,21.2);c.clip(); c.globalCompositeOperation='lighter';const sw=c.createConicGradient(-2.4,X,Y);[[0,'rgba(255,250,220,.35)'],[.06,'rgba(255,250,220,0)'],[.5,'rgba(255,250,220,.22)'],[.56,'rgba(255,250,220,0)'],[1,'rgba(255,250,220,.35)']].forEach(([o,k])=>sw.addColorStop(o,k));c.fillStyle=sw;c.fillRect(0,0,100,100);c.restore();
+ // ── pointer: faceted ruby in gold bezel
+ c.save();c.shadowColor='rgba(0,0,0,.6)';c.shadowBlur=1.3*c.S;c.shadowOffsetY=.5*c.S;poly(c,[[45.4,7.6],[54.6,7.6],[50,15.9]]);c.fillStyle=lg(c,45,7,55,16,GOLD);c.fill();c.restore();
+ c.lineWidth=.2;c.strokeStyle='rgba(255,250,220,.9)';c.beginPath();c.moveTo(45.6,7.75);c.lineTo(54.4,7.75);c.stroke();
+ const Ra=[46.8,8.7],Rb=[53.2,8.7],Rc=[50,14.4],Rm=[50,10.6];
+ poly(c,[Ra,Rb,Rm]);c.fillStyle=lg(c,47,8.7,53,10.6,[[0,'#ffb3b8'],[1,'#e8213a']]);c.fill();
+ poly(c,[Ra,Rm,Rc]);c.fillStyle=lg(c,47,9,50,14,[[0,'#ff4a5c'],[1,'#a20a20']]);c.fill();
+ poly(c,[Rb,Rc,Rm]);c.fillStyle=lg(c,53,9,50,14,[[0,'#8c0818'],[1,'#4a020a']]);c.fill();
+ c.save();c.globalCompositeOperation='lighter';poly(c,[[47.6,9.1],[49.6,9.1],[48.4,10]]);c.fillStyle='rgba(255,255,255,.75)';c.fill();c.restore();
+ // ── glass crystal
+ c.save();circ(c,X,Y,34.3);c.clip();
+ c.fillStyle=rg(c,X,Y,31,X,Y,34.4,[[0,'rgba(0,0,0,0)'],[1,'rgba(0,10,30,.35)']]);c.fillRect(0,0,100,100);
+ c.globalCompositeOperation='lighter';
+ c.save();c.translate(36,27.5);c.rotate(-.68);c.beginPath();c.roundRect(-13,-4.2,26,8.4,4.2);c.fillStyle=lg(c,0,-4.2,0,4.2,[[0,'rgba(255,255,255,.26)'],[1,'rgba(255,255,255,.02)']]);c.fill();c.restore();
+ c.lineWidth=.8;c.strokeStyle=lg(c,18,44,52,15,[[0,'rgba(255,255,255,0)'],[.5,'rgba(255,255,255,.5)'],[1,'rgba(255,255,255,0)']]);c.beginPath();c.arc(X,Y,33.2,P*1.02,P*1.48);c.stroke();
+ c.lineWidth=.5;c.strokeStyle=lg(c,82,55,55,84,[[0,'rgba(140,190,255,0)'],[.5,'rgba(140,190,255,.35)'],[1,'rgba(140,190,255,0)']]);c.beginPath();c.arc(X,Y,33.2,P*.05,P*.45);c.stroke();c.restore();
+ // chrome specular streaks
+ c.lineCap='round';c.lineWidth=.7;c.strokeStyle='rgba(255,255,255,.95)';c.beginPath();c.arc(X,Y,37.4,P*1.1,P*1.36);c.stroke();
+ c.lineWidth=.45;c.strokeStyle='rgba(200,225,255,.6)';c.beginPath();c.arc(X,Y,37.4,P*.1,P*.27);c.stroke();
+ c.lineWidth=.35;c.strokeStyle='rgba(255,255,255,.7)';c.beginPath();c.arc(X,Y,40.5,P*1.15,P*1.32);c.stroke();
+ // flares
+ const flare=(x,y,L,a)=>{c.save();c.globalCompositeOperation='lighter';c.globalAlpha=a;for(const [dx,dy,l] of [[1,0,L],[0,1,L*.7]]){c.strokeStyle=lg(c,x-dx*l,y-dy*l,x+dx*l,y+dy*l,[[0,'rgba(255,255,255,0)'],[.5,'rgba(255,255,255,.85)'],[1,'rgba(255,255,255,0)']]);c.lineWidth=.22;c.beginPath();c.moveTo(x-dx*l,y-dy*l);c.lineTo(x+dx*l,y+dy*l);c.stroke()}c.restore()};
+ sparkle(c,28,21.5,2.4,.9);flare(28,21.5,5,.6);sparkle(c,69.5,67.5,1.6,.7);sparkle(c,58.5,32.5,1.1,.6)
+ }}
+ const cv=$('#vault'),CSS=76,k=Math.max(3,Math.ceil(devicePixelRatio||1)),W=CSS*k,S=W/100;cv.width=cv.height=W;
+ const mk=w=>{const o=document.createElement('canvas');o.width=o.height=W;const c=o.getContext('2d');c.S=S;c.setTransform(S,0,0,S,0,0);part(c,w);return o};
+ const LB=mk('base'),LK=mk('knob'),LT=mk('top'),g=cv.getContext('2d');g.S=S;
+ /* knob angle keyframes (s, deg): right, hold, left, hold, home, rest */
+ const KF=[[0,0],[1.1,38],[1.7,38],[2.9,-24],[3.5,-24],[4.5,0],[6,0]],CYC=6;
+ const ang=t=>{t%=CYC;for(let i=1;i<KF.length;i++)if(t<=KF[i][0]){const [a0,v0]=KF[i-1],[a1,v1]=KF[i],u=(t-a0)/(a1-a0),e=u*u*(3-2*u);return (v0+(v1-v0)*e)*Math.PI/180}return 0};
+ const glint=t=>{const u=(t%3)/.7;return u<1?1+.75*Math.sin(u*Math.PI):1};
+ function frame(t){g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,W,W);g.drawImage(LB,0,0);
+  g.save();g.translate(W/2,W/2);g.rotate(ang(t));g.drawImage(LK,-W/2,-W/2);g.restore();g.drawImage(LT,0,0);
+  const q=glint(t);g.setTransform(S,0,0,S,0,0);g.save();g.translate(45.3,44.6);g.rotate((q-1)*.6);sparkle(g,0,0,3*q);flare(g,0,0,7*q,.8);g.restore()}
+ let raf=0,t0=0,stop=false;
+ function loop(now){if(!t0)t0=now;const t=(now-t0)/1000;frame(t);
+  if(stop&&t%CYC>=4.5&&t%3>=.7){raf=0;frame(0);return}raf=requestAnimationFrame(loop)}
+ /* runs only while Earn is active; on leaving, it finishes the swing back home before stopping */
+ function sync(){const on=cur==='earn'&&!document.hidden&&!calm.matches;
+  if(on){stop=false;if(!raf){t0=0;raf=requestAnimationFrame(loop)}}
+  else if(raf){if(document.hidden||calm.matches){cancelAnimationFrame(raf);raf=0;frame(0)}else stop=true}}
+ frame(0);calm.addEventListener&&calm.addEventListener('change',sync);document.addEventListener('visibilitychange',sync);sync();
+ return {sync};
+})();
 })();
 </script>
 </body>
