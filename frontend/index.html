@@ -7,7 +7,7 @@
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Monoton&display=swap">
 <style>
 /* Layout: Telegram mini-app — fixed top bar (avatar + Gold and USDT pills), one mining card (ring + coin slot, unclaimed, action button), "Daily Streak" section, floating tab bar with a raised Earn button. */
 :root{
@@ -118,6 +118,33 @@ svg.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-l
 .sec{margin:22px 4px 12px;color:#fff;font:700 18px var(--font);letter-spacing:-.02em}
 .fly{position:absolute;width:20px;height:20px;border-radius:50%;z-index:40;pointer-events:none;box-shadow:0 0 12px rgba(255,196,40,.8)}
 
+/* ---------- section titles: Neon Sign (Monoton + glow in the section color) ---------- */
+.ne-h{margin:14px 0 18px;text-align:center}
+.ne-h h1{margin:0;font:400 40px/1.1 Monoton,var(--font);letter-spacing:.02em;color:#fff;text-shadow:0 0 6px var(--c),0 0 18px var(--c),0 0 40px var(--c)}
+.ne-h p{margin:8px 0 0;color:var(--hint);font:500 14px var(--font)}
+
+/* ---------- wallet ---------- */
+/* big money icon: replace the <svg> inside #walletIcon with <img src="..."> any time — size and glow stay */
+.wl-icon{width:132px;height:132px;margin:4px auto 18px;display:grid;place-items:center;position:relative}
+.wl-icon::before{content:"";position:absolute;inset:18px;border-radius:50%;background:radial-gradient(circle,rgba(255,79,139,.28),transparent 70%);filter:blur(8px)}
+.wl-icon>*{position:relative;width:100%;height:100%;object-fit:contain}
+.wl-bal{display:grid;grid-template-columns:1fr 1fr;gap:12px;background:#1f2935;border-radius:20px;padding:18px 18px 20px}
+.wl-bal .wl-l{display:flex;align-items:center;gap:8px;color:var(--hint);font:500 15px var(--font)}
+.wl-bal .goldCoin,.wl-bal .usdtCoin{width:22px;height:22px}
+.wl-bal>div:last-child{text-align:right}.wl-bal>div:last-child .wl-l{justify-content:flex-end}
+.wl-bal b{display:block;margin-top:10px;font:800 30px var(--font);letter-spacing:.01em;font-variant-numeric:tabular-nums}
+.wl-acts{display:flex;justify-content:space-around;margin:24px 6px 22px}
+.wl-act{display:flex;flex-direction:column;align-items:center;gap:10px;color:#4ea6e8;font:600 16px var(--font)}
+.wl-act i{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,#68b9f0,#2f86dc);box-shadow:0 8px 20px rgba(47,134,220,.28),inset 0 1px 0 rgba(255,255,255,.3)}
+.wl-act svg{width:30px;height:30px;stroke:#fff;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.wl-cv{display:flex;align-items:center;gap:12px;background:#1f2935;border-radius:22px;padding:16px}
+.wl-cv .wl-ic{width:50px;height:50px;border-radius:14px;background:rgba(255,79,139,.16);display:grid;place-items:center;flex:none}
+.wl-cv .wl-ic svg{width:26px;height:26px;stroke:#ff5a92;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.wl-cv .wl-t{flex:1;min-width:0}
+.wl-cv .wl-t b{display:block;font:700 15.5px var(--font);white-space:nowrap}
+.wl-cv .wl-t span{display:block;margin-top:3px;color:var(--hint);font:500 13.5px var(--font)}
+.wl-cv .wl-btn{height:40px;padding:0 15px;border-radius:12px;background:#3d9cf0;display:grid;place-items:center;font:700 15px var(--font);color:#fff;flex:none}
+
 /* ---------- tab bar ---------- */
 .nav{position:absolute;left:max(14px,env(safe-area-inset-left,0px));right:max(14px,env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));height:72px;z-index:20}
 .nav svg.bg{position:absolute;left:0;top:-50px;width:100%;height:122px;overflow:visible;filter:drop-shadow(0 16px 26px rgba(0,0,0,.5))}
@@ -198,10 +225,43 @@ svg.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-l
       </div>
       <h3 class="sec">Daily Streak</h3>
     </section>
-    <section class="view" data-v="tasks"></section>
-    <section class="view" data-v="friends"></section>
-    <section class="view" data-v="vip"></section>
-    <section class="view" data-v="wallet"></section>
+    <section class="view" data-v="tasks"><div class="ne-h" style="--c:#9d7bff"><h1>Tasks</h1></div></section>
+    <section class="view" data-v="friends"><div class="ne-h" style="--c:#5ec4f3"><h1>Friends</h1></div></section>
+    <section class="view" data-v="vip"><div class="ne-h" style="--c:#f5b400"><h1>VIP</h1></div></section>
+    <section class="view" data-v="wallet">
+      <div class="ne-h" style="--c:#ff4f8b"><h1>Wallet</h1><p>About $0.17 in total</p></div>
+      <div class="wl-icon" id="walletIcon">
+        <svg viewBox="0 0 120 120" role="img" aria-label="Wallet with cash">
+          <defs>
+            <linearGradient id="wl-b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff79ab"/><stop offset="1" stop-color="#d6266a"/></linearGradient>
+            <linearGradient id="wl-n" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6ef0b6"/><stop offset="1" stop-color="#1aa86f"/></linearGradient>
+            <radialGradient id="wl-g" cx=".34" cy=".28" r=".8"><stop offset="0" stop-color="#fff6cf"/><stop offset=".42" stop-color="#ffd34d"/><stop offset=".72" stop-color="#e8a70f"/><stop offset="1" stop-color="#a86f00"/></radialGradient>
+          </defs>
+          <g transform="rotate(-12 55 40)"><rect x="22" y="16" width="70" height="40" rx="7" fill="#139160"/><rect x="26" y="20" width="62" height="32" rx="5" fill="none" stroke="#7ff5c2" stroke-opacity=".55" stroke-width="1.6"/><circle cx="57" cy="36" r="8" fill="#7ff5c2" fill-opacity=".35"/></g>
+          <g transform="rotate(5 62 38)"><rect x="28" y="20" width="70" height="40" rx="7" fill="url(#wl-n)"/><rect x="32" y="24" width="62" height="32" rx="5" fill="none" stroke="#d9fff0" stroke-opacity=".6" stroke-width="1.6"/><text x="63" y="47" text-anchor="middle" font-family="Inter,sans-serif" font-weight="800" font-size="20" fill="#0d7a52">$</text></g>
+          <rect x="12" y="44" width="96" height="62" rx="17" fill="url(#wl-b)"/>
+          <path d="M12 61c0-9 7-17 17-17h62c9 0 17 7 17 17" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="2"/>
+          <rect x="70" y="63" width="38" height="24" rx="12" fill="#b31a57"/>
+          <circle cx="83" cy="75" r="5.5" fill="url(#wl-g)"/>
+          <circle cx="30" cy="98" r="15" fill="url(#wl-g)" stroke="#a86f00" stroke-width="1.2"/>
+          <path d="M21.5 94.5l3.8 3 4.7-6.5 4.7 6.5 3.8-3-1.8 9.5h-13.4z" fill="#8a5a00"/>
+        </svg>
+      </div>
+      <div class="wl-bal">
+        <div><span class="wl-l"><span class="goldCoin"><svg viewBox="0 0 24 24" fill="#8a5a00"><path d="M3 8l4.5 3.5L12 5l4.5 6.5L21 8l-2 10H5z"/></svg></span>Gold</span><b id="walletGold">0</b></div>
+        <div><span class="wl-l"><span class="usdtCoin"><svg viewBox="0 0 24 24" fill="#fff"><rect x="5.6" y="5" width="12.8" height="3" rx=".9"/><rect x="10.5" y="5" width="3" height="14" rx=".9"/><path d="M7.4 13.2 16.6 10.9" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg></span>USDT</span><b id="walletUsdt">0.0000</b></div>
+      </div>
+      <div class="wl-acts">
+        <button class="wl-act" type="button"><i><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 8.5V18h9.5"/></svg></i>Deposit</button>
+        <button class="wl-act" type="button"><i><svg viewBox="0 0 24 24"><path d="M6 18 18 6M8.5 6H18v9.5"/></svg></i>Withdraw</button>
+        <button class="wl-act" type="button"><i><svg viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v4h4"/><path d="M12 7.5V12l3 2"/></svg></i>History</button>
+      </div>
+      <div class="wl-cv">
+        <span class="wl-ic"><svg viewBox="0 0 24 24"><path d="M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4"/></svg></span>
+        <div class="wl-t"><b>Convert Gold → USDT</b><span>10,000 Gold = 0.1 USDT</span></div>
+        <button class="wl-btn" type="button">Convert</button>
+      </div>
+    </section>
   </div>
 
   <nav class="nav" id="nav" aria-label="Sections">
@@ -321,7 +381,7 @@ function go(k){if(k===cur)return;const prev=cur;cur=k;
   const anim=blob.animate([{transform:`translateX(${a.x}px) scale(${a.s})`,width:a.w+'px'},{transform:`translateX(${mx}px) scale(${ms},${.88*ms})`,width:mw+'px',offset:.5},{transform:`translateX(${b.x}px) scale(${b.s})`,width:b.w+'px'}],{duration:440,easing:'cubic-bezier(.6,0,.3,1)',fill:'forwards'});
   anim.onfinish=()=>{blob.style.width=b.w+'px';blob.style.transform=`translateX(${b.x}px) scale(${b.s})`;anim.cancel()};
   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.dataset.v===k));$('#scroll').scrollTop=0;
-  if(k==='earn')Mascot.resume();else Mascot.pause()}
+  if(k==='earn')Mascot.resume();else{Mascot.pause();document.getElementById('sky').replaceChildren()}}
 tabs.forEach(t=>t.addEventListener('click',()=>go(t.dataset.k)));earn.addEventListener('click',()=>go('earn'));
 addEventListener('resize',shape);shape();
 document.fonts&&document.fonts.ready.then(shape);
