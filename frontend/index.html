@@ -182,7 +182,7 @@ svg.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-l
 .sx-icon>*{position:relative;width:100%;height:100%;object-fit:contain}
 .view[data-v="wallet"] .ne-h{margin:6px 0 12px}
 .view:not([data-v="wallet"]) .ne-h+.sx-icon{margin-top:-12px}
-.scroll[data-v="wallet"]{padding-bottom:118px}
+.scroll[data-v="wallet"],.scroll[data-v="friends"]{padding-bottom:118px}
 /* short phones: tighten the wallet so it still fits on one screen */
 @media (max-height:690px){.view[data-v="wallet"] .ne-h{margin:2px 0 8px}#walletIcon{width:58px;height:58px;margin-bottom:8px}.wl-acts{margin:10px 6px 8px}.wl-bal{padding-top:10px;padding-bottom:11px}}
 
@@ -307,6 +307,59 @@ svg.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-l
 .maint__safe{display:inline-flex;align-items:center;gap:8px;margin-top:24px;padding:9px 16px;border-radius:999px;
   background:rgba(52,199,123,.1);border:1px solid rgba(52,199,123,.28);color:#5ee09a;font-size:13px;font-weight:600}
 .maint__safe svg{width:16px;height:16px}
+/* Friends */
+#friendsIcon{margin-top:-22px}
+.fr{display:flex;flex-direction:column;gap:8px;margin-top:-6px}
+.fr svg.f{fill:currentColor}.fr svg.s{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fr .goldCoin,.fr .usdtCoin{flex:none}
+.fr .cta{display:flex;gap:9px}
+.fr .inv{flex:1;height:42px;border-radius:15px;display:flex;align-items:center;justify-content:center;gap:8px;font:700 15.5px var(--font);color:#fff;
+background:linear-gradient(180deg,#5cb2f9,#2f88e6);box-shadow:0 4px 0 #1c5fa8,inset 0 1px 0 rgba(255,255,255,.4);transition:transform .1s,box-shadow .1s}
+.fr .inv svg{width:20px;height:20px;stroke-width:2.3}
+.fr .cpy{flex:none;width:50px;height:42px;border-radius:15px;display:grid;place-items:center;color:#d5deea;background:#243142;box-shadow:0 4px 0 #111923,inset 0 1px 0 rgba(255,255,255,.08)}
+.fr .cpy svg{width:21px;height:21px}
+.fr .tbtn:disabled{filter:saturate(.55);opacity:.6;pointer-events:none}
+.fr .info b{color:#fff;font-weight:700}
+.f3{gap:7px}.f3 .cta{margin-bottom:3px}.f3 .fx-info b{color:#fff;font-weight:700}
+.f3 .fx-hero{position:relative;overflow:hidden;isolation:isolate;border-radius:18px;padding:7px 13px 8px;
+background:radial-gradient(120% 140% at 100% 0,rgba(94,214,255,.2),transparent 55%),linear-gradient(135deg,#183c58 0%,#1a2d41 52%,#1d2734 100%);
+border:1px solid rgba(94,196,243,.32);box-shadow:inset 0 1px 0 rgba(170,225,255,.16),0 6px 18px rgba(0,0,0,.25)}
+.f3 .fx-dots{position:absolute;inset:0;z-index:-1;background-image:radial-gradient(rgba(150,215,255,.16) 1px,transparent 1.3px);background-size:8px 8px;-webkit-mask:linear-gradient(100deg,transparent 28%,#000 58%,transparent 92%);mask:linear-gradient(100deg,transparent 28%,#000 58%,transparent 92%)}
+.f3 .fx-glow{position:absolute;z-index:-1;left:-30px;bottom:-60px;width:180px;height:110px;background:radial-gradient(closest-side,rgba(94,196,243,.22),transparent)}
+.f3 .fx-wm{position:absolute!important;z-index:-1;right:-14px;bottom:-26px;width:84px!important;height:84px!important;opacity:.16;transform:rotate(-14deg)}
+.f3 .fx-wm svg{width:52px!important;height:52px!important}
+.f3 .fx-top{display:flex;align-items:center;justify-content:space-between}
+.f3 .fx-lab{display:flex;align-items:center;gap:6px;color:#9fdcf7;font:800 10.5px var(--font);letter-spacing:.16em}
+.f3 .fx-lab svg{width:15px;height:15px;stroke-width:2.2}
+.f3 .fx-usd{margin-left:auto;align-self:flex-end;margin-bottom:3px;display:flex;align-items:center;gap:4px;color:#7af2bf;font:700 11px var(--font);text-shadow:0 0 10px rgba(72,220,164,.35)}
+.f3 .fx-usd b{font:800 13px var(--font);color:#8ff7c9}
+.f3 .fx-usd .usdtCoin{width:18px;height:18px}.f3 .fx-usd .usdtCoin svg{width:11px}
+.f3 .fx-row{display:flex;align-items:center;gap:7px;margin-top:4px}
+.f3 .fx-up{color:#b9c8d8;font:700 11.5px/1.15 var(--font);padding-right:3px;border-right:1px solid rgba(255,255,255,.14);margin-right:2px;padding-right:8px}
+.f3 .fx-row .goldCoin{width:27px;height:27px}.f3 .fx-row .goldCoin svg{width:16px;height:16px}
+.f3 .fx-big{font:900 30px/1 var(--font);letter-spacing:-.025em;background:linear-gradient(180deg,#fff6cf 0%,#ffd34d 48%,#e39b10 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 8px rgba(255,190,50,.3))}
+.f3 .fx-pct{align-self:flex-end;margin-bottom:3px;color:#ffd45c;font:800 15px var(--font);text-shadow:0 0 10px rgba(255,190,50,.3)}
+.f3 .fx-path{position:relative;display:grid;grid-template-columns:repeat(3,1fr);margin-top:1px}
+.f3 .fx-ln{position:absolute;left:16.6%;right:16.6%;top:14px;height:2px;background:linear-gradient(90deg,#5ec4f3,#a98bff,#ff7ab8);opacity:.55}
+.f3 .fx-s{position:relative;display:flex;flex-direction:column;align-items:center}
+.f3 .fx-s .fx-dot{position:relative;width:29px;height:29px;border-radius:50%;display:grid;place-items:center;
+background:linear-gradient(180deg,color-mix(in srgb,var(--i) 70%,#fff),var(--i));color:color-mix(in srgb,var(--i) 22%,#0a0e14);
+box-shadow:0 0 0 4px var(--bg),0 4px 12px color-mix(in srgb,var(--i) 45%,transparent),inset 0 -2px 0 rgba(0,0,0,.18)}
+.f3 .fx-dot svg{width:17px;height:17px}.f3 .fx-dot svg.s{stroke-width:2.4}
+.f3 .fx-dot em{position:absolute;right:-5px;top:-4px;width:15px;height:15px;border-radius:50%;background:#0f141b;color:#fff;font:800 9px/15px var(--font);font-style:normal;text-align:center;border:1px solid rgba(255,255,255,.22)}
+.f3 .fx-s b{margin-top:6px;color:#ffcf4a;font:900 15.5px/1.15 var(--font)}.f3 .fx-s>span:last-child{color:var(--hint);font:600 10.5px var(--font)}
+.f3 .fx-info{display:flex;gap:8px;align-items:flex-start;padding:5px 10px;border-radius:12px;background:#1b2430}.f3 .fx-info svg{flex:none;width:16px;height:16px;color:#5ec4f3;margin-top:1px}.f3 .fx-info p{margin:0;color:#9aa6b6;font:500 11px/1.38 var(--font)}
+.f3 .fx-sum{border-radius:18px;background:#1f2935;padding:6px 12px 6px}
+.f3 .fx-r1{display:flex;align-items:center}.f3 .fx-ef{flex:1}
+.f3 .fx-k{color:var(--hint);font:700 10.5px var(--font);letter-spacing:.06em;text-transform:uppercase}
+.f3 .fx-v{display:flex;align-items:center;gap:6px;margin-top:3px}.f3 .fx-v .goldCoin{width:19px;height:19px}.f3 .fx-v b{font:900 19px var(--font)}
+.f3 .fx-n{width:62px;text-align:center;border-left:1px solid rgba(255,255,255,.08)}.f3 .fx-n b{display:block;font:900 17px var(--font)}.f3 .fx-n span{color:var(--hint);font:600 11px var(--font)}
+.f3 .fx-r2{display:flex;align-items:center;gap:8px;margin-top:5px;padding-top:5px;border-top:1px solid rgba(255,255,255,.07)}
+.f3 .fx-r2 .fx-k{flex:1;text-transform:none;letter-spacing:0;font:600 12.5px var(--font)}.f3 .fx-v2{display:flex;align-items:center;gap:5px}.f3 .fx-v2 .goldCoin{width:18px;height:18px}.f3 .fx-v2 b{font:800 16px var(--font)}
+.f3 .fx-r2 .tbtn{height:30px}
+.fr .cpy{transition:transform .1s,box-shadow .1s}
+.fr .inv:active{transform:translateY(3px);box-shadow:0 1px 0 #1c5fa8,inset 0 1px 0 rgba(255,255,255,.4)}
+.fr .cpy:active{transform:translateY(3px);box-shadow:0 1px 0 #111923,inset 0 1px 0 rgba(255,255,255,.08)}
 </style>
 </head>
 <body>
@@ -413,6 +466,7 @@ svg.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-l
           <circle cx="96" cy="90" r="14" fill="#3fd08a" stroke="#0f7a4b" stroke-width="1.2"/><path d="M96 83v14M89 90h14" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/>
         </svg>
       </div>
+      <div class="fr f3"><div class="fx-hero"><i class="fx-dots"></i><i class="fx-glow"></i><div class="fx-top"><span class="fx-lab"><svg viewBox="0 0 24 24" class="s"><circle cx="9" cy="8" r="3.4"/><path d="M2.8 19.5c.5-3.5 3-5.5 6.2-5.5s5.7 2 6.2 5.5"/><path d="M15.5 4.9a3.3 3.3 0 0 1 0 6.3M18 14.3c1.8.7 3 2.6 3.3 5.2"/></svg>INVITE A FRIEND</span></div><div class="fx-row"><span class="fx-up">Earn<br>up to</span><span class="goldCoin"><svg viewBox="0 0 24 24" fill="#8a5a00"><path d="M3 8l4.5 3.5L12 5l4.5 6.5L21 8l-2 10H5z"/></svg></span><span class="fx-big">1,000</span><span class="fx-pct">+5%</span><span class="fx-usd"><span class="usdtCoin"><svg viewBox="0 0 24 24" fill="#fff"><rect x="5.6" y="5" width="12.8" height="3" rx=".9"/><rect x="10.5" y="5" width="3" height="14" rx=".9"/><path d="M7.4 13.2 16.6 10.9" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg></span><b>≈ 0.01</b>USDT</span></div></div><div class="fx-path"><i class="fx-ln"></i><div class="fx-s" style="--i:#5ec4f3"><span class="fx-dot"><svg viewBox="0 0 24 24" class="f"><circle cx="12" cy="7.6" r="4.2"/><path d="M3.8 20.5c.7-4.6 4-7 8.2-7s7.5 2.4 8.2 7z"/></svg></span><b>+50</b><span>Friend joins</span></div><div class="fx-s" style="--i:#a98bff"><span class="fx-dot"><svg viewBox="0 0 24 24" class="f"><path d="M13.4 2 4.6 13.6h6.2L9.8 22l8.9-11.8h-6.3z"/></svg></span><b>+950</b><span>Friend is active</span></div><div class="fx-s" style="--i:#ff7ab8"><span class="fx-dot"><svg viewBox="0 0 24 24" class="s"><rect x="3" y="4.5" width="18" height="13" rx="3"/><path d="M10.2 8.4v5.2l4.4-2.6z" fill="currentColor"/><path d="M8.5 20.5h7"/></svg></span><b>5%</b><span>From ads</span></div></div><div class="fx-info"><svg viewBox="0 0 24 24" class="s"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><circle cx="12" cy="7.6" r=".6" fill="currentColor"/></svg><p>Friend is <b>active</b> after watching <b>10 ads</b> + completing <b>“Join Our News Channel”</b> in Check-in tasks.</p></div><div class="cta"><button class="inv" id="frInvite" type="button"><svg viewBox="0 0 24 24" class="s"><circle cx="10" cy="8" r="3.6"/><path d="M3.5 19.5c.6-3.6 3.2-5.6 6.5-5.6 1.5 0 2.8.4 3.9 1.1"/><path d="M18 13.5v6M15 16.5h6"/></svg>Invite a friend</button><button class="cpy" id="frCopy" type="button" aria-label="Copy invite link"><svg viewBox="0 0 24 24" class="s"><rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2.6"/><path d="M15.5 8.5V6.6A2.6 2.6 0 0 0 12.9 4H6.6A2.6 2.6 0 0 0 4 6.6v6.3a2.6 2.6 0 0 0 2.6 2.6h1.9"/></svg></button></div><div class="fx-sum"><div class="fx-r1"><div class="fx-ef"><span class="fx-k">Earned from friends</span><div class="fx-v"><span class="goldCoin"><svg viewBox="0 0 24 24" fill="#8a5a00"><path d="M3 8l4.5 3.5L12 5l4.5 6.5L21 8l-2 10H5z"/></svg></span><b id="frEarned">0</b></div></div><div class="fx-n"><b id="frCount">0</b><span>Friends</span></div><div class="fx-n"><b id="frActive">0</b><span>Active</span></div></div><div class="fx-r2"><span class="fx-k">Ready to collect</span><span class="fx-v2"><span class="goldCoin"><svg viewBox="0 0 24 24" fill="#8a5a00"><path d="M3 8l4.5 3.5L12 5l4.5 6.5L21 8l-2 10H5z"/></svg></span><b id="frReady">0</b></span><button class="tbtn claim" id="frClaim" type="button" disabled>Claim</button></div></div></div>
     </section>
     <section class="view" data-v="vip"><div class="ne-h" style="--c:#f5b400"><h1>VIP</h1></div>
       <div class="sx-icon" id="vipIcon" style="--g:#f5b400">
