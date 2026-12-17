@@ -288,8 +288,10 @@ svg.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-l
 .earn canvas{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;pointer-events:none}
 .ring{position:absolute;left:50%;top:-25px;width:58px;height:58px;margin-left:-29px;border-radius:50%;pointer-events:none;z-index:1}
 .ring{box-shadow:0 0 0 7.5px rgba(230,238,250,.14),0 0 20px 9px rgba(230,238,250,.2)} /* reaches past the 6px bar-colored seat so it stays visible */
-/* the pulse calls the user back to Earn from the other sections; while Earn is open only the steady glow stays */
+/* full pulse from the other sections calls the user back to Earn; while Earn is open it pulses at half strength */
 .earn:not(.on)+.ring{animation:ring 2.6s ease-out infinite}
+.earn.on+.ring{animation:ringSoft 2.6s ease-out infinite}
+@keyframes ringSoft{0%{box-shadow:0 0 0 8px rgba(230,238,250,.18)}70%,100%{box-shadow:0 0 0 20px rgba(230,238,250,0)}}
 @keyframes ring{0%{box-shadow:0 0 0 8px rgba(230,238,250,.36)}70%,100%{box-shadow:0 0 0 20px rgba(230,238,250,0)}}
 @media (prefers-reduced-motion:reduce){.stat::before,.ring5 .run,.ring5 .next,.earn+.ring,.coin,.coin .f::after{animation:none!important}}
 /* ---------- maintenance screen ---------- */
