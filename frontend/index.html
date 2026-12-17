@@ -62,19 +62,19 @@ svg.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-l
 
 
 /* Rocket Mining stage — scene from Rocket_Mining_Card.html, scoped to .stg */
-.stg{position:relative;margin:12px 0;height:227px;border-radius:18px;overflow:hidden;background:radial-gradient(circle at 50% 55%,#2a2160 0%,#181838 55%,#121a2b 100%);box-shadow:0 8px 22px rgba(0,0,0,.28)}
+.stg{position:relative;margin:10px 0;height:160px;border-radius:18px;overflow:hidden;background:radial-gradient(circle at 50% 55%,#2a2160 0%,#181838 55%,#121a2b 100%);box-shadow:0 8px 22px rgba(0,0,0,.28)}
 .stg::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07),inset 0 1px 0 rgba(255,255,255,.06);pointer-events:none;z-index:5}
 .stg i{position:absolute;display:block}
-.stg .nb{border-radius:50%;filter:blur(42px)}
+.stg .nb{border-radius:50%;filter:blur(30px)}
 .stg .sr{background:#fff;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);animation:rk-sr 2.6s ease-in-out infinite alternate}
 .stg .rg{left:50%;top:50%;border-radius:50%;border:1px solid #ffffff1c;box-sizing:border-box}
 .stg .t{left:50%;top:50%;border-radius:50%;animation:rk-sp linear infinite}
 .stg .t::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(#0000 50%,var(--c));-webkit-mask:radial-gradient(closest-side,#0000 calc(100% - 3px),#000 calc(100% - 2px));mask:radial-gradient(closest-side,#0000 calc(100% - 3px),#000 calc(100% - 2px))}
-.stg .t::after{content:"";position:absolute;left:50%;top:-5px;margin-left:-5px;width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 14px 4px var(--c)}
-.stg .g{left:50%;top:50%;width:150px;height:150px;margin:-75px;border-radius:50%;background:radial-gradient(#f5b8009e,#f5b80000 68%);animation:rk-gl 2.4s ease-in-out infinite alternate}
+.stg .t::after{content:"";position:absolute;left:50%;top:-3.5px;margin-left:-3.5px;width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 10px 3px var(--c)}
+.stg .g{left:50%;top:50%;width:105px;height:105px;margin:-52.5px;border-radius:50%;background:radial-gradient(#f5b8009e,#f5b80000 68%);animation:rk-gl 2.4s ease-in-out infinite alternate}
 .stg .z{position:absolute;left:50%;top:50%;z-index:3}
-.stg .z svg{display:block;width:100px;height:auto}
-.stg .rk{animation:rk-fy 3.2s ease-in-out infinite;filter:drop-shadow(0 12px 22px #f5a80066)}
+.stg .z svg{display:block;width:70px;height:auto}
+.stg .rk{animation:rk-fy 3.2s ease-in-out infinite;filter:drop-shadow(0 8px 15px #f5a80066)}
 .stg .fl{transform-box:fill-box;transform-origin:50% 0;animation:rk-fl .22s infinite alternate}
 .stg .f2{transform-box:fill-box;transform-origin:50% 0;animation:rk-fl .15s infinite alternate}
 /* meteors: one at a time, flies in from off-screen, across the card, out at the bottom-left.
@@ -89,25 +89,29 @@ svg.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-l
 .stg[data-s="idle"] .t,.stg[data-s="idle"] .rk,.stg[data-s="idle"] .fl,.stg[data-s="idle"] .f2,.stg[data-s="idle"] .g,.stg[data-s="idle"] .sr{animation:none}
 .stg.paused,.stg.paused *,.stg.paused *::before,.stg.paused *::after{animation-play-state:paused!important}
 @keyframes rk-fl{to{transform:scaleY(1.25) scaleX(.88)}}
-@keyframes rk-fy{50%{transform:translateY(-10px)}}
+@keyframes rk-fy{50%{transform:translateY(-7px)}}
 @keyframes rk-sp{to{transform:rotate(360deg)}}
 @keyframes rk-gl{to{transform:scale(1.22);opacity:.65}}
 @keyframes rk-sr{from{opacity:.3;transform:scale(.65)}to{opacity:1;transform:scale(1)}}
 .unc{text-align:center}
-.unc .l{color:var(--hint);font:500 13px var(--font)}
-.unc .a{margin:4px 0 0;font:800 31px var(--font);letter-spacing:-.035em;font-variant-numeric:tabular-nums;line-height:1.05;white-space:nowrap}
+.unc .l{color:var(--hint);font:500 12px var(--font)}
+.unc .a{margin:3px 0 0;font:800 22px var(--font);letter-spacing:-.035em;font-variant-numeric:tabular-nums;line-height:1.05;white-space:nowrap}
 /* reward pill + cycle tracker (5 segments: done / running / left) */
-.meta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}
+.meta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
 .rate{display:flex;align-items:center;gap:7px;height:30px;padding:0 12px 0 4px;border-radius:15px;background:rgba(255,255,255,.05);border:1px solid var(--line);font:600 13px var(--font);color:#e6edf7;white-space:nowrap}
 .rate .goldCoin{width:22px;height:22px}.rate .goldCoin svg{width:13px;height:13px}
 .cyc{display:flex;align-items:center;gap:10px;color:var(--hint);font:500 13px var(--font);white-space:nowrap}.cyc b{color:#fff;font-weight:700;font-variant-numeric:tabular-nums}
-.segs{display:flex;gap:4px}.segs i{width:14px;height:6px;border-radius:3px;background:rgba(255,255,255,.1)}
-.segs i.on{background:linear-gradient(90deg,#58aef8,#2f88e6);box-shadow:0 0 6px rgba(61,157,242,.45)}
-.segs i.next{background:#58aef8;animation:segb 1.6s ease-in-out infinite}
-@keyframes segb{0%,100%{opacity:1;box-shadow:0 0 6px rgba(88,174,248,.5)}50%{opacity:.4;box-shadow:none}}
-.segs i.run{background:#58aef8;animation:segp 1.3s ease-in-out infinite alternate}
-@keyframes segp{from{opacity:.35}to{opacity:1;box-shadow:0 0 8px rgba(88,174,248,.7)}}
-.act{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:46px;margin-top:14px;border-radius:15px;font:700 15.5px var(--font);color:#fff;transition:transform .12s,opacity .2s,box-shadow .3s}
+/* one dashed ring, 5 arcs clockwise from 12 o'clock; count in the middle */
+.ring5{position:relative;width:38px;height:38px;display:grid;place-items:center;flex:none}
+.ring5 svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ring5 circle{fill:none;stroke:rgba(255,255,255,.12);stroke-width:3.2;stroke-linecap:round}
+.ring5 circle.on{stroke:#3d9df2;filter:drop-shadow(0 0 2px rgba(61,157,242,.7))}
+.ring5 circle.next{stroke:#58aef8;animation:segb 1.6s ease-in-out infinite}
+@keyframes segb{0%,100%{opacity:1}50%{opacity:.3}}
+.ring5 circle.run{stroke:#58aef8;filter:drop-shadow(0 0 3px rgba(88,174,248,.8));animation:segp 1.3s ease-in-out infinite alternate}
+@keyframes segp{from{opacity:.4}to{opacity:1}}
+.ring5 b{position:relative;font:700 10.5px var(--font);letter-spacing:-.02em}
+.act{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:42px;margin-top:12px;border-radius:15px;font:700 15.5px var(--font);color:#fff;transition:transform .12s,opacity .2s,box-shadow .3s}
 .act.start{background:linear-gradient(180deg,#58aef8,#2f88e6);box-shadow:0 10px 26px rgba(61,157,242,.36),inset 0 1px 0 rgba(255,255,255,.35)}
 .act.collect{background:linear-gradient(180deg,#3fe09a,#16a96c);box-shadow:0 10px 26px rgba(34,199,132,.34),inset 0 1px 0 rgba(255,255,255,.38);text-shadow:0 1px 0 rgba(0,80,45,.3)}
 .act.done{background:rgba(255,255,255,.07);color:var(--hint);box-shadow:none}
@@ -125,25 +129,26 @@ svg.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-l
 
 /* ---------- wallet ---------- */
 /* big money icon: replace the <svg> inside #walletIcon with <img src="..."> any time — size and glow stay */
-.wl-icon{width:132px;height:132px;margin:4px auto 18px;display:grid;place-items:center;position:relative}
-.wl-icon::before{content:"";position:absolute;inset:18px;border-radius:50%;background:radial-gradient(circle,rgba(255,79,139,.28),transparent 70%);filter:blur(8px)}
+.wl-icon{width:84px;height:84px;margin:0 auto 12px;display:grid;place-items:center;position:relative}
+.wl-icon::before{content:"";position:absolute;inset:12px;border-radius:50%;background:radial-gradient(circle,rgba(255,79,139,.28),transparent 70%);filter:blur(8px)}
 .wl-icon>*{position:relative;width:100%;height:100%;object-fit:contain}
-.wl-bal{display:grid;grid-template-columns:1fr 1fr;gap:12px;background:#1f2935;border-radius:20px;padding:18px 18px 20px}
-.wl-bal .wl-l{display:flex;align-items:center;gap:8px;color:var(--hint);font:500 15px var(--font)}
-.wl-bal .goldCoin,.wl-bal .usdtCoin{width:22px;height:22px}
+.wl-bal{display:grid;grid-template-columns:1fr 1fr;gap:12px;background:#1f2935;border-radius:18px;padding:13px 15px 14px}
+.wl-bal .wl-l{display:flex;align-items:center;gap:6px;color:var(--hint);font:500 13px var(--font)}
+.wl-bal .goldCoin,.wl-bal .usdtCoin{width:18px;height:18px}.wl-bal .goldCoin svg{width:11px;height:11px}.wl-bal .usdtCoin svg{width:12px;height:12px}
 .wl-bal>div:last-child{text-align:right}.wl-bal>div:last-child .wl-l{justify-content:flex-end}
-.wl-bal b{display:block;margin-top:10px;font:800 30px var(--font);letter-spacing:.01em;font-variant-numeric:tabular-nums}
-.wl-acts{display:flex;justify-content:space-around;margin:24px 6px 22px}
-.wl-act{display:flex;flex-direction:column;align-items:center;gap:10px;color:#4ea6e8;font:600 16px var(--font)}
-.wl-act i{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,#68b9f0,#2f86dc);box-shadow:0 8px 20px rgba(47,134,220,.28),inset 0 1px 0 rgba(255,255,255,.3)}
-.wl-act svg{width:30px;height:30px;stroke:#fff;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
-.wl-cv{display:flex;align-items:center;gap:12px;background:#1f2935;border-radius:22px;padding:16px}
-.wl-cv .wl-ic{width:50px;height:50px;border-radius:14px;background:rgba(255,79,139,.16);display:grid;place-items:center;flex:none}
-.wl-cv .wl-ic svg{width:26px;height:26px;stroke:#ff5a92;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.wl-bal b{display:block;margin-top:6px;font:800 21px var(--font);letter-spacing:.01em;font-variant-numeric:tabular-nums}
+.wl-acts{display:flex;justify-content:space-around;margin:16px 6px 14px}
+.wl-act{display:flex;flex-direction:column;align-items:center;gap:7px;color:#4ea6e8;font:600 13px var(--font)}
+.wl-act i{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,#68b9f0,#2f86dc);box-shadow:0 6px 14px rgba(47,134,220,.26),inset 0 1px 0 rgba(255,255,255,.3)}
+.wl-act svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.wl-cv{display:flex;align-items:center;gap:10px;background:#1f2935;border-radius:18px;padding:12px}
+.wl-cv .wl-ic{width:40px;height:40px;border-radius:12px;background:rgba(255,79,139,.16);display:grid;place-items:center;flex:none}
+.wl-cv .wl-ic svg{width:20px;height:20px;stroke:#ff5a92;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .wl-cv .wl-t{flex:1;min-width:0}
-.wl-cv .wl-t b{display:block;font:700 15.5px var(--font);white-space:nowrap}
-.wl-cv .wl-t span{display:block;margin-top:3px;color:var(--hint);font:500 13.5px var(--font)}
-.wl-cv .wl-btn{height:40px;padding:0 15px;border-radius:12px;background:#3d9cf0;display:grid;place-items:center;font:700 15px var(--font);color:#fff;flex:none}
+.wl-cv .wl-t b,.wl-cv .wl-t span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wl-cv .wl-t b{font:700 14px var(--font)}
+.wl-cv .wl-t span{margin-top:2px;color:var(--hint);font:500 12px var(--font)}
+.wl-cv .wl-btn{height:34px;padding:0 13px;border-radius:11px;background:#3d9cf0;display:grid;place-items:center;font:700 13.5px var(--font);color:#fff;flex:none}
 
 /* ---------- tab bar ---------- */
 .nav{position:absolute;left:max(14px,env(safe-area-inset-left,0px));right:max(14px,env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));height:72px;z-index:20}
@@ -186,7 +191,7 @@ svg.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-l
 .ring{position:absolute;left:50%;top:-25px;width:58px;height:58px;margin-left:-29px;border-radius:50%;pointer-events:none;z-index:1}
 .earn+.ring{animation:ring 2.6s ease-out infinite}
 @keyframes ring{0%{box-shadow:0 0 0 7px rgba(255,154,61,.4)}70%,100%{box-shadow:0 0 0 19px rgba(255,154,61,0)}}
-@media (prefers-reduced-motion:reduce){.cring,.segs i.run,.segs i.next,.earn::after,.earn svg,.earn+.ring,.coin,.coin .f::after{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.cring,.ring5 .run,.ring5 .next,.earn::after,.earn svg,.earn+.ring,.coin,.coin .f::after{animation:none!important}}
 /* ---------- maintenance screen ---------- */
 .maint{display:none;position:absolute;inset:0;z-index:999;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px 28px;
   background:radial-gradient(420px 340px at 50% 42%,rgba(61,157,242,.16),transparent 65%),var(--bg)}
@@ -221,13 +226,13 @@ svg.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-l
         <div class="head">
           <div><h2>Rocket Mining</h2></div>
         </div>
-        <div class="stg" id="orb" data-s="idle" role="img" aria-label="Rocket flying through space"><i class="nb" style="left:-40px;top:20px;width:170px;height:170px;background:#6a35ff66"></i><i class="nb" style="left:180px;top:90px;width:160px;height:160px;background:#ff4fa244"></i><i class="sr" style="left:8%;top:12%;width:10px;height:10px;animation-delay:-0.0s"></i><i class="sr" style="left:21%;top:31%;width:6px;height:6px;animation-delay:-0.7s"></i><i class="sr" style="left:11%;top:53%;width:8px;height:8px;animation-delay:-1.4s"></i><i class="sr" style="left:6%;top:79%;width:6px;height:6px;animation-delay:-2.1s"></i><i class="sr" style="left:24%;top:87%;width:9px;height:9px;animation-delay:-0.2s"></i><i class="sr" style="left:37%;top:9%;width:7px;height:7px;animation-delay:-0.9s"></i><i class="sr" style="left:45%;top:23%;width:5px;height:5px;animation-delay:-1.6s"></i><i class="sr" style="left:59%;top:7%;width:9px;height:9px;animation-delay:-2.3s"></i><i class="sr" style="left:71%;top:19%;width:6px;height:6px;animation-delay:-0.4s"></i><i class="sr" style="left:93%;top:43%;width:8px;height:8px;animation-delay:-1.1s"></i><i class="sr" style="left:83%;top:67%;width:6px;height:6px;animation-delay:-1.8s"></i><i class="sr" style="left:71%;top:87%;width:9px;height:9px;animation-delay:-2.5s"></i><i class="sr" style="left:55%;top:91%;width:5px;height:5px;animation-delay:-0.6s"></i><i class="sr" style="left:35%;top:71%;width:5px;height:5px;animation-delay:-1.3s"></i><i class="sr" style="left:95%;top:83%;width:6px;height:6px;animation-delay:-2.0s"></i><i class="sr" style="left:79%;top:40%;width:5px;height:5px;animation-delay:-0.1s"></i><i class="rg" style="width:196px;height:196px;margin:-98px"></i><i class="t" style="width:196px;height:196px;margin:-98px;--c:#ffc83d;animation-duration:9s"></i><i class="rg" style="width:148px;height:148px;margin:-74px"></i><i class="t" style="width:148px;height:148px;margin:-74px;--c:#ff7ad9;animation-duration:6s;animation-direction:reverse"></i><i class="rg" style="width:104px;height:104px;margin:-52px"></i><i class="t" style="width:104px;height:104px;margin:-52px;--c:#7ad7ff;animation-duration:4s"></i><i class="sky" id="skyIn"></i><i class="g"></i><div class="z" style="transform:translate(-50%,-50%) rotate(22deg)"><svg class="rk" viewBox="0 0 120 150" width="150" height="188" role="img" aria-label="Rocket placeholder"><defs><linearGradient id="rk-a" x1="0" x2="1"><stop offset="0" stop-color="#FFEB85"/><stop offset=".5" stop-color="#F5B800"/><stop offset="1" stop-color="#A86A00"/></linearGradient><linearGradient id="rk-f" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#7a7a84"/><stop offset="1" stop-color="#33333b"/></linearGradient><radialGradient id="rk-w" cx=".35" cy=".3"><stop offset="0" stop-color="#FFFBD0"/><stop offset="1" stop-color="#FFC21A"/></radialGradient><linearGradient id="rk-e" y2="1"><stop offset="0" stop-color="#FFF6B0"/><stop offset=".5" stop-color="#FFB11F"/><stop offset="1" stop-color="#FF6A00" stop-opacity="0"/></linearGradient></defs><g stroke="#1b1b1f" stroke-width="4" stroke-linejoin="round"><path class="fl" d="M46 100Q60 150 74 100Z" fill="url(#rk-e)" stroke="none"/><path class="f2" d="M52 100Q60 132 68 100Z" fill="#FFF6B0" stroke="none"/><path d="M44 70Q22 78 16 106L44 94ZM76 70Q98 78 104 106L76 94Z" fill="url(#rk-f)"/><path d="M52 98H68L72 106H48Z" fill="#33333b"/><path d="M60 6C82 24 88 56 82 98H38C32 56 38 24 60 6Z" fill="url(#rk-a)"/><path d="M60 6C70 14 77 24 80 34H40C43 24 50 14 60 8Z" fill="url(#rk-f)"/><circle cx="60" cy="56" r="14" fill="url(#rk-w)"/></g><path d="M44 52Q47 44 54 42" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none" opacity=".85"/><path d="M46 42Q42 70 46 94" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none" opacity=".35"/></svg></div></div>
+        <div class="stg" id="orb" data-s="idle" role="img" aria-label="Rocket flying through space"><i class="nb" style="left:-28px;top:14px;width:120px;height:120px;background:#6a35ff66"></i><i class="nb" style="right:-26px;top:62px;width:112px;height:112px;background:#ff4fa244"></i><i class="sr" style="left:8%;top:12%;width:10px;height:10px;animation-delay:-0.0s"></i><i class="sr" style="left:21%;top:31%;width:6px;height:6px;animation-delay:-0.7s"></i><i class="sr" style="left:11%;top:53%;width:8px;height:8px;animation-delay:-1.4s"></i><i class="sr" style="left:6%;top:79%;width:6px;height:6px;animation-delay:-2.1s"></i><i class="sr" style="left:24%;top:87%;width:9px;height:9px;animation-delay:-0.2s"></i><i class="sr" style="left:37%;top:9%;width:7px;height:7px;animation-delay:-0.9s"></i><i class="sr" style="left:45%;top:23%;width:5px;height:5px;animation-delay:-1.6s"></i><i class="sr" style="left:59%;top:7%;width:9px;height:9px;animation-delay:-2.3s"></i><i class="sr" style="left:71%;top:19%;width:6px;height:6px;animation-delay:-0.4s"></i><i class="sr" style="left:93%;top:43%;width:8px;height:8px;animation-delay:-1.1s"></i><i class="sr" style="left:83%;top:67%;width:6px;height:6px;animation-delay:-1.8s"></i><i class="sr" style="left:71%;top:87%;width:9px;height:9px;animation-delay:-2.5s"></i><i class="sr" style="left:55%;top:91%;width:5px;height:5px;animation-delay:-0.6s"></i><i class="sr" style="left:35%;top:71%;width:5px;height:5px;animation-delay:-1.3s"></i><i class="sr" style="left:95%;top:83%;width:6px;height:6px;animation-delay:-2.0s"></i><i class="sr" style="left:79%;top:40%;width:5px;height:5px;animation-delay:-0.1s"></i><i class="rg" style="width:138px;height:138px;margin:-69px"></i><i class="t" style="width:138px;height:138px;margin:-69px;--c:#ffc83d;animation-duration:9s"></i><i class="rg" style="width:104px;height:104px;margin:-52px"></i><i class="t" style="width:104px;height:104px;margin:-52px;--c:#ff7ad9;animation-duration:6s;animation-direction:reverse"></i><i class="rg" style="width:74px;height:74px;margin:-37px"></i><i class="t" style="width:74px;height:74px;margin:-37px;--c:#7ad7ff;animation-duration:4s"></i><i class="sky" id="skyIn"></i><i class="g"></i><div class="z" style="transform:translate(-50%,-50%) rotate(22deg)"><svg class="rk" viewBox="0 0 120 150" width="150" height="188" role="img" aria-label="Rocket placeholder"><defs><linearGradient id="rk-a" x1="0" x2="1"><stop offset="0" stop-color="#FFEB85"/><stop offset=".5" stop-color="#F5B800"/><stop offset="1" stop-color="#A86A00"/></linearGradient><linearGradient id="rk-f" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#7a7a84"/><stop offset="1" stop-color="#33333b"/></linearGradient><radialGradient id="rk-w" cx=".35" cy=".3"><stop offset="0" stop-color="#FFFBD0"/><stop offset="1" stop-color="#FFC21A"/></radialGradient><linearGradient id="rk-e" y2="1"><stop offset="0" stop-color="#FFF6B0"/><stop offset=".5" stop-color="#FFB11F"/><stop offset="1" stop-color="#FF6A00" stop-opacity="0"/></linearGradient></defs><g stroke="#1b1b1f" stroke-width="4" stroke-linejoin="round"><path class="fl" d="M46 100Q60 150 74 100Z" fill="url(#rk-e)" stroke="none"/><path class="f2" d="M52 100Q60 132 68 100Z" fill="#FFF6B0" stroke="none"/><path d="M44 70Q22 78 16 106L44 94ZM76 70Q98 78 104 106L76 94Z" fill="url(#rk-f)"/><path d="M52 98H68L72 106H48Z" fill="#33333b"/><path d="M60 6C82 24 88 56 82 98H38C32 56 38 24 60 6Z" fill="url(#rk-a)"/><path d="M60 6C70 14 77 24 80 34H40C43 24 50 14 60 8Z" fill="url(#rk-f)"/><circle cx="60" cy="56" r="14" fill="url(#rk-w)"/></g><path d="M44 52Q47 44 54 42" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none" opacity=".85"/><path d="M46 42Q42 70 46 94" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none" opacity=".35"/></svg></div></div>
         <div class="unc">
           <div class="l">Unclaimed Gold</div>
           <div class="a" id="uncGold">0.0000</div>
           <div class="meta">
             <span class="rate"><span class="goldCoin"><svg viewBox="0 0 24 24" fill="#8a5a00"><path d="M3 8l4.5 3.5L12 5l4.5 6.5L21 8l-2 10H5z"/></svg></span><span id="goldRate">50 Gold / Cycle</span></span>
-            <span class="cyc"><span>Cycle <b id="cyc">0/5</b></span><span class="segs" id="segs"><i></i><i></i><i></i><i></i><i></i></span></span>
+            <span class="cyc"><span>Cycle</span><span class="ring5"><svg viewBox="0 0 36 36" id="segs" aria-hidden="true"><circle cx="18" cy="18" r="15" pathLength="100" stroke-dasharray="11 89" transform="rotate(-73.8 18 18)"/><circle cx="18" cy="18" r="15" pathLength="100" stroke-dasharray="11 89" transform="rotate(-1.8 18 18)"/><circle cx="18" cy="18" r="15" pathLength="100" stroke-dasharray="11 89" transform="rotate(70.2 18 18)"/><circle cx="18" cy="18" r="15" pathLength="100" stroke-dasharray="11 89" transform="rotate(142.2 18 18)"/><circle cx="18" cy="18" r="15" pathLength="100" stroke-dasharray="11 89" transform="rotate(214.2 18 18)"/></svg><b id="cyc">0/5</b></span></span>
           </div>
         </div>
         <button class="act start" id="act" type="button"></button>
@@ -349,7 +354,7 @@ const ICON_CLOCK='<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="
 const act=$('#act');
 let mode='';
 function render(){
-  $('#cyc').textContent=(st.done+(st.running?1:0))+'/'+CYCLES;document.querySelectorAll('#segs i').forEach((e,i)=>e.className=i<st.done?'on':i===st.done?(st.running?'run':'next'):'');$('#uncGold').textContent=st.uncGold.toFixed(4);
+  $('#cyc').textContent=(st.done+(st.running?1:0))+'/'+CYCLES;document.querySelectorAll('#segs circle').forEach((e,i)=>e.setAttribute('class',i<st.done?'on':i===st.done?(st.running?'run':'next'):''));$('#uncGold').textContent=st.uncGold.toFixed(4);
   const m=st.running?'mining':st.uncGold>=1e-6?'collect':st.done<CYCLES?'start':'done';
   if(m!==mode){mode=m;act.className='act '+m;
     act.innerHTML=m==='mining'?ICON_CLOCK+'<span>Collect in <span id="collectIn"></span></span>':m==='collect'?'Collect Rewards':m==='start'?ICON_START+'Start Mining':'Come back tomorrow'}
