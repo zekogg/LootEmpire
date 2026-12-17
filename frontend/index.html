@@ -287,9 +287,11 @@ svg.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-l
 .earn:active{transform:translateY(2px) scale(.97)}
 .earn canvas{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;pointer-events:none}
 .ring{position:absolute;left:50%;top:-25px;width:58px;height:58px;margin-left:-29px;border-radius:50%;pointer-events:none;z-index:1}
-.ring{box-shadow:0 0 14px 3px rgba(230,238,250,.24)}
-/* steady soft silver glow everywhere; the pulse runs while Earn is open, or from any section once rewards are ready to collect */
-.earn.on+.ring,.earn.ready+.ring{animation:ring 2.6s ease-out infinite}
+.ring{box-shadow:0 0 0 7.5px rgba(230,238,250,.14),0 0 20px 9px rgba(230,238,250,.2)} /* reaches past the 6px bar-colored seat so it stays visible */
+/* full pulse from the other sections calls the user back to Earn; while Earn is open it pulses at half strength */
+.earn:not(.on)+.ring{animation:ring 2.6s ease-out infinite}
+.earn.on+.ring{animation:ringSoft 2.6s ease-out infinite}
+@keyframes ringSoft{0%{box-shadow:0 0 0 8px rgba(230,238,250,.18)}70%,100%{box-shadow:0 0 0 20px rgba(230,238,250,0)}}
 @keyframes ring{0%{box-shadow:0 0 0 8px rgba(230,238,250,.36)}70%,100%{box-shadow:0 0 0 20px rgba(230,238,250,0)}}
 @media (prefers-reduced-motion:reduce){.stat::before,.ring5 .run,.ring5 .next,.earn+.ring,.coin,.coin .f::after{animation:none!important}}
 /* ---------- maintenance screen ---------- */
@@ -528,7 +530,7 @@ let mode='';
 function render(){
   $('#cyc').textContent=(st.done+(st.running?1:0))+'/'+CYCLES;document.querySelectorAll('#segs circle').forEach((e,i)=>e.setAttribute('class',i<st.done?'on':i===st.done?(st.running?'run':'next'):''));$('#uncGold').textContent=st.uncGold.toFixed(4);
   const m=st.running?'mining':st.uncGold>=1e-6?'collect':st.done<CYCLES?'start':'done';
-  if(m!==mode){mode=m;act.className='act '+m;$('#earn').classList.toggle('ready',m==='collect');const s=$('#stat');s.className='stat '+m;s.textContent={start:'Stopped',mining:'Mining',collect:'Ready to Collect',done:'Completed'}[m];
+  if(m!==mode){mode=m;act.className='act '+m;const s=$('#stat');s.className='stat '+m;s.textContent={start:'Stopped',mining:'Mining',collect:'Ready to Collect',done:'Completed'}[m];
     act.innerHTML=m==='mining'?ICON_CLOCK+'<span>Collect in <span id="collectIn"></span></span>':m==='collect'?'Collect Rewards':m==='start'?ICON_START+'Start Mining':'Come back tomorrow'}
   if(m==='mining'){$('#collectIn').textContent=fmtT(st.left);act.style.setProperty('--fill',((LEN-st.left)/LEN*100).toFixed(2)+'%')}
   act.disabled=m==='done'||m==='mining'}
