@@ -18,7 +18,7 @@
   --acc:#3d9df2;
   --acc2:#6cc0ff;
   --bar:#0f141b;
-  --earn:#ffc93c;
+  --earn:#eef3fa;
   --font:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   color-scheme:dark;
 }
@@ -263,19 +263,21 @@ svg.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-l
 .tab .lb{font:600 11px var(--font);letter-spacing:-.01em;transition:color .3s .08s}
 .tab.on .ic{color:#fff;transform:translateY(-1px) scale(1.06)}.tab.on .lb{color:#fff;text-shadow:0 1px 1px rgba(0,0,0,.2)}
 .badge{position:absolute;top:4px;left:calc(50% + 6px);min-width:18px;height:18px;border-radius:9px;background:#ff3b4a;color:#fff;font:700 11px var(--font);display:grid;place-items:center;padding:0 5px;border:2px solid var(--bar);z-index:2}
-.mid{display:flex;align-items:flex-end;justify-content:center;padding-bottom:10px;font:700 12px var(--font);color:#7d8899;transition:color .3s}
-.mid.on{color:var(--earn)}
+.mid{position:relative;display:flex;align-items:flex-end;justify-content:center;padding-bottom:10px;font:700 12px var(--font);color:#7d8899;transition:color .3s}
+.mid.on{color:var(--earn);text-shadow:0 0 6px rgba(225,235,250,.6);padding-bottom:12px}
+/* active Earn: small chrome capsule under the label */
+.mid.on::after{content:"";position:absolute;left:50%;bottom:3px;width:24px;height:4px;margin-left:-12px;border-radius:2px;background:linear-gradient(90deg,#7d8a9d,#fff 50%,#7d8a9d);box-shadow:0 0 6px rgba(225,235,250,.7),0 1px 0 rgba(0,0,0,.4)}
 /* Earn: 58px button holding a 76px Canvas 2D vault dial (drawn by Vault below), seated on the bar's top edge in the bar color.
-   The dial turns and the sapphire glints only while Earn is the active section; the gold glow is described at .ring. */
+   The dial turns and the sapphire glints only while Earn is the active section; the silver glow is described at .ring. */
 .earn{position:absolute;left:50%;top:-25px;width:58px;height:58px;margin-left:-29px;border-radius:50%;overflow:visible;display:grid;place-items:center;z-index:2;padding:0;border:0;
   background:var(--bar);box-shadow:0 0 0 6px var(--bar),0 10px 22px 4px rgba(0,0,0,.35);transition:transform .45s cubic-bezier(.3,1.7,.5,1)}
 .earn:active{transform:translateY(2px) scale(.97)}
 .earn canvas{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;pointer-events:none}
 .ring{position:absolute;left:50%;top:-25px;width:58px;height:58px;margin-left:-29px;border-radius:50%;pointer-events:none;z-index:1}
-.ring{box-shadow:0 0 14px 3px rgba(255,201,60,.26)}
-/* steady soft gold glow everywhere; the pulse runs while Earn is open, or from any section once rewards are ready to collect */
+.ring{box-shadow:0 0 14px 3px rgba(230,238,250,.24)}
+/* steady soft silver glow everywhere; the pulse runs while Earn is open, or from any section once rewards are ready to collect */
 .earn.on+.ring,.earn.ready+.ring{animation:ring 2.6s ease-out infinite}
-@keyframes ring{0%{box-shadow:0 0 0 8px rgba(255,201,60,.38)}70%,100%{box-shadow:0 0 0 20px rgba(255,201,60,0)}}
+@keyframes ring{0%{box-shadow:0 0 0 8px rgba(230,238,250,.36)}70%,100%{box-shadow:0 0 0 20px rgba(230,238,250,0)}}
 @media (prefers-reduced-motion:reduce){.stat::before,.ring5 .run,.ring5 .next,.earn+.ring,.coin,.coin .f::after{animation:none!important}}
 /* ---------- maintenance screen ---------- */
 .maint{display:none;position:absolute;inset:0;z-index:999;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px 28px;
