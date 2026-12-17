@@ -287,7 +287,7 @@ svg.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-l
 .earn:active{transform:translateY(2px) scale(.97)}
 .earn canvas{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;pointer-events:none}
 .ring{position:absolute;left:50%;top:-25px;width:58px;height:58px;margin-left:-29px;border-radius:50%;pointer-events:none;z-index:1}
-.ring{box-shadow:0 0 14px 3px rgba(230,238,250,.24)}
+.ring{box-shadow:0 0 0 7.5px rgba(230,238,250,.14),0 0 20px 9px rgba(230,238,250,.2)} /* reaches past the 6px bar-colored seat so it stays visible */
 /* steady soft silver glow everywhere; the pulse runs while Earn is open, or from any section once rewards are ready to collect */
 .earn.on+.ring,.earn.ready+.ring{animation:ring 2.6s ease-out infinite}
 @keyframes ring{0%{box-shadow:0 0 0 8px rgba(230,238,250,.36)}70%,100%{box-shadow:0 0 0 20px rgba(230,238,250,0)}}
