@@ -332,7 +332,7 @@ render();Mascot.set('idle');
 const sky=$('#sky'),skyIn=$('#skyIn'),phone=$('#phone');
 const calm=matchMedia('(prefers-reduced-motion: reduce)');
 function meteor(){
-  if(cur!=='earn'||orb.dataset.s!=='run'||document.hidden||calm.matches||orb.classList.contains('paused'))return;
+  if(cur!=='earn'||document.hidden||calm.matches||orb.classList.contains('paused'))return;
   const P=phone.getBoundingClientRect(),S=orb.getBoundingClientRect();
   const a=(147+(Math.random()*6-3))*Math.PI/180,dx=Math.cos(a),dy=Math.sin(a);
   /* aim through the upper half of the stage, then extend both ways until off-screen (+ tail) */
