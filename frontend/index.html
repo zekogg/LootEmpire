@@ -251,22 +251,24 @@ svg.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-l
 .nav svg.bg path.hl{fill:none;stroke:rgba(255,255,255,.06);stroke-width:1}
 .tabs{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr 80px 1fr 1fr;padding:0 4px}
 /* capsule hugs icon + label (width set per tab), 58px tall, kept ≥7px from the bar's rounded ends */
-.blob{position:absolute;left:0;top:7px;width:50px;height:58px;border-radius:29px;background-color:var(--bc,#9d7bff);transition:background-color .25s,box-shadow .25s;transform:scale(0);pointer-events:none;
+.blob{position:absolute;left:0;top:0;width:50px;height:58px;border-radius:29px;background-color:var(--bc,#9d7bff);transition:background-color .25s,box-shadow .25s;transform:scale(0);pointer-events:none;
   box-shadow:0 8px 18px -8px var(--bc,#9d7bff),0 0 0 1px rgba(0,0,0,.25),inset 0 0 0 1px rgba(255,255,255,.22),inset 0 2px 3px rgba(255,255,255,.3),inset 0 -4px 8px rgba(0,0,0,.18)}
 /* bubble look: soft top gloss + a small shine spot */
 .blob::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,rgba(255,255,255,.26),rgba(255,255,255,0) 46%,rgba(0,0,0,.12))}
-.blob::before{content:"";position:absolute;left:16%;top:7%;width:36%;height:20%;border-radius:50%;background:radial-gradient(ellipse at 50% 45%,rgba(255,255,255,.6),rgba(255,255,255,0) 70%);transform:rotate(-18deg);z-index:1}
+.blob::before{content:"";position:absolute;left:16%;top:7%;width:36%;height:20%;border-radius:50%;background:radial-gradient(ellipse at 50% 45%,rgba(255,255,255,.6),rgba(255,255,255,0) 70%);transform:rotate(-18deg);z-index:1;transition:opacity .2s}
+/* on Earn the capsule shrinks into a small chrome line under the label */
+.blob.mini{--bc:#dfe6ef;background-image:linear-gradient(90deg,#7d8a9d,#fff 50%,#7d8a9d);box-shadow:0 0 6px rgba(225,235,250,.7),0 1px 0 rgba(0,0,0,.4)}
+.blob.mini::before,.blob.mini::after{opacity:0}
 /* ring that pops out when the capsule lands */
-.bub{position:absolute;left:0;top:7px;height:58px;border-radius:29px;border:2px solid var(--bc,#9d7bff);pointer-events:none;opacity:0}
+.bub{position:absolute;left:0;top:0;height:58px;border-radius:29px;border:2px solid var(--bc,#9d7bff);pointer-events:none;opacity:0}
 .tab{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding-top:14px;color:#7d8899;z-index:1}
 .tab .ic{height:26px;display:grid;place-items:center;transition:color .3s .08s,transform .35s cubic-bezier(.3,1.6,.5,1)}
 .tab .lb{font:600 11px var(--font);letter-spacing:-.01em;transition:color .3s .08s}
+.tab[data-k="friends"] .lb{font-size:10px;letter-spacing:-.02em} /* fits inside the 50px capsule */
 .tab.on .ic{color:#fff;transform:translateY(-1px) scale(1.06)}.tab.on .lb{color:#fff;text-shadow:0 1px 1px rgba(0,0,0,.2)}
 .badge{position:absolute;top:4px;left:calc(50% + 6px);min-width:18px;height:18px;border-radius:9px;background:#ff3b4a;color:#fff;font:700 11px var(--font);display:grid;place-items:center;padding:0 5px;border:2px solid var(--bar);z-index:2}
 .mid{position:relative;display:flex;align-items:flex-end;justify-content:center;padding-bottom:10px;font:700 12px var(--font);color:#7d8899;transition:color .3s}
 .mid.on{color:var(--earn);text-shadow:0 0 6px rgba(225,235,250,.6);padding-bottom:12px}
-/* active Earn: small chrome capsule under the label */
-.mid.on::after{content:"";position:absolute;left:50%;bottom:3px;width:24px;height:4px;margin-left:-12px;border-radius:2px;background:linear-gradient(90deg,#7d8a9d,#fff 50%,#7d8a9d);box-shadow:0 0 6px rgba(225,235,250,.7),0 1px 0 rgba(0,0,0,.4)}
 /* Earn: 58px button holding a 76px Canvas 2D vault dial (drawn by Vault below), seated on the bar's top edge in the bar color.
    The dial turns and the sapphire glints only while Earn is the active section; the silver glow is described at .ring. */
 .earn{position:absolute;left:50%;top:-25px;width:58px;height:58px;margin-left:-29px;border-radius:50%;overflow:visible;display:grid;place-items:center;z-index:2;padding:0;border:0;
@@ -540,24 +542,29 @@ function shape(){const W=nav.clientWidth,cx=W/2,h=72,r=36;
   const svg=$('#navbg');svg.setAttribute('viewBox',`0 -50 ${W} 122`);$('#nb').setAttribute('d',d);
   $('#nbh').setAttribute('d',`M${r} 1.2H${W-r}`);place()}
 /* capsule geometry for tab k: width hugs icon+label, x clamped inside the bar */
-function geo(k){const W=nav.clientWidth;if(k==='earn')return{x:W/2-CW/2,w:CW,s:0};const t=tabs.find(x=>x.dataset.k===k);
-  const w=CW,c=t.offsetLeft+t.offsetWidth/2;
-  return{x:Math.max(INSET,Math.min(W-INSET-w,c-w/2)),w,s:1}}
+/* Earn: the capsule becomes a 24×4 chrome line 3px under the Earn label */
+const LINE_W=24,LINE_H=4;
+function geo(k){const W=nav.clientWidth;
+  if(k==='earn'){const y=$('#midlb').getBoundingClientRect().bottom-nav.getBoundingClientRect().top-3-LINE_H;return{x:W/2-LINE_W/2,y,w:LINE_W,h:LINE_H,s:1,mini:true}}
+  const t=tabs.find(x=>x.dataset.k===k),w=CW,c=t.offsetLeft+t.offsetWidth/2;
+  return{x:Math.max(INSET,Math.min(W-INSET-w,c-w/2)),y:7,w,h:58,s:1}}
+const TF=(g,sx=g.s,sy=sx)=>`translate(${g.x}px,${g.y}px) scale(${sx},${sy})`;
 const colOf=k=>getComputedStyle(tabs.find(x=>x.dataset.k===k)).getPropertyValue('--c').trim();
-function place(){const g=geo(cur);blob.getAnimations().forEach(a=>a.cancel());blob.style.width=g.w+'px';blob.style.transform=`translateX(${g.x}px) scale(${g.s})`}
+function place(){const g=geo(cur);blob.getAnimations().forEach(a=>a.cancel());blob.classList.toggle('mini',!!g.mini);blob.style.width=g.w+'px';blob.style.height=g.h+'px';blob.style.transform=TF(g)}
 /* landing: jelly wobble + a ring that pops out and fades */
 function bubble(b,col){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  const T=(sx,sy)=>`translateX(${b.x}px) scale(${sx},${sy})`;
-  blob.animate([{transform:T(1,1)},{transform:T(1.13,.87),offset:.22},{transform:T(.94,1.07),offset:.5},{transform:T(1.03,.97),offset:.75},{transform:T(1,1)}],{duration:460,easing:'ease-out'});
-  const r=document.createElement('i');r.className='bub';r.style.cssText=`width:${b.w}px;--bc:${col}`;blob.after(r);
-  r.animate([{transform:`translateX(${b.x}px) scale(1)`,opacity:.75},{transform:`translateX(${b.x}px) scale(1.35,1.25)`,opacity:0}],{duration:480,easing:'cubic-bezier(.2,.7,.3,1)'}).onfinish=()=>r.remove()}
+  const T=(sx,sy)=>TF(b,sx,sy),m=b.mini;
+  blob.animate([{transform:T(1,1)},{transform:T(m?1.3:1.13,m?.7:.87),offset:.22},{transform:T(.94,1.07),offset:.5},{transform:T(1.03,.97),offset:.75},{transform:T(1,1)}],{duration:460,easing:'ease-out'});
+  const r=document.createElement('i');r.className='bub';r.style.cssText=`width:${b.w}px;height:${b.h}px;--bc:${col}`+(m?';border-width:1.5px':'');blob.after(r);
+  r.animate([{transform:TF(b,1),opacity:.75},{transform:m?TF(b,1.7,3.2):TF(b,1.35,1.25),opacity:0}],{duration:480,easing:'cubic-bezier(.2,.7,.3,1)'}).onfinish=()=>r.remove()}
 function go(k){if(k===cur)return;const prev=cur;cur=k;$('#scroll').dataset.v=k;blob.getAnimations().forEach(a=>a.cancel());
   tabs.forEach(t=>t.classList.toggle('on',t.dataset.k===k));earn.classList.toggle('on',k==='earn');$('#midlb').classList.toggle('on',k==='earn');
-  const a=geo(prev),b=geo(k);if(prev==='earn'){a.w=b.w;a.x=nav.clientWidth/2-b.w/2}if(k==='earn'){b.w=a.w;b.x=nav.clientWidth/2-a.w/2}
-  if(k!=='earn')blob.style.setProperty('--bc',colOf(k));
-  const dist=Math.abs(b.x-a.x),mw=Math.round((a.w+b.w)/2+Math.min(26,dist*.12)),ms=Math.max(.55,(a.s+b.s)/2),mx=(a.x+a.w/2+b.x+b.w/2)/2-mw/2;
-  const anim=blob.animate([{transform:`translateX(${a.x}px) scale(${a.s})`,width:a.w+'px'},{transform:`translateX(${mx}px) scale(${ms},${.88*ms})`,width:mw+'px',offset:.5},{transform:`translateX(${b.x}px) scale(${b.s})`,width:b.w+'px'}],{duration:CAPSULE_MS,easing:'cubic-bezier(.6,0,.3,1)',fill:'forwards'});
-  anim.onfinish=()=>{blob.style.width=b.w+'px';blob.style.transform=`translateX(${b.x}px) scale(${b.s})`;anim.cancel();if(k!=='earn'&&cur===k)bubble(b,colOf(k))};
+  const a=geo(prev),b=geo(k),col=k==='earn'?'#dfe6ef':colOf(k);
+  /* the chrome line drops its gradient as it grows back; the colour slides to the new tab's */
+  blob.classList.remove('mini');blob.style.setProperty('--bc',col);
+  const dist=Math.abs(b.x-a.x),mw=Math.round((a.w+b.w)/2+Math.min(26,dist*.12)),mh=(a.h+b.h)/2,mx=(a.x+a.w/2+b.x+b.w/2)/2-mw/2,my=(a.y+a.h/2+b.y+b.h/2)/2-mh/2,M={x:mx,y:my};
+  const anim=blob.animate([{transform:TF(a),width:a.w+'px',height:a.h+'px'},{transform:TF(M,1,.88),width:mw+'px',height:mh+'px',offset:.5},{transform:TF(b),width:b.w+'px',height:b.h+'px'}],{duration:CAPSULE_MS,easing:'cubic-bezier(.6,0,.3,1)',fill:'forwards'});
+  anim.onfinish=()=>{blob.style.width=b.w+'px';blob.style.height=b.h+'px';blob.style.transform=TF(b);anim.cancel();if(cur===k){blob.classList.toggle('mini',!!b.mini);bubble(b,col)}};
   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.dataset.v===k));$('#scroll').scrollTop=0;if(k==='wallet')fitWallet();
   if(k==='earn')Mascot.resume();else{Mascot.pause();document.getElementById('sky').replaceChildren()}Vault.sync()}
 tabs.forEach(t=>t.addEventListener('click',()=>go(t.dataset.k)));earn.addEventListener('click',()=>go('earn'));
