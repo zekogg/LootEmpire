@@ -234,6 +234,9 @@ svg.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-l
 .tbtn{flex:none;display:flex;align-items:center;gap:6px;height:36px;padding:0 15px;border-radius:12px;color:#fff;font:700 13.5px var(--font);font-variant-numeric:tabular-nums;
   background:linear-gradient(180deg,#5cb2f9,#2f88e6);box-shadow:0 3px 0 #1c5fa8,inset 0 1px 0 rgba(255,255,255,.4);transition:transform .1s,box-shadow .1s}
 .tbtn:active{transform:translateY(2px);box-shadow:0 1px 0 #1c5fa8}
+/* emerald Claim (same family as Collect Rewards), easing slightly darker toward the bottom */
+.tbtn.claim{background:linear-gradient(180deg,#3ddc96,#14a466);box-shadow:0 3px 0 #0c7046,inset 0 1px 0 rgba(255,255,255,.42);text-shadow:0 1px 0 rgba(0,70,40,.25)}
+.tbtn.claim:active{box-shadow:0 1px 0 #0c7046}
 .tbtn svg{width:12px;height:12px;fill:#fff}
 .spn{position:relative;padding:14px 12px 12px;border-radius:20px;overflow:hidden;background:radial-gradient(120% 80% at 100% 0,rgba(157,123,255,.22),transparent 60%),#1f2935;border:1px solid rgba(157,123,255,.25)}
 .spn .spn-top{display:flex;align-items:center;gap:12px}
@@ -378,7 +381,7 @@ svg.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-l
           <div class="tk-h" style="--k:#a3e635"><i></i><b>Check-in</b><span class="dn">0/0 done</span></div>
           <div class="tk" data-r="25" style="--t1:#a3e635;--t2:#5d9a0c"><span class="ti"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><path d="m9.2 9.6 2 2 3.8-3.8"/></svg></span>
             <div class="bd"><b>Daily check-in</b><p>Check in every day to keep your streak</p><span class="rw"><span class="goldCoin"><svg viewBox="0 0 24 24" fill="#8a5a00"><path d="M3 8l4.5 3.5L12 5l4.5 6.5L21 8l-2 10H5z"/></svg></span>+25</span></div>
-            <button class="tbtn" type="button">Claim</button></div>
+            <button class="tbtn claim" type="button">Claim</button></div>
         </div>
         <div class="tk-pan" data-p="exclusive" hidden>
           <div class="tk-h" style="--k:#a98bff"><i></i><b>Exclusive</b><span class="dn">0/0 done</span></div>
