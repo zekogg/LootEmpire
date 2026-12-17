@@ -178,13 +178,14 @@ svg.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-l
 .sx-icon::before{content:"";position:absolute;inset:8px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--g) 32%,transparent),transparent 70%);filter:blur(8px)}
 .sx-icon>*{position:relative;width:100%;height:100%;object-fit:contain}
 .view[data-v="wallet"] .ne-h{margin:6px 0 12px}
+.view:not([data-v="wallet"]) .ne-h+.sx-icon{margin-top:-12px}
 .scroll[data-v="wallet"]{padding-bottom:118px}
 /* short phones: tighten the wallet so it still fits on one screen */
 @media (max-height:690px){.view[data-v="wallet"] .ne-h{margin:2px 0 8px}#walletIcon{width:58px;height:58px;margin-bottom:8px}.wl-acts{margin:10px 6px 8px}.wl-bal{padding-top:10px;padding-bottom:11px}}
 
 /* wallet: "Assets" header + payout proof */
 .wl-hd{grid-column:1/-1;display:flex;flex-direction:column;align-items:center;gap:5px;margin:-2px 0 -2px;color:#dfe6ef;font:700 12.5px var(--font);letter-spacing:.02em}
-.wl-hd i{width:18px;height:2px;border-radius:1px;background:linear-gradient(90deg,#3d9df2,#ff4f8b)}
+.wl-hd i{width:18px;height:2px;border-radius:1px;background:#1f5fc4}
 .wl-proof{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:40px;margin-top:10px;border-radius:14px;overflow:hidden;color:#fff;font:700 14px var(--font);
   background:repeating-linear-gradient(115deg,rgba(255,255,255,.06) 0 1px,transparent 1px 13px),linear-gradient(90deg,rgba(61,157,242,.26),rgba(157,123,255,.22) 50%,rgba(255,79,139,.26));
   border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
@@ -232,7 +233,7 @@ svg.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-l
 .tbtn:active{transform:translateY(2px);box-shadow:0 1px 0 #1c5fa8}
 .tbtn svg{width:12px;height:12px;fill:#fff}
 .spn{position:relative;padding:14px 12px 12px;border-radius:20px;overflow:hidden;background:radial-gradient(120% 80% at 100% 0,rgba(157,123,255,.22),transparent 60%),#1f2935;border:1px solid rgba(157,123,255,.25)}
-.spn .spn-top{display:flex;align-items:flex-start;gap:12px}
+.spn .spn-top{display:flex;align-items:center;gap:12px}
 .spn-hd{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .spn .spn-top .ti{width:46px;height:46px;border-radius:14px;flex:none;display:grid;place-items:center;background:linear-gradient(180deg,#b392ff,#7a4ff0);box-shadow:0 6px 16px rgba(122,79,240,.4),inset 0 1px 0 rgba(255,255,255,.4)}
 .spn .spn-top .ti svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -241,12 +242,11 @@ svg.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-l
 .spn .ag{flex:none;display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:10px;background:rgba(157,123,255,.18);color:#c3aeff;font:700 11px var(--font);vertical-align:2px}
 .spn .ag svg{width:11px;height:11px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .spn .spn-top p{margin:3px 0 0;color:var(--hint);font:500 12px var(--font)}
-.spn .spn-top .rw{margin-top:8px}
 .spn .tk{margin-top:12px;background:rgba(0,0,0,.18)}
 
 /* ---------- tab bar ---------- */
 .nav{position:absolute;left:max(14px,env(safe-area-inset-left,0px));right:max(14px,env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));height:72px;z-index:20}
-.nav svg.bg{position:absolute;left:0;top:-50px;width:100%;height:122px;overflow:visible;filter:drop-shadow(0 16px 26px rgba(0,0,0,.5))}
+.nav svg.bg{position:absolute;left:0;top:-50px;width:100%;height:122px;overflow:visible;pointer-events:none;filter:drop-shadow(0 16px 26px rgba(0,0,0,.5))}
 .nav svg.bg path{fill:var(--bar);stroke:rgba(0,0,0,.8);stroke-width:1.2}
 .nav svg.bg path.hl{fill:none;stroke:rgba(255,255,255,.06);stroke-width:1}
 .tabs{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr 80px 1fr 1fr;padding:0 4px}
@@ -362,7 +362,7 @@ svg.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-l
         <div class="tk-pan" data-p="daily">
           <div class="tk-h" style="--k:#35cde3"><i></i><b>Daily</b><span class="dn">0/0 done</span></div>
           <div class="spn">
-            <div class="spn-top"><span class="ti"><svg viewBox="0 0 24 24"><path d="M3 10.5v3a1.5 1.5 0 0 0 1.5 1.5H7l6 4V5L7 9H4.5A1.5 1.5 0 0 0 3 10.5z"/><path d="M17 9a4 4 0 0 1 0 6M8 15l1 4.5"/></svg></span><div class="bd"><div class="spn-hd"><b>Sponsored tasks</b><span class="ag"><svg viewBox="0 0 24 24"><path d="m8.5 12.5 2.2 2.2 4.8-4.8"/><circle cx="12" cy="12" r="9"/></svg>AdsGram</span></div><p>Complete a partner task and earn 60 Gold</p><span class="rw"><span class="goldCoin"><svg viewBox="0 0 24 24" fill="#8a5a00"><path d="M3 8l4.5 3.5L12 5l4.5 6.5L21 8l-2 10H5z"/></svg></span>+60</span></div></div>
+            <div class="spn-top"><span class="ti"><svg viewBox="0 0 24 24"><path d="M3 10.5v3a1.5 1.5 0 0 0 1.5 1.5H7l6 4V5L7 9H4.5A1.5 1.5 0 0 0 3 10.5z"/><path d="M17 9a4 4 0 0 1 0 6M8 15l1 4.5"/></svg></span><div class="bd"><div class="spn-hd"><b>Sponsored tasks</b><span class="ag"><svg viewBox="0 0 24 24"><path d="m8.5 12.5 2.2 2.2 4.8-4.8"/><circle cx="12" cy="12" r="9"/></svg>AdsGram</span></div><p>Complete a partner task and earn 60 Gold</p></div></div>
             <div class="tk" data-r="60" style="--t1:#5b6676;--t2:#3a4452"><span class="ti"><svg viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="16" rx="3"/><circle cx="9" cy="9.5" r="1.8"/><path d="m20.5 15-4.5-4.5L6 20"/></svg></span>
             <div class="bd"><b>Sponsored task name here</b><p>Short sponsor description goes here</p><span class="rw"><span class="goldCoin"><svg viewBox="0 0 24 24" fill="#8a5a00"><path d="M3 8l4.5 3.5L12 5l4.5 6.5L21 8l-2 10H5z"/></svg></span>+60</span></div>
             <button class="tbtn" type="button">Start</button></div>
@@ -579,10 +579,15 @@ function go(k){if(k===cur)return;const prev=cur;cur=k;$('#scroll').dataset.v=k;b
   const dist=Math.abs(b.x-a.x),mw=Math.round((a.w+b.w)/2+Math.min(26,dist*.12)),ms=Math.max(.55,(a.s+b.s)/2),mx=(a.x+a.w/2+b.x+b.w/2)/2-mw/2;
   const anim=blob.animate([{transform:`translateX(${a.x}px) scale(${a.s})`,width:a.w+'px'},{transform:`translateX(${mx}px) scale(${ms},${.88*ms})`,width:mw+'px',offset:.5},{transform:`translateX(${b.x}px) scale(${b.s})`,width:b.w+'px'}],{duration:CAPSULE_MS,easing:'cubic-bezier(.6,0,.3,1)',fill:'forwards'});
   anim.onfinish=()=>{blob.style.width=b.w+'px';blob.style.transform=`translateX(${b.x}px) scale(${b.s})`;anim.cancel();if(k!=='earn'&&cur===k)bubble(b,colOf(k))};
-  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.dataset.v===k));$('#scroll').scrollTop=0;
+  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.dataset.v===k));$('#scroll').scrollTop=0;if(k==='wallet')fitWallet();
   if(k==='earn')Mascot.resume();else{Mascot.pause();document.getElementById('sky').replaceChildren()}}
 tabs.forEach(t=>t.addEventListener('click',()=>go(t.dataset.k)));earn.addEventListener('click',()=>go('earn'));
 addEventListener('resize',shape);shape();
+function fitWallet(){if(cur!=='wallet')return;const ic=$('#walletIcon'),pf=$('.wl-proof'),sc=$('#scroll'),vw=pf.closest('.view');
+  /* measured against the view itself so its slide-in animation doesn't skew the result */
+  const bottom=sc.getBoundingClientRect().top+vw.offsetTop-sc.scrollTop+pf.getBoundingClientRect().bottom-vw.getBoundingClientRect().top,target=nav.getBoundingClientRect().top-43;
+  const sz=Math.round(Math.max(58,Math.min(132,ic.offsetHeight+target-bottom)));ic.style.width=ic.style.height=sz+'px'}
+addEventListener('resize',fitWallet);
 document.fonts&&document.fonts.ready.then(shape);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)Mascot.pause();else if(cur==='earn')Mascot.resume()});
 render();Mascot.set('idle');
