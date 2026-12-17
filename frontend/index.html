@@ -219,8 +219,8 @@ svg.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-l
 .tk .ti{width:46px;height:46px;border-radius:14px;flex:none;display:grid;place-items:center;background:linear-gradient(180deg,var(--t1),var(--t2));box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 4px 10px rgba(0,0,0,.25)}
 .tk .ti svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .tk .bd{flex:1;min-width:0}
-.tk .bd b{display:block;font:700 14.5px var(--font);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tk .bd p{margin:2px 0 0;color:var(--hint);font:500 12px var(--font);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tk .bd b{display:block;font:700 14.5px/1.25 var(--font)}
+.tk .bd p{margin:3px 0 0;color:var(--hint);font:500 12px/1.35 var(--font)}
 .rw{display:inline-flex;align-items:center;gap:5px;height:24px;margin-top:7px;padding:0 9px 0 3px;border-radius:12px;background:rgba(255,200,61,.1);border:1px solid rgba(255,200,61,.35);color:#ffcf4a;font:800 12.5px var(--font);font-variant-numeric:tabular-nums}
 .rw .goldCoin{width:18px;height:18px}.rw .goldCoin svg{width:11px;height:11px}
 .prg{display:flex;align-items:center;gap:6px;margin-top:6px;color:var(--hint);font:600 11.5px var(--font);white-space:nowrap}
@@ -232,15 +232,16 @@ svg.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-l
 .tbtn:active{transform:translateY(2px);box-shadow:0 1px 0 #1c5fa8}
 .tbtn svg{width:12px;height:12px;fill:#fff}
 .spn{position:relative;padding:14px 12px 12px;border-radius:20px;overflow:hidden;background:radial-gradient(120% 80% at 100% 0,rgba(157,123,255,.22),transparent 60%),#1f2935;border:1px solid rgba(157,123,255,.25)}
-.spn .spn-top{display:flex;align-items:center;gap:12px}
+.spn .spn-top{display:flex;align-items:flex-start;gap:12px}
+.spn-hd{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .spn .spn-top .ti{width:46px;height:46px;border-radius:14px;flex:none;display:grid;place-items:center;background:linear-gradient(180deg,#b392ff,#7a4ff0);box-shadow:0 6px 16px rgba(122,79,240,.4),inset 0 1px 0 rgba(255,255,255,.4)}
 .spn .spn-top .ti svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .spn .spn-top .bd{flex:1;min-width:0}
 .spn .spn-top b{font:700 15.5px var(--font)}
-.spn .ag{display:inline-flex;align-items:center;gap:4px;margin-left:6px;padding:2px 8px;border-radius:10px;background:rgba(157,123,255,.18);color:#c3aeff;font:700 11px var(--font);vertical-align:2px}
+.spn .ag{flex:none;display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:10px;background:rgba(157,123,255,.18);color:#c3aeff;font:700 11px var(--font);vertical-align:2px}
 .spn .ag svg{width:11px;height:11px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .spn .spn-top p{margin:3px 0 0;color:var(--hint);font:500 12px var(--font)}
-.spn .spn-top .rw{margin:0;flex:none}
+.spn .spn-top .rw{margin-top:8px}
 .spn .tk{margin-top:12px;background:rgba(0,0,0,.18)}
 
 /* ---------- tab bar ---------- */
@@ -351,17 +352,17 @@ svg.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-l
       </div>
       <div class="ste" id="ste"><span class="lb">Still to earn</span><span class="val"><span class="goldCoin"><svg viewBox="0 0 24 24" fill="#8a5a00"><path d="M3 8l4.5 3.5L12 5l4.5 6.5L21 8l-2 10H5z"/></svg></span><b id="steVal">0</b></span></div>
       <div class="tk-cats" id="tkCats">
-        <button class="tk-cat on" data-p="daily" style="--k:#3fd08a;--k2:#169e5e" type="button"><span class="tile"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/><path d="m9 15 2 2 4-4"/></svg><span class="badge"></span></span><span class="nm">Daily</span></button>
-        <button class="tk-cat" data-p="checkin" style="--k:#4ea6f5;--k2:#2a74d6" type="button"><span class="tile"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><path d="m9.2 9.6 2 2 3.8-3.8"/></svg><span class="badge"></span></span><span class="nm">Check-in</span></button>
+        <button class="tk-cat on" data-p="daily" style="--k:#35cde3;--k2:#1593b8" type="button"><span class="tile"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/><path d="m9 15 2 2 4-4"/></svg><span class="badge"></span></span><span class="nm">Daily</span></button>
+        <button class="tk-cat" data-p="checkin" style="--k:#ff6b7a;--k2:#e03a52" type="button"><span class="tile"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><path d="m9.2 9.6 2 2 3.8-3.8"/></svg><span class="badge"></span></span><span class="nm">Check-in</span></button>
         <button class="tk-cat" data-p="exclusive" style="--k:#a98bff;--k2:#7049e6" type="button"><span class="tile"><svg viewBox="0 0 24 24"><path d="M6.5 4h11l3.5 5-9 11L3 9z"/><path d="M3 9h18M9.5 4 8 9l4 11 4-11-1.5-5"/></svg><span class="badge"></span></span><span class="nm">Exclusive</span></button>
         <button class="tk-cat" data-p="partner" style="--k:#ffa24a;--k2:#ea6f12" type="button"><span class="tile"><svg viewBox="0 0 24 24"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></svg><span class="badge"></span></span><span class="nm">Partner</span></button>
       </div>
       <!-- task panels: each .tk with data-r (reward in Gold) counts toward "done" and "Still to earn" -->
       <div id="tkPans">
         <div class="tk-pan" data-p="daily">
-          <div class="tk-h" style="--k:#3fd08a"><i></i><b>Daily</b><span class="dn">0/0 done</span></div>
+          <div class="tk-h" style="--k:#35cde3"><i></i><b>Daily</b><span class="dn">0/0 done</span></div>
           <div class="spn">
-            <div class="spn-top"><span class="ti"><svg viewBox="0 0 24 24"><path d="M3 10.5v3a1.5 1.5 0 0 0 1.5 1.5H7l6 4V5L7 9H4.5A1.5 1.5 0 0 0 3 10.5z"/><path d="M17 9a4 4 0 0 1 0 6M8 15l1 4.5"/></svg></span><div class="bd"><b>Sponsored tasks</b><span class="ag"><svg viewBox="0 0 24 24"><path d="m8.5 12.5 2.2 2.2 4.8-4.8"/><circle cx="12" cy="12" r="9"/></svg>AdsGram</span><p>Complete a partner task and earn 60 Gold</p></div><span class="rw"><span class="goldCoin"><svg viewBox="0 0 24 24" fill="#8a5a00"><path d="M3 8l4.5 3.5L12 5l4.5 6.5L21 8l-2 10H5z"/></svg></span>+60</span></div>
+            <div class="spn-top"><span class="ti"><svg viewBox="0 0 24 24"><path d="M3 10.5v3a1.5 1.5 0 0 0 1.5 1.5H7l6 4V5L7 9H4.5A1.5 1.5 0 0 0 3 10.5z"/><path d="M17 9a4 4 0 0 1 0 6M8 15l1 4.5"/></svg></span><div class="bd"><div class="spn-hd"><b>Sponsored tasks</b><span class="ag"><svg viewBox="0 0 24 24"><path d="m8.5 12.5 2.2 2.2 4.8-4.8"/><circle cx="12" cy="12" r="9"/></svg>AdsGram</span></div><p>Complete a partner task and earn 60 Gold</p><span class="rw"><span class="goldCoin"><svg viewBox="0 0 24 24" fill="#8a5a00"><path d="M3 8l4.5 3.5L12 5l4.5 6.5L21 8l-2 10H5z"/></svg></span>+60</span></div></div>
             <div class="tk" data-r="60" style="--t1:#5b6676;--t2:#3a4452"><span class="ti"><svg viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="16" rx="3"/><circle cx="9" cy="9.5" r="1.8"/><path d="m20.5 15-4.5-4.5L6 20"/></svg></span>
             <div class="bd"><b>Sponsored task name here</b><p>Short sponsor description goes here</p><span class="rw"><span class="goldCoin"><svg viewBox="0 0 24 24" fill="#8a5a00"><path d="M3 8l4.5 3.5L12 5l4.5 6.5L21 8l-2 10H5z"/></svg></span>+60</span></div>
             <button class="tbtn" type="button">Start</button></div>
@@ -375,8 +376,8 @@ svg.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-l
             <button class="tbtn" type="button"><svg viewBox="0 0 24 24"><path d="M7 4.8v14.4a1 1 0 0 0 1.5.86l12-7.2a1 1 0 0 0 0-1.72l-12-7.2A1 1 0 0 0 7 4.8z"/></svg>0/10</button></div>
         </div>
         <div class="tk-pan" data-p="checkin" hidden>
-          <div class="tk-h" style="--k:#4ea6f5"><i></i><b>Check-in</b><span class="dn">0/0 done</span></div>
-          <div class="tk" data-r="25" style="--t1:#4ea6f5;--t2:#2a74d6"><span class="ti"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><path d="m9.2 9.6 2 2 3.8-3.8"/></svg></span>
+          <div class="tk-h" style="--k:#ff6b7a"><i></i><b>Check-in</b><span class="dn">0/0 done</span></div>
+          <div class="tk" data-r="25" style="--t1:#ff6b7a;--t2:#e03a52"><span class="ti"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><path d="m9.2 9.6 2 2 3.8-3.8"/></svg></span>
             <div class="bd"><b>Daily check-in</b><p>Check in every day to keep your streak</p><span class="rw"><span class="goldCoin"><svg viewBox="0 0 24 24" fill="#8a5a00"><path d="M3 8l4.5 3.5L12 5l4.5 6.5L21 8l-2 10H5z"/></svg></span>+25</span></div>
             <button class="tbtn" type="button">Claim</button></div>
         </div>
