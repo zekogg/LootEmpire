@@ -208,11 +208,11 @@ svg.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-l
 .tk-cat .tile svg{width:24px;height:24px;stroke:var(--k);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:stroke .3s}
 .tk-cat .nm{padding:3px 10px;border-radius:11px;color:#c3ccd8;font:700 12.5px var(--font);transition:background .3s,color .3s}
 .tk-cat.on .tile{background:linear-gradient(180deg,var(--k),var(--k2));border-color:rgba(255,255,255,.28);transform:translateY(-2px);
-  box-shadow:0 3px 0 color-mix(in srgb,var(--k2) 65%,#000),0 8px 18px color-mix(in srgb,var(--k) 45%,transparent),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -3px 0 rgba(0,0,0,.15)}
-/* press: the selected tile sinks onto its edge like a 3D button; others shrink a little (class set from JS so quick taps show too) */
+  box-shadow:0 8px 18px color-mix(in srgb,var(--k) 45%,transparent),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -3px 0 rgba(0,0,0,.15)}
+/* press: the selected tile sinks and its glow dims; others shrink a little (class set from JS so quick taps show too) */
 .tk-cat.press .tile{transform:scale(.92);transition-duration:.08s}
 .tk-cat.on.press .tile{transform:translateY(1px);transition-duration:.08s;
-  box-shadow:0 0 0 color-mix(in srgb,var(--k2) 65%,#000),0 3px 8px color-mix(in srgb,var(--k) 35%,transparent),inset 0 1px 0 rgba(255,255,255,.35),inset 0 -2px 0 rgba(0,0,0,.15)}
+  box-shadow:0 3px 8px color-mix(in srgb,var(--k) 35%,transparent),inset 0 1px 0 rgba(255,255,255,.35),inset 0 -2px 0 rgba(0,0,0,.15)}
 .tk-cat.on .tile svg{stroke:#fff}
 .tk-cat.on .nm{background:linear-gradient(180deg,var(--k),var(--k2));color:#fff}
 .tk-cat .badge{top:-6px;left:auto;right:-7px;border-color:#1c2430}
