@@ -164,6 +164,10 @@ svg.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-l
 .wl-act{display:flex;flex-direction:column;align-items:center;gap:6px;color:#4ea6e8;font:600 13px var(--font)}
 .wl-act i{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,#68b9f0,#2f86dc);box-shadow:0 6px 14px rgba(47,134,220,.26),inset 0 1px 0 rgba(255,255,255,.3)}
 .wl-act svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+/* press feedback for every tappable control (same feel as the Tasks buttons) */
+.wl-act i{transition:transform .1s,box-shadow .1s}.wl-act:active i{transform:translateY(2px) scale(.93);box-shadow:0 2px 6px rgba(47,134,220,.3),inset 0 1px 0 rgba(255,255,255,.3)}
+.wl-proof{transition:transform .1s,filter .1s}.wl-proof:active{transform:translateY(2px) scale(.985);filter:brightness(1.12)}
+
 .wl-cv{display:flex;align-items:center;gap:10px;background:#1f2935;border-radius:18px;padding:12px}
 .wl-cv .wl-ic{width:40px;height:40px;border-radius:12px;background:rgba(255,79,139,.16);display:grid;place-items:center;flex:none}
 .wl-cv .wl-ic svg{width:20px;height:20px;stroke:#ff5a92;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
@@ -171,7 +175,6 @@ svg.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-l
 .wl-cv .wl-t b,.wl-cv .wl-t span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .wl-cv .wl-t b{font:700 14px var(--font)}
 .wl-cv .wl-t span{margin-top:2px;color:var(--hint);font:500 12px var(--font)}
-.wl-cv .wl-btn{height:34px;padding:0 13px;border-radius:11px;background:#3d9cf0;display:grid;place-items:center;font:700 13.5px var(--font);color:#fff;flex:none}
 
 /* ---------- section icons (Tasks / Friends / VIP / Wallet): replace the <svg> inside with <img src="..."> any time ---------- */
 .sx-icon{--g:#ff4f8b;width:72px;height:72px;margin:0 auto 12px;display:grid;place-items:center;position:relative}
@@ -266,6 +269,7 @@ svg.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-l
 .tab .lb{font:600 11px var(--font);letter-spacing:-.01em;transition:color .3s .08s}
 .tab[data-k="friends"] .lb{font-size:10px;letter-spacing:-.02em} /* fits inside the 50px capsule */
 .tab.on .ic{color:#fff;transform:translateY(-1px) scale(1.06)}.tab.on .lb{color:#fff;text-shadow:0 1px 1px rgba(0,0,0,.2)}
+.tab:active .ic,.tk-cat:active .tile{transform:scale(.9);transition-duration:.1s} /* press feedback */
 .badge{position:absolute;top:4px;left:calc(50% + 6px);min-width:18px;height:18px;border-radius:9px;background:#ff3b4a;color:#fff;font:700 11px var(--font);display:grid;place-items:center;padding:0 5px;border:2px solid var(--bar);z-index:2}
 .mid{position:relative;display:flex;align-items:flex-end;justify-content:center;padding-bottom:10px;font:700 12px var(--font);color:#7d8899;transition:color .3s}
 .mid.on{color:var(--earn);text-shadow:0 0 6px rgba(225,235,250,.6);padding-bottom:12px}
@@ -415,7 +419,7 @@ svg.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-l
       </div>
     </section>
     <section class="view" data-v="wallet">
-      <div class="ne-h" style="--c:#ff4f8b"><h1>Wallet</h1><p>About $0.17 in total</p></div>
+      <div class="ne-h" style="--c:#ff4f8b"><h1>Wallet</h1><p>About $0.000 in total</p></div>
       <div class="sx-icon" id="walletIcon">
         <svg viewBox="0 0 120 120" role="img" aria-label="Wallet with cash">
           <defs>
@@ -446,7 +450,7 @@ svg.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-l
       <div class="wl-cv">
         <span class="wl-ic"><svg viewBox="0 0 24 24"><path d="M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4"/></svg></span>
         <div class="wl-t"><b>Convert Gold → USDT</b><span>10,000 Gold = 0.1 USDT</span></div>
-        <button class="wl-btn" type="button">Convert</button>
+        <button class="tbtn" type="button">Convert</button>
       </div>
       <button class="wl-proof" type="button"><svg viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6z"/><path d="m8.8 12 2.2 2.2 4.3-4.4"/></svg>Payout proof<svg class="chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
     </section>
@@ -492,6 +496,7 @@ var MAINTENANCE_ADMIN_ID = 1018495986;
 <script>
 (function(){
 const $=s=>document.querySelector(s);
+document.addEventListener('touchstart',()=>{},{passive:true}); /* lets :active press styles fire on iOS */
 const tg=window.Telegram&&window.Telegram.WebApp;if(tg){tg.ready();tg.expand()}
 
 /* ---------- character slot: 'idle' when stopped, 'run' while mining ----------
