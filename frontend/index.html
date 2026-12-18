@@ -260,6 +260,10 @@ svg.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-l
 .spn .ag{flex:none;display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:10px;background:rgba(157,123,255,.18);color:#c3aeff;font:700 11px var(--font);vertical-align:2px}
 .spn .ag svg{width:11px;height:11px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .spn .spn-top p{margin:3px 0 0;color:var(--hint);font:500 12px var(--font)}
+/* sponsored task: views counter pinned under Start (absolute, so nothing else moves) */
+.spn-btn{position:relative;top:-4px;flex:none;display:flex}
+.spn-cnt{position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:4px;height:18px;padding:0 7px;border-radius:9px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.32);color:#fff;font:700 10.5px var(--font);font-variant-numeric:tabular-nums;white-space:nowrap;pointer-events:none}
+.spn-cnt svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .spn .tk{margin-top:12px;background:rgba(0,0,0,.18)}
 
 /* ---------- tab bar ---------- */
@@ -448,6 +452,76 @@ box-shadow:0 0 0 4px var(--bg),0 4px 12px color-mix(in srgb,var(--i) 45%,transpa
 .ck-go{height:34px;padding:0;width:min(70px,17vw);justify-content:center}
 .tbtn.join{background:linear-gradient(180deg,#b392ff,#7a4ff0);box-shadow:0 3px 0 #5230c0,inset 0 1px 0 rgba(255,255,255,.42)}
 .tbtn.join:active{box-shadow:0 1px 0 #5230c0}
+/* ---------- Wallet sheets (Deposit / Withdraw): slide up from the bottom, two steps each; all classes prefixed ws- ---------- */
+.ws{position:absolute;inset:0;z-index:600}
+.ws-dim{position:absolute;inset:0;background:rgba(5,8,12,.62);opacity:0;transition:opacity .25s}
+.ws.on .ws-dim{opacity:1}
+.ws-sheet{position:absolute;left:0;right:0;bottom:0;max-height:calc(100% - 24px);overflow-y:auto;overscroll-behavior:contain;padding:8px 16px calc(16px + env(safe-area-inset-bottom,0px));border-radius:24px 24px 0 0;background:#17202b;border-top:1px solid rgba(255,255,255,.08);box-shadow:0 -12px 40px rgba(0,0,0,.45);color:#fff;transform:translateY(100%);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.ws.on .ws-sheet{transform:none}
+.ws-sheet svg.ws-s{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ws-grab{display:block;width:38px;height:4px;border-radius:2px;background:#3a4658;margin:0 auto 4px}
+.ws-x,.ws-back{position:absolute;top:14px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#273242;color:#aab5c4}.ws-x{right:14px}.ws-back{left:14px}
+.ws-x svg{width:16px;height:16px;stroke-width:2.4}.ws-back svg{width:17px;height:17px;stroke-width:2.6}
+.ws[data-step="1"] .ws-back{display:none}
+.ws-hero{display:flex;flex-direction:column;align-items:center;gap:5px;margin:12px 0 14px}
+.ws-big{width:54px;height:54px;border-radius:18px;display:grid;place-items:center;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}.ws-big svg{width:27px;height:27px;stroke-width:2.4}
+.ws-bl{background:linear-gradient(135deg,#3dc9ff,#1463ff)}
+.ws-hero b{margin-top:4px;font:800 19px var(--font)}
+.ws-tn{display:flex;align-items:center;gap:6px;height:24px;padding:0 10px 0 4px;border-radius:12px;background:rgba(0,152,234,.13);border:1px solid rgba(0,152,234,.35);color:#7fd0ff;font:700 11.5px var(--font)}
+.ws-ton{width:17px;height:17px;flex:none}
+.ws-stp{display:flex;justify-content:center;gap:6px;margin:-4px 0 5px}.ws-stp span{width:26px;height:4px;border-radius:2px;background:#2c3747;transition:background .25s}
+.ws-stp .on{background:linear-gradient(90deg,#3dc9ff,#1463ff)}
+.ws-stl{text-align:center;color:var(--hint);font:700 11px var(--font);letter-spacing:.06em;margin-bottom:12px}
+.ws-lb{color:var(--hint);font:700 11.5px var(--font);letter-spacing:.03em;margin:0 2px 6px}
+.ws-amt{display:block;border-radius:18px;background:#1f2935;padding:12px;margin-bottom:12px}
+.ws-av{display:flex;justify-content:space-between;color:var(--hint);font:600 12px var(--font)}.ws-av b{color:#fff}
+.ws-big-in{display:flex;align-items:center;gap:10px;margin:8px 2px 2px}.ws-bi2{margin-bottom:12px}
+.ws-num{flex:1;min-width:0;width:100%;padding:0;border:0;outline:0;background:none;color:#fff;font:800 34px/1.1 var(--font);letter-spacing:-.01em}.ws-num::placeholder{color:#4c596b}
+.ws-cur{flex:none;display:flex;align-items:center;gap:7px;height:36px;padding:0 12px 0 7px;border-radius:18px;background:#273242;font:800 14px var(--font)}.ws-cur .usdtCoin{width:22px;height:22px}.ws-cur .usdtCoin svg{width:13px;height:13px}
+.ws-pct{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.ws-pct button{height:32px;border-radius:10px;background:#273242;color:#cfd8e3;font:700 12.5px var(--font)}
+.ws-pct .on{background:rgba(40,140,255,.16);color:#9fd2ff;box-shadow:inset 0 0 0 1px rgba(40,140,255,.5)}
+.ws-in{display:flex;align-items:center;gap:9px;height:50px;padding:0 6px 0 12px;border-radius:14px;background:#0f141b;border:1px solid #2c3747;margin-bottom:12px}
+.ws-in input{flex:1;min-width:0;padding:0;border:0;outline:0;background:none;color:#fff;font:600 14px var(--font)}.ws-in input::placeholder{color:#5d6a7c}
+.ws-mini{flex:none;display:flex;align-items:center;gap:5px;height:36px;padding:0 12px;border-radius:10px;background:#273242;color:#cfd8e3;font:700 12.5px var(--font)}.ws-mini svg{width:15px;height:15px}
+.ws-line{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:0 4px;margin-bottom:14px;color:var(--hint);font:600 11.5px var(--font);white-space:nowrap}.ws-line b{color:#fff}.ws-line i{width:3px;height:3px;border-radius:50%;background:#3a4658}.ws-line .ws-rcv{color:#3ddc96}
+.ws-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:50px;border-radius:15px;color:#fff;font:800 16px var(--font);transition:transform .1s,box-shadow .1s}.ws-btn svg{width:19px;height:19px;stroke-width:2.6}
+.ws-bb{background:linear-gradient(90deg,#3dc9ff,#1463ff);box-shadow:0 4px 0 #0b45b5,inset 0 1px 0 rgba(255,255,255,.4)}.ws-bb:active{transform:translateY(3px);box-shadow:0 1px 0 #0b45b5,inset 0 1px 0 rgba(255,255,255,.4)}
+.ws-btn:disabled{filter:saturate(.55);opacity:.55;pointer-events:none}
+.ws-tip{margin:11px 0 0;text-align:center;color:#d9b26a;font:500 12px var(--font)}.ws-tip2{color:var(--hint)}
+.ws-wt{display:flex;align-items:center;justify-content:center;gap:6px;color:#ffb84d}.ws-wt svg{width:15px;height:15px;flex:none}.ws-wt b{color:#fff}
+.ws-send{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-radius:16px;background:linear-gradient(90deg,rgba(61,220,150,.14),rgba(61,220,150,.04)),#1f2935;border:1px solid rgba(61,220,150,.3);margin-bottom:8px}
+.ws-send>span{color:#a9e9c9;font:700 12.5px var(--font)}.ws-send b{display:flex;align-items:center;gap:7px;font:800 18px var(--font)}.ws-send .usdtCoin{width:22px;height:22px}.ws-send .usdtCoin svg{width:13px;height:13px}
+.ws-sendb{background:linear-gradient(90deg,rgba(40,140,255,.16),rgba(40,140,255,.04)),#1f2935;border-color:rgba(40,140,255,.35)}.ws-sendb>span{color:#9fd2ff}
+.ws-step{display:flex;align-items:center;gap:11px;padding:11px 10px 11px 11px;border-radius:16px;background:#1f2935;margin-bottom:8px}
+.ws-n{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#273242;color:#9fd4ff;font:800 12px var(--font)}
+.ws-sb{flex:1;min-width:0}.ws-step .ws-lb{margin:0 0 3px}
+.ws-ph3{color:#6f7d90;font:italic 600 13.5px var(--font);word-break:break-all}
+.ws-cpi{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#fff;background:linear-gradient(180deg,#5cb2f9,#2f88e6);box-shadow:0 3px 0 #1c5fa8,inset 0 1px 0 rgba(255,255,255,.4);transition:transform .1s,box-shadow .1s}.ws-cpi svg{width:18px;height:18px}
+.ws-cpi:active{transform:translateY(2px);box-shadow:0 1px 0 #1c5fa8}
+.ws-warn{display:flex;gap:9px;align-items:flex-start;padding:10px 12px;border-radius:14px;background:rgba(255,90,106,.08);border:1px solid rgba(255,90,106,.25);margin:4px 0 14px}
+.ws-warn svg{flex:none;width:17px;height:17px;color:#ff7b88;margin-top:1px}.ws-warn p{margin:0;color:#c8d1dc;font:500 12px/1.45 var(--font)}.ws-warn b{color:#fff}
+.ws-rq-h{display:flex;justify-content:space-between;align-items:center;margin:12px 2px 8px}.ws-rq-h b{font:800 14px var(--font)}.ws-rq-h span{color:var(--hint);font:700 12px var(--font)}
+.ws-rq{display:flex;align-items:center;gap:11px;padding:11px;border-radius:16px;background:#1f2935;margin-bottom:8px}
+.ws-rq:last-of-type{margin-bottom:12px}
+.ws-rqi{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:var(--c);background:color-mix(in srgb,var(--c) 15%,transparent)}.ws-rqi svg{width:21px;height:21px}
+.ws-rq .ws-sb b{display:block;font:700 14px var(--font)}
+.ws-pg{display:flex;align-items:center;gap:8px;margin-top:7px}.ws-pg i{flex:1;max-width:90px;height:5px;border-radius:3px;background:#2c3747;overflow:hidden}.ws-pg u{display:block;height:100%;background:var(--c);border-radius:3px}
+.ws-pg span{color:var(--hint);font:700 11.5px var(--font)}
+.ws-pg em{font-style:normal;padding:2px 7px;border-radius:8px;background:rgba(255,207,74,.12);border:1px solid rgba(255,207,74,.35);color:#ffcf4a;font:700 10px var(--font);white-space:nowrap}
+.ws-go{flex:none;height:34px;padding:0 14px;border-radius:12px;color:#fff;font:700 13px var(--font);background:linear-gradient(180deg,#5cb2f9,#2f88e6);box-shadow:0 3px 0 #1c5fa8,inset 0 1px 0 rgba(255,255,255,.4);transition:transform .1s,box-shadow .1s}.ws-go:active{transform:translateY(2px);box-shadow:0 1px 0 #1c5fa8}
+/* Convert sheet (Gold → USDT) */
+.ws-rate{display:flex;align-items:center;gap:6px;height:24px;padding:0 10px 0 4px;border-radius:12px;background:rgba(61,220,150,.1);border:1px solid rgba(61,220,150,.38);color:#ffcf4a;font:700 11.5px var(--font)}.ws-rate .goldCoin{width:17px;height:17px}.ws-rate .goldCoin svg{width:10px;height:10px}
+.ws-rate .cv-u{color:#3ddc96;font-weight:800;margin-left:-2px}
+.cv-wrap{position:relative;display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.cv-box{display:block;padding:12px 12px 13px 14px;border-radius:18px;background:#1f2935;border:1px solid rgba(255,255,255,.06)}
+.cv-top{display:flex;justify-content:space-between;align-items:center;color:var(--hint);font:600 12.5px var(--font)}.cv-top b{color:#cfd8e3;font-variant-numeric:tabular-nums}
+.cv-max{margin-left:8px;color:#4ea6e8;font:800 12.5px var(--font)}
+.cv-row{display:flex;align-items:center;gap:10px;margin-top:8px}
+.cv-get{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;font:800 34px/1.1 var(--font);letter-spacing:-.01em;color:#4c596b}.cv-get.on{color:#fff}
+.cv-tok{flex:none;display:flex;align-items:center;gap:8px;height:40px;padding:0 14px 0 7px;border-radius:20px;background:#273242;font:800 15px var(--font)}
+.cv-tok .goldCoin,.cv-tok .usdtCoin{width:26px;height:26px}.cv-tok .goldCoin svg{width:15px;height:15px}.cv-tok .usdtCoin svg{width:15px;height:15px}
+.cv-mid{position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:13px;display:grid;place-items:center;background:#273242;color:#fff;box-shadow:0 0 0 5px #17202b}.cv-mid svg{width:20px;height:20px;stroke-width:2.6}
+@media (prefers-reduced-motion:reduce){.ws-sheet,.ws-dim{transition:none}}
 </style>
 </head>
 <body>
@@ -514,7 +588,7 @@ box-shadow:0 0 0 4px var(--bg),0 4px 12px color-mix(in srgb,var(--i) 45%,transpa
             <div class="spn-top"><span class="ti"><svg viewBox="0 0 24 24"><path d="M3 10.5v3a1.5 1.5 0 0 0 1.5 1.5H7l6 4V5L7 9H4.5A1.5 1.5 0 0 0 3 10.5z"/><path d="M17 9a4 4 0 0 1 0 6M8 15l1 4.5"/></svg></span><div class="bd"><div class="spn-hd"><b>Sponsored tasks</b><span class="ag"><svg viewBox="0 0 24 24"><path d="m8.5 12.5 2.2 2.2 4.8-4.8"/><circle cx="12" cy="12" r="9"/></svg>AdsGram</span></div><p>Complete a partner task and earn 25 Gold</p></div></div>
             <div class="tk" data-r="25" style="--t1:#5b6676;--t2:#3a4452"><span class="tk-col"><span class="ti"><svg viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="16" rx="3"/><circle cx="9" cy="9.5" r="1.8"/><path d="m20.5 15-4.5-4.5L6 20"/></svg></span><span class="rw"><span class="goldCoin"><svg viewBox="0 0 24 24" fill="#8a5a00"><path d="M3 8l4.5 3.5L12 5l4.5 6.5L21 8l-2 10H5z"/></svg></span>+25</span></span>
             <div class="bd"><b>Sponsored task name here</b><p>Short sponsor description goes here</p></div>
-            <button class="tbtn" type="button">Start</button></div>
+            <span class="spn-btn"><button class="tbtn" type="button">Start</button><span class="spn-cnt"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="12.5" rx="2.5"/><path d="m8.5 3 3.5 3.5L15.5 3"/></svg>0/10</span></span></div>
           </div>
           <div style="height:10px"></div>
           <div class="tk tk-ad" data-r="200" style="--t1:#4f9cff;--t2:#1f5fd6"><span class="tk-col"><span class="ti"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9.5 4.5 2.5-4.5 2.5z"/></svg></span><span class="rw"><span class="goldCoin"><svg viewBox="0 0 24 24" fill="#8a5a00"><path d="M3 8l4.5 3.5L12 5l4.5 6.5L21 8l-2 10H5z"/></svg></span>+200</span></span>
@@ -621,14 +695,14 @@ box-shadow:0 0 0 4px var(--bg),0 4px 12px color-mix(in srgb,var(--i) 45%,transpa
         <div><span class="wl-l"><span class="usdtCoin"><svg viewBox="0 0 24 24" fill="#fff"><rect x="5.6" y="5" width="12.8" height="3" rx=".9"/><rect x="10.5" y="5" width="3" height="14" rx=".9"/><path d="M7.4 13.2 16.6 10.9" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg></span>USDT</span><b id="walletUsdt">0.000</b></div>
       </div>
       <div class="wl-acts">
-        <button class="wl-act" type="button"><i><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 8.5V18h9.5"/></svg></i>Deposit</button>
-        <button class="wl-act" type="button"><i><svg viewBox="0 0 24 24"><path d="M6 18 18 6M8.5 6H18v9.5"/></svg></i>Withdraw</button>
+        <button class="wl-act" id="wlDep" type="button"><i><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 8.5V18h9.5"/></svg></i>Deposit</button>
+        <button class="wl-act" id="wlWd" type="button"><i><svg viewBox="0 0 24 24"><path d="M6 18 18 6M8.5 6H18v9.5"/></svg></i>Withdraw</button>
         <button class="wl-act" type="button"><i><svg viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v4h4"/><path d="M12 7.5V12l3 2"/></svg></i>History</button>
       </div>
       <div class="wl-cv">
         <span class="wl-ic"><svg viewBox="0 0 24 24"><path d="M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4"/></svg></span>
         <div class="wl-t"><b>Convert Gold → USDT</b><span>10,000 Gold = 0.1 USDT</span></div>
-        <button class="tbtn" type="button">Convert</button>
+        <button class="tbtn" id="wlCv" type="button">Convert</button>
       </div>
       <button class="wl-proof" type="button"><svg viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6z"/><path d="m8.8 12 2.2 2.2 4.3-4.4"/></svg>Payout proof<svg class="chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
     </section>
@@ -646,6 +720,61 @@ box-shadow:0 0 0 4px var(--bg),0 4px 12px color-mix(in srgb,var(--i) 45%,transpa
     </div>
     <button class="earn on" id="earn" data-k="earn" type="button" aria-label="Earn"><canvas id="vault" aria-hidden="true"></canvas></button><span class="ring"></span>
   </nav>
+
+  <!-- Wallet sheets: Deposit and Withdraw, two steps each (UI only — address, memo, balance checks and payouts come from the backend later) -->
+  <div class="ws ws-dep" id="wsDep" hidden><div class="ws-dim" data-ws-close></div>
+    <div class="ws-sheet" role="dialog" aria-modal="true" aria-labelledby="wsDepT"><i class="ws-grab"></i><button class="ws-back" type="button" data-ws-back aria-label="Back"><svg viewBox="0 0 24 24" class="ws-s" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="ws-x" type="button" data-ws-close aria-label="Close"><svg viewBox="0 0 24 24" class="ws-s" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <div class="ws-hero"><span class="ws-big ws-bl"><svg viewBox="0 0 24 24" class="ws-s" aria-hidden="true"><path d="M12 4v12M6.5 10.5 12 16l5.5-5.5M5 20h14"/></svg></span><b id="wsDepT">Deposit USDT</b><span class="ws-tn"><svg viewBox="0 0 24 24" class="ws-ton" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#0098ea"/><path d="M8.1 7h7.8c.9 0 1.4 1 .9 1.7l-4.2 7.1c-.3.5-.9.5-1.2 0L7.2 8.7C6.7 8 7.2 7 8.1 7zm3.3 1.5H8.7l2.7 4.9zm1.2 0v4.9l2.7-4.9z" fill="#fff"/></svg>TON network only</span></div>
+      <div class="ws-stp"><span class="on"></span><span></span></div><div class="ws-stl">Step <span data-ws-n>1</span> of 2</div>
+      <div class="ws-p1">
+        <label class="ws-amt"><span class="ws-av"><span>How much do you want to deposit?</span></span><span class="ws-big-in"><input class="ws-num" id="depAmt" inputmode="decimal" placeholder="0.00" autocomplete="off"><span class="ws-cur"><span class="usdtCoin"><svg viewBox="0 0 24 24" fill="#fff"><rect x="5.6" y="5" width="12.8" height="3" rx=".9"/><rect x="10.5" y="5" width="3" height="14" rx=".9"/><path d="M7.4 13.2 16.6 10.9" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg></span>USDT</span></span></label>
+        <div class="ws-line ws-l2"><span>Network <b>TON</b></span><span>Minimum <b>1 USDT</b></span></div>
+        <button class="ws-btn ws-bb" id="depNext" type="button" disabled>Continue<svg viewBox="0 0 24 24" class="ws-s" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <p class="ws-tip ws-tip2">Next you’ll get the address and memo to send to.</p>
+      </div>
+      <div class="ws-p2" hidden>
+        <div class="ws-send ws-sendb"><span>Send exactly</span><b><span class="usdtCoin"><svg viewBox="0 0 24 24" fill="#fff"><rect x="5.6" y="5" width="12.8" height="3" rx=".9"/><rect x="10.5" y="5" width="3" height="14" rx=".9"/><path d="M7.4 13.2 16.6 10.9" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg></span><span id="depShow">0.00 USDT</span></b></div>
+        <div class="ws-step"><span class="ws-n">1</span><div class="ws-sb"><div class="ws-lb">To this address</div><div class="ws-ph3" id="depAddr">address shown here</div></div><button class="ws-cpi" type="button" data-copy="depAddr" aria-label="Copy address"><svg viewBox="0 0 24 24" class="ws-s" aria-hidden="true"><rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2.6"/><path d="M15.5 8.5V6.6A2.6 2.6 0 0 0 12.9 4H6.6A2.6 2.6 0 0 0 4 6.6v6.3a2.6 2.6 0 0 0 2.6 2.6h1.9"/></svg></button></div>
+        <div class="ws-step"><span class="ws-n">2</span><div class="ws-sb"><div class="ws-lb">With this memo (comment)</div><div class="ws-ph3" id="depMemo">memo shown here</div></div><button class="ws-cpi" type="button" data-copy="depMemo" aria-label="Copy memo"><svg viewBox="0 0 24 24" class="ws-s" aria-hidden="true"><rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2.6"/><path d="M15.5 8.5V6.6A2.6 2.6 0 0 0 12.9 4H6.6A2.6 2.6 0 0 0 4 6.6v6.3a2.6 2.6 0 0 0 2.6 2.6h1.9"/></svg></button></div>
+        <div class="ws-warn"><svg viewBox="0 0 24 24" class="ws-s" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><circle cx="12" cy="7.6" r=".6" fill="currentColor"/></svg><p>Send <b>USDT on TON</b> only and always add the <b>memo</b>, or the deposit can’t be credited.</p></div>
+        <button class="ws-btn ws-bb" id="depCheck" type="button">I've Sent - Check</button>
+        <p class="ws-tip">Tap Check after sending — required to confirm your deposit.</p>
+      </div>
+    </div></div>
+  <div class="ws ws-wd" id="wsWd" hidden><div class="ws-dim" data-ws-close></div>
+    <div class="ws-sheet" role="dialog" aria-modal="true" aria-labelledby="wsWdT"><i class="ws-grab"></i><button class="ws-back" type="button" data-ws-back aria-label="Back"><svg viewBox="0 0 24 24" class="ws-s" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="ws-x" type="button" data-ws-close aria-label="Close"><svg viewBox="0 0 24 24" class="ws-s" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <div class="ws-hero"><span class="ws-big ws-bl"><svg viewBox="0 0 24 24" class="ws-s" aria-hidden="true"><path d="M12 20V8M6.5 13.5 12 8l5.5 5.5M5 4h14"/></svg></span><b id="wsWdT">Withdraw USDT</b><span class="ws-tn"><svg viewBox="0 0 24 24" class="ws-ton" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#0098ea"/><path d="M8.1 7h7.8c.9 0 1.4 1 .9 1.7l-4.2 7.1c-.3.5-.9.5-1.2 0L7.2 8.7C6.7 8 7.2 7 8.1 7zm3.3 1.5H8.7l2.7 4.9zm1.2 0v4.9l2.7-4.9z" fill="#fff"/></svg>TON network only</span></div>
+      <div class="ws-stp"><span class="on"></span><span></span></div><div class="ws-stl">Step <span data-ws-n>1</span> of 2</div>
+      <div class="ws-p1">
+        <label class="ws-amt"><span class="ws-av"><span>Amount</span><span>Available <b id="wdBal">0.000 USDT</b></span></span><span class="ws-big-in ws-bi2"><input class="ws-num" id="wdAmt" inputmode="decimal" placeholder="0.00" autocomplete="off"><span class="ws-cur"><span class="usdtCoin"><svg viewBox="0 0 24 24" fill="#fff"><rect x="5.6" y="5" width="12.8" height="3" rx=".9"/><rect x="10.5" y="5" width="3" height="14" rx=".9"/><path d="M7.4 13.2 16.6 10.9" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg></span>USDT</span></span>
+          <span class="ws-pct"><button type="button" data-p=".25">25%</button><button type="button" data-p=".5">50%</button><button type="button" data-p=".75">75%</button><button type="button" data-p="1">MAX</button></span></label>
+        <div class="ws-lb">TON wallet address</div><div class="ws-in"><svg viewBox="0 0 24 24" class="ws-ton" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#0098ea"/><path d="M8.1 7h7.8c.9 0 1.4 1 .9 1.7l-4.2 7.1c-.3.5-.9.5-1.2 0L7.2 8.7C6.7 8 7.2 7 8.1 7zm3.3 1.5H8.7l2.7 4.9zm1.2 0v4.9l2.7-4.9z" fill="#fff"/></svg><input id="wdAddr" placeholder="UQ… or EQ…" autocomplete="off" spellcheck="false"><button class="ws-mini" id="wdPaste" type="button"><svg viewBox="0 0 24 24" class="ws-s" aria-hidden="true"><rect x="6" y="4.5" width="12" height="16" rx="2.5"/><path d="M9.5 4.5V3.5h5v1"/></svg>Paste</button></div>
+        <div class="ws-line"><span>Fee <b>5%</b></span><i></i><span>Min <b>0.1 USDT</b></span><i></i><span>You get <b class="ws-rcv" id="wdGet">0.00</b></span></div>
+        <button class="ws-btn ws-bb" id="wdNext" type="button" disabled>Continue<svg viewBox="0 0 24 24" class="ws-s" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <p class="ws-tip ws-wt"><svg viewBox="0 0 24 24" class="ws-s" aria-hidden="true"><path d="M12 3.5 2.5 20h19z"/><path d="M12 10v4.5"/><circle cx="12" cy="17.2" r=".5" fill="currentColor"/></svg>Make sure the address is <b>USDT - TON Network</b></p>
+      </div>
+      <div class="ws-p2" hidden>
+        <div class="ws-send ws-sendb"><span>You withdraw</span><b><span class="usdtCoin"><svg viewBox="0 0 24 24" fill="#fff"><rect x="5.6" y="5" width="12.8" height="3" rx=".9"/><rect x="10.5" y="5" width="3" height="14" rx=".9"/><path d="M7.4 13.2 16.6 10.9" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg></span><span id="wdShow">0.00 USDT</span></b></div>
+        <div class="ws-rq-h"><b>Complete to unlock</b><span id="wdDone">0/2 done</span></div>
+        <div class="ws-rq" style="--c:#3dc9ff"><span class="ws-rqi"><svg viewBox="0 0 24 24" class="ws-s" aria-hidden="true"><rect x="3" y="4.5" width="18" height="13" rx="3"/><path d="M10.2 8.4v5.2l4.4-2.6z" fill="currentColor"/><path d="M8.5 20.5h7"/></svg></span><div class="ws-sb"><b>Watch 10 ads today</b><div class="ws-pg"><i><u style="width:0%"></u></i><span>0/10</span></div></div><button class="ws-go" type="button">Watch</button></div>
+        <div class="ws-rq" style="--c:#5ec4f3"><span class="ws-rqi"><svg viewBox="0 0 24 24" class="ws-s" aria-hidden="true"><circle cx="10" cy="8" r="3.6"/><path d="M3.5 19.5c.6-3.6 3.2-5.6 6.5-5.6 1.5 0 2.8.4 3.9 1.1"/><path d="M18 13.5v6M15 16.5h6"/></svg></span><div class="ws-sb"><b>Invite 1 active friend</b><div class="ws-pg"><i><u style="width:0%"></u></i><span>0/1</span><em>One time task</em></div></div><button class="ws-go" type="button">Invite</button></div>
+        <button class="ws-btn ws-bb" id="wdSend" type="button" disabled><svg viewBox="0 0 24 24" class="ws-s" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.6"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>Withdraw</button>
+        <p class="ws-tip">Withdrawals are reviewed and sent within 24 hours.</p>
+      </div>
+    </div></div>
+  <div class="ws ws-cv" id="wsCv" hidden><div class="ws-dim" data-ws-close></div>
+    <div class="ws-sheet" role="dialog" aria-modal="true" aria-labelledby="wsCvT"><i class="ws-grab"></i><button class="ws-x" type="button" data-ws-close aria-label="Close"><svg viewBox="0 0 24 24" class="ws-s" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <div class="ws-hero"><span class="ws-big ws-bl"><svg viewBox="0 0 24 24" class="ws-s" aria-hidden="true"><path d="M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4"/></svg></span><b id="wsCvT">Convert Gold</b><span class="ws-rate"><span class="goldCoin"><svg viewBox="0 0 24 24" fill="#8a5a00"><path d="M3 8l4.5 3.5L12 5l4.5 6.5L21 8l-2 10H5z"/></svg></span>10,000 Gold = <span class="cv-u">0.1 USDT</span></span></div>
+      <div class="cv-wrap">
+        <label class="cv-box"><span class="cv-top"><span>You give</span><span>Balance: <b id="cvGoldBal">0</b><button class="cv-max" id="cvMax" type="button">Max</button></span></span>
+          <span class="cv-row"><input class="ws-num" id="cvAmt" inputmode="numeric" placeholder="0" autocomplete="off"><span class="cv-tok"><span class="goldCoin"><svg viewBox="0 0 24 24" fill="#8a5a00"><path d="M3 8l4.5 3.5L12 5l4.5 6.5L21 8l-2 10H5z"/></svg></span>Gold</span></span></label>
+        <span class="cv-mid" aria-hidden="true"><svg viewBox="0 0 24 24" class="ws-s" aria-hidden="true"><path d="M12 5v14M6.5 13.5 12 19l5.5-5.5"/></svg></span>
+        <div class="cv-box"><span class="cv-top"><span>You get</span><span>Balance: <b id="cvUsdtBal">0.000</b></span></span>
+          <span class="cv-row"><b class="cv-get" id="cvGet">0</b><span class="cv-tok"><span class="usdtCoin"><svg viewBox="0 0 24 24" fill="#fff"><rect x="5.6" y="5" width="12.8" height="3" rx=".9"/><rect x="10.5" y="5" width="3" height="14" rx=".9"/><path d="M7.4 13.2 16.6 10.9" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg></span>USDT</span></span></div>
+      </div>
+      <div class="ws-line"><span>Minimum <b>1,000 Gold</b></span></div>
+      <button class="ws-btn ws-bb" id="cvGo" type="button" disabled>Enter an amount</button>
+    </div></div>
   <!-- Maintenance Screen -->
   <div class="maint" id="maintenance-screen" role="alert">
     <div class="maint__badge"><svg viewBox="0 0 24 24" fill="none" stroke="#6cc0ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>
@@ -778,6 +907,39 @@ tkCats.forEach(c=>{c.addEventListener('click',()=>tkShow(c.dataset.p));
 document.querySelectorAll('.ck-step').forEach(b=>b.addEventListener('click',()=>{
   if(b.textContent==='Copy'){b.textContent='Check';b.classList.remove('join')}
   else if(b.textContent==='Check'){b.textContent='Claim';b.classList.add('claim')}}));
+/* ---------- Wallet sheets: Deposit / Withdraw, two steps each (UI only — address, memo, balance checks and payouts are backend work) ---------- */
+{const step=(w,n)=>{w.dataset.step=n;w.querySelector('.ws-p1').hidden=n!==1;w.querySelector('.ws-p2').hidden=n!==2;
+   w.querySelectorAll('.ws-stp span')[1].classList.toggle('on',n===2);w.querySelector('[data-ws-n]').textContent=n;w.querySelector('.ws-sheet').scrollTop=0};
+ const open=w=>{step(w,1);w.hidden=false;w.offsetHeight;w.classList.add('on')};
+ const close=w=>{w.classList.remove('on');document.activeElement?.blur?.();setTimeout(()=>{if(!w.classList.contains('on'))w.hidden=true},300)};
+ document.querySelectorAll('.ws').forEach(w=>{w.querySelectorAll('[data-ws-close]').forEach(b=>b.addEventListener('click',()=>close(w)));
+   w.querySelector('[data-ws-back]')?.addEventListener('click',()=>step(w,1))});
+ /* amount field: digits and one dot, at most 2 decimals */
+ const num=v=>{v=v.replace(/,/g,'.').replace(/[^0-9.]/g,'');const i=v.indexOf('.');return i<0?v:v.slice(0,i+1)+v.slice(i+1).replace(/\./g,'').slice(0,2)};
+ const f2=n=>(+n||0).toFixed(2);
+ document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',()=>{try{navigator.clipboard.writeText($('#'+b.dataset.copy).textContent.trim())}catch(_){}}));
+ /* deposit: minimum 1 USDT */
+ const wD=$('#wsDep'),dA=$('#depAmt'),dN=$('#depNext');
+ dA.addEventListener('input',()=>{dA.value=num(dA.value);dN.disabled=!(+dA.value>=1)});
+ dN.addEventListener('click',()=>{$('#depShow').textContent=f2(dA.value)+' USDT';step(wD,2)});
+ /* withdraw: minimum 0.1 USDT, 5% fee */
+ const wW=$('#wsWd'),wA=$('#wdAmt'),wR=$('#wdAddr'),wN=$('#wdNext'),pc=[...wW.querySelectorAll('.ws-pct button')];
+ const wUpd=()=>{const a=+wA.value||0;$('#wdGet').textContent=f2(a*.95);wN.disabled=!(a>=.1&&wR.value.trim().length>0)};
+ wA.addEventListener('input',()=>{wA.value=num(wA.value);pc.forEach(b=>b.classList.remove('on'));wUpd()});
+ wR.addEventListener('input',wUpd);
+ pc.forEach(b=>b.addEventListener('click',()=>{pc.forEach(x=>x.classList.toggle('on',x===b));wA.value=f2(Math.floor(st.usdtBal*b.dataset.p*100)/100);wUpd()}));
+ $('#wdPaste').addEventListener('click',async()=>{try{wR.value=(await navigator.clipboard.readText()).trim();wUpd()}catch(_){wR.focus()}});
+ wN.addEventListener('click',()=>{$('#wdShow').textContent=f2(wA.value)+' USDT';step(wW,2)});
+ $('#wlDep').addEventListener('click',()=>open(wD));
+ $('#wlWd').addEventListener('click',()=>{$('#wdBal').textContent=st.usdtBal.toFixed(3)+' USDT';open(wW)});
+ /* convert Gold → USDT: 10,000 Gold = 0.1 USDT, minimum 1,000 Gold (UI only — the conversion itself is backend work) */
+ const wC=$('#wsCv'),cA=$('#cvAmt'),cG=$('#cvGet'),cB=$('#cvGo');
+ const cUpd=()=>{const g=+cA.value.replace(/,/g,'')||0,u=g/1e5;cG.textContent=g?u.toFixed(5).replace(/0{1,3}$/,''):'0';cG.classList.toggle('on',g>0);
+   const ok=g>=1000&&g<=st.goldBal;cB.disabled=!ok;cB.textContent=!g?'Enter an amount':g<1000?'Minimum 1,000 Gold':g>st.goldBal?'Insufficient Gold':'Convert'};
+ cA.addEventListener('input',()=>{const d=cA.value.replace(/[^0-9]/g,'').replace(/^0+(?=\d)/,'').slice(0,12);cA.value=d?(+d).toLocaleString('en-US'):'';cUpd()});
+ $('#cvMax').addEventListener('click',e=>{e.preventDefault();cA.value=Math.floor(st.goldBal).toLocaleString('en-US');cUpd()});
+ $('#wlCv').addEventListener('click',()=>{$('#cvGoldBal').textContent=Math.floor(st.goldBal).toLocaleString('en-US');$('#cvUsdtBal').textContent=st.usdtBal.toFixed(3);cA.value='';cUpd();
+   wC.hidden=false;wC.offsetHeight;wC.classList.add('on')})}
 tkRefresh();
 
 /* ---------- Canvas 2D art (planet + moon), drawn at 3x+ for crisp edges ---------- */
