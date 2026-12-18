@@ -1,4 +1,4 @@
-name = "lootempire"
+name = "lootrush"
 main = "worker.js"
 compatibility_date = "2026-10-01"
 workers_dev = true
@@ -12,7 +12,7 @@ binding = "ASSETS"
 
 [[d1_databases]]
 binding = "DB"
-database_name = "lootempire_users"
-database_id = "740890a3-d99c-4271-aa2b-8c3cb3c9fb30"
+database_name = "lootrush_users"
+database_id = "068d1c08-2973-4769-a795-dd2f7761085e"
 
 # BOT_TOKEN و TELEGRAM_WEBHOOK_SECRET يُضبطان كـ Secrets في لوحة Cloudflare (لا تضعهما هنا)
