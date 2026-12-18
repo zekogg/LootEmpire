@@ -950,7 +950,9 @@ document.querySelectorAll('.ck-step').forEach(b=>b.addEventListener('click',()=>
   if(b.textContent==='Copy'){b.textContent='Check';b.classList.remove('join')}
   else if(b.textContent==='Check'){b.textContent='Claim';b.classList.add('claim')}}));
 /* ---------- Wallet sheets: Deposit / Withdraw, two steps each (UI only — address, memo, balance checks and payouts are backend work) ---------- */
-{const step=(w,n)=>{w.dataset.step=n;w.querySelector('.ws-p1').hidden=n!==1;w.querySelector('.ws-p2').hidden=n!==2;
+{const rm=matchMedia('(prefers-reduced-motion: reduce)');
+ const step=(w,n)=>{const anim=w.classList.contains('on')&&w.dataset.step!=n&&!rm.matches;w.dataset.step=n;w.querySelector('.ws-p1').hidden=n!==1;w.querySelector('.ws-p2').hidden=n!==2;
+   if(anim)w.querySelector('.ws-p'+n).animate([{transform:`translateX(${n===2?40:-40}px)`,opacity:0},{transform:'none',opacity:1}],{duration:280,easing:'cubic-bezier(.2,.8,.2,1)'});
    w.querySelectorAll('.ws-stp span')[1].classList.toggle('on',n===2);w.querySelector('[data-ws-n]').textContent=n;w.querySelector('.ws-sheet').scrollTop=0};
  const open=w=>{step(w,1);w.hidden=false;w.offsetHeight;w.classList.add('on')};
  const close=w=>{w.classList.remove('on');document.activeElement?.blur?.();setTimeout(()=>{if(!w.classList.contains('on'))w.hidden=true},300)};
