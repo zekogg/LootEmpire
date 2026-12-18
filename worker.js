@@ -24,7 +24,7 @@ async function handleTelegram(request, env, url) {
     if (msg && typeof msg.text === "string" && msg.text.startsWith("/start")) {
       await tg(env, "sendMessage", {
         chat_id: msg.chat.id,
-        text: "Welcome to LootEmpire! 👑",
+        text: "Welcome to Loot Rush! 👑",
         reply_markup: {
           inline_keyboard: [[{ text: "▶️ Play", web_app: { url: url.origin } }]],
         },
