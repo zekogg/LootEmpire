@@ -509,6 +509,17 @@ box-shadow:0 0 0 4px var(--bg),0 4px 12px color-mix(in srgb,var(--i) 45%,transpa
 .ws-pg span{color:var(--hint);font:700 11.5px var(--font)}
 .ws-pg em{font-style:normal;padding:2px 7px;border-radius:8px;background:rgba(255,207,74,.12);border:1px solid rgba(255,207,74,.35);color:#ffcf4a;font:700 10px var(--font);white-space:nowrap}
 .ws-go{flex:none;height:34px;padding:0 14px;border-radius:12px;color:#fff;font:700 13px var(--font);background:linear-gradient(180deg,#5cb2f9,#2f88e6);box-shadow:0 3px 0 #1c5fa8,inset 0 1px 0 rgba(255,255,255,.4);transition:transform .1s,box-shadow .1s}.ws-go:active{transform:translateY(2px);box-shadow:0 1px 0 #1c5fa8}
+/* Convert sheet (Gold → USDT) */
+.ws-rate{display:flex;align-items:center;gap:6px;height:24px;padding:0 10px 0 4px;border-radius:12px;background:rgba(255,207,74,.1);border:1px solid rgba(255,207,74,.32);color:#ffcf4a;font:700 11.5px var(--font)}.ws-rate .goldCoin{width:17px;height:17px}.ws-rate .goldCoin svg{width:10px;height:10px}
+.cv-wrap{position:relative;display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.cv-box{display:block;padding:12px 12px 13px 14px;border-radius:18px;background:#1f2935;border:1px solid rgba(255,255,255,.06)}
+.cv-top{display:flex;justify-content:space-between;align-items:center;color:var(--hint);font:600 12.5px var(--font)}.cv-top b{color:#cfd8e3;font-variant-numeric:tabular-nums}
+.cv-max{margin-left:8px;color:#4ea6e8;font:800 12.5px var(--font)}
+.cv-row{display:flex;align-items:center;gap:10px;margin-top:8px}
+.cv-get{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;font:800 34px/1.1 var(--font);letter-spacing:-.01em;color:#4c596b}.cv-get.on{color:#fff}
+.cv-tok{flex:none;display:flex;align-items:center;gap:8px;height:40px;padding:0 14px 0 7px;border-radius:20px;background:#273242;font:800 15px var(--font)}
+.cv-tok .goldCoin,.cv-tok .usdtCoin{width:26px;height:26px}.cv-tok .goldCoin svg{width:15px;height:15px}.cv-tok .usdtCoin svg{width:15px;height:15px}
+.cv-mid{position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:13px;display:grid;place-items:center;background:#273242;color:#fff;box-shadow:0 0 0 5px #17202b}.cv-mid svg{width:20px;height:20px;stroke-width:2.6}
 @media (prefers-reduced-motion:reduce){.ws-sheet,.ws-dim{transition:none}}
 </style>
 </head>
@@ -690,7 +701,7 @@ box-shadow:0 0 0 4px var(--bg),0 4px 12px color-mix(in srgb,var(--i) 45%,transpa
       <div class="wl-cv">
         <span class="wl-ic"><svg viewBox="0 0 24 24"><path d="M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4"/></svg></span>
         <div class="wl-t"><b>Convert Gold → USDT</b><span>10,000 Gold = 0.1 USDT</span></div>
-        <button class="tbtn" type="button">Convert</button>
+        <button class="tbtn" id="wlCv" type="button">Convert</button>
       </div>
       <button class="wl-proof" type="button"><svg viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6z"/><path d="m8.8 12 2.2 2.2 4.3-4.4"/></svg>Payout proof<svg class="chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
     </section>
@@ -749,6 +760,19 @@ box-shadow:0 0 0 4px var(--bg),0 4px 12px color-mix(in srgb,var(--i) 45%,transpa
         <button class="ws-btn ws-bb" id="wdSend" type="button" disabled><svg viewBox="0 0 24 24" class="ws-s" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.6"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>Withdraw</button>
         <p class="ws-tip">Withdrawals are reviewed and sent within 24 hours.</p>
       </div>
+    </div></div>
+  <div class="ws ws-cv" id="wsCv" hidden><div class="ws-dim" data-ws-close></div>
+    <div class="ws-sheet" role="dialog" aria-modal="true" aria-labelledby="wsCvT"><i class="ws-grab"></i><button class="ws-x" type="button" data-ws-close aria-label="Close"><svg viewBox="0 0 24 24" class="ws-s" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <div class="ws-hero"><span class="ws-big ws-bl"><svg viewBox="0 0 24 24" class="ws-s" aria-hidden="true"><path d="M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4"/></svg></span><b id="wsCvT">Convert Gold</b><span class="ws-rate"><span class="goldCoin"><svg viewBox="0 0 24 24" fill="#8a5a00"><path d="M3 8l4.5 3.5L12 5l4.5 6.5L21 8l-2 10H5z"/></svg></span>10,000 Gold = 0.1 USDT</span></div>
+      <div class="cv-wrap">
+        <label class="cv-box"><span class="cv-top"><span>You give</span><span>Balance: <b id="cvGoldBal">0</b><button class="cv-max" id="cvMax" type="button">Max</button></span></span>
+          <span class="cv-row"><input class="ws-num" id="cvAmt" inputmode="numeric" placeholder="0" autocomplete="off"><span class="cv-tok"><span class="goldCoin"><svg viewBox="0 0 24 24" fill="#8a5a00"><path d="M3 8l4.5 3.5L12 5l4.5 6.5L21 8l-2 10H5z"/></svg></span>Gold</span></span></label>
+        <span class="cv-mid" aria-hidden="true"><svg viewBox="0 0 24 24" class="ws-s" aria-hidden="true"><path d="M12 5v14M6.5 13.5 12 19l5.5-5.5"/></svg></span>
+        <div class="cv-box"><span class="cv-top"><span>You get</span><span>Balance: <b id="cvUsdtBal">0.000</b></span></span>
+          <span class="cv-row"><b class="cv-get" id="cvGet">0</b><span class="cv-tok"><span class="usdtCoin"><svg viewBox="0 0 24 24" fill="#fff"><rect x="5.6" y="5" width="12.8" height="3" rx=".9"/><rect x="10.5" y="5" width="3" height="14" rx=".9"/><path d="M7.4 13.2 16.6 10.9" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg></span>USDT</span></span></div>
+      </div>
+      <div class="ws-line ws-l2"><span>Minimum <b>1,000 Gold</b></span><span>Fee <b>0</b></span></div>
+      <button class="ws-btn ws-bb" id="cvGo" type="button" disabled>Enter an amount</button>
     </div></div>
   <!-- Maintenance Screen -->
   <div class="maint" id="maintenance-screen" role="alert">
@@ -888,7 +912,7 @@ document.querySelectorAll('.ck-step').forEach(b=>b.addEventListener('click',()=>
  const open=w=>{step(w,1);w.hidden=false;w.offsetHeight;w.classList.add('on')};
  const close=w=>{w.classList.remove('on');document.activeElement?.blur?.();setTimeout(()=>{if(!w.classList.contains('on'))w.hidden=true},300)};
  document.querySelectorAll('.ws').forEach(w=>{w.querySelectorAll('[data-ws-close]').forEach(b=>b.addEventListener('click',()=>close(w)));
-   w.querySelector('[data-ws-back]').addEventListener('click',()=>step(w,1))});
+   w.querySelector('[data-ws-back]')?.addEventListener('click',()=>step(w,1))});
  /* amount field: digits and one dot, at most 2 decimals */
  const num=v=>{v=v.replace(/,/g,'.').replace(/[^0-9.]/g,'');const i=v.indexOf('.');return i<0?v:v.slice(0,i+1)+v.slice(i+1).replace(/\./g,'').slice(0,2)};
  const f2=n=>(+n||0).toFixed(2);
@@ -906,7 +930,15 @@ document.querySelectorAll('.ck-step').forEach(b=>b.addEventListener('click',()=>
  $('#wdPaste').addEventListener('click',async()=>{try{wR.value=(await navigator.clipboard.readText()).trim();wUpd()}catch(_){wR.focus()}});
  wN.addEventListener('click',()=>{$('#wdShow').textContent=f2(wA.value)+' USDT';step(wW,2)});
  $('#wlDep').addEventListener('click',()=>open(wD));
- $('#wlWd').addEventListener('click',()=>{$('#wdBal').textContent=st.usdtBal.toFixed(3)+' USDT';open(wW)})}
+ $('#wlWd').addEventListener('click',()=>{$('#wdBal').textContent=st.usdtBal.toFixed(3)+' USDT';open(wW)});
+ /* convert Gold → USDT: 10,000 Gold = 0.1 USDT, minimum 1,000 Gold (UI only — the conversion itself is backend work) */
+ const wC=$('#wsCv'),cA=$('#cvAmt'),cG=$('#cvGet'),cB=$('#cvGo');
+ const cUpd=()=>{const g=+cA.value.replace(/,/g,'')||0,u=g/1e5;cG.textContent=g?u.toFixed(5).replace(/0{1,3}$/,''):'0';cG.classList.toggle('on',g>0);
+   const ok=g>=1000&&g<=st.goldBal;cB.disabled=!ok;cB.textContent=!g?'Enter an amount':g<1000?'Minimum 1,000 Gold':g>st.goldBal?'Insufficient Gold':'Convert'};
+ cA.addEventListener('input',()=>{const d=cA.value.replace(/[^0-9]/g,'').replace(/^0+(?=\d)/,'').slice(0,12);cA.value=d?(+d).toLocaleString('en-US'):'';cUpd()});
+ $('#cvMax').addEventListener('click',e=>{e.preventDefault();cA.value=Math.floor(st.goldBal).toLocaleString('en-US');cUpd()});
+ $('#wlCv').addEventListener('click',()=>{$('#cvGoldBal').textContent=Math.floor(st.goldBal).toLocaleString('en-US');$('#cvUsdtBal').textContent=st.usdtBal.toFixed(3);cA.value='';cUpd();
+   wC.hidden=false;wC.offsetHeight;wC.classList.add('on')})}
 tkRefresh();
 
 /* ---------- Canvas 2D art (planet + moon), drawn at 3x+ for crisp edges ---------- */
