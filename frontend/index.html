@@ -428,18 +428,16 @@ box-shadow:0 0 0 4px var(--bg),0 4px 12px color-mix(in srgb,var(--i) 45%,transpa
 .vp-btn:active{transform:translateY(3px);box-shadow:0 1px 0 #a86a00,inset 0 1px 0 rgba(255,255,255,.55)}
 .vp-btn svg{width:19px;height:19px}
 /* Check-in tasks: two buttons side by side (Join/Copy + Check), "Available" tag */
-.tk-bs{flex:none;display:flex;gap:6px}
 /* Check-in tasks: title on one line, reward on the left and button(s) on the right below it */
 .tk-pan[data-p="checkin"] .tk{gap:10px}
 .tk-pan[data-p="checkin"] .ti{width:42px;height:42px;border-radius:13px}.tk-pan[data-p="checkin"] .ti svg{width:23px;height:23px;stroke-width:2.3;filter:drop-shadow(0 1px 1px rgba(0,0,0,.16))}
 .tk-pan[data-p="checkin"] .bd b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:min(13px,3.5vw);padding-top:4px}
-.ck-r{justify-content:space-between;margin-top:5px}
 /* Go tasks: title + reward on the left, Go centred on the right, compact card */
 .tk-pan[data-p="checkin"] .tk:has(.ck-go){padding:10px 12px}
-.tk-pan[data-p="checkin"] .tk:has(.ck-go) .bd b{padding-top:0;font-size:min(13px,3.2vw)}
+.tk-pan[data-p="checkin"] .tk:has(.ck-go) .bd b{padding-top:0;font-size:min(13px,3.1vw);letter-spacing:-.01em}
 .tk-pan[data-p="checkin"] .bd>.rw{margin-top:6px;gap:4px;padding:0 7px 0 3px}
 .tk-pan[data-p="checkin"] .rw{height:20px;gap:3px;padding:0 7px 0 2px;border-radius:10px;font-size:11px}.tk-pan[data-p="checkin"] .rw .goldCoin{width:15px;height:15px}.tk-pan[data-p="checkin"] .rw .goldCoin svg{width:9px;height:9px}
-.ck-go{height:34px;padding:0 10px;min-width:min(70px,17vw);justify-content:center}
+.ck-go{height:34px;padding:0;width:min(70px,17vw);justify-content:center}
 .tbtn.join{background:linear-gradient(180deg,#b392ff,#7a4ff0);box-shadow:0 3px 0 #5230c0,inset 0 1px 0 rgba(255,255,255,.42)}
 .tbtn.join:active{box-shadow:0 1px 0 #5230c0}
 </style>
@@ -533,9 +531,11 @@ box-shadow:0 0 0 4px var(--bg),0 4px 12px color-mix(in srgb,var(--i) 45%,transpa
             <div class="bd"><b>Join NextCryptoEarn Channel</b><span class="rw"><span class="goldCoin"><svg viewBox="0 0 24 24" fill="#8a5a00"><path d="M3 8l4.5 3.5L12 5l4.5 6.5L21 8l-2 10H5z"/></svg></span>+5</span></div>
             <button class="tbtn ck-go" type="button">Go</button></div>
           <div class="tk" data-r="20" style="--t1:#ff7ab8;--t2:#e0457f"><span class="ti"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.8"/><path d="M15.8 8.5v4.6a2.6 2.6 0 0 0 5.2 0V12a9 9 0 1 0-3.6 7.2"/></svg></span>
-            <div class="bd"><b>Put @LootEmpireBot In Your Name</b><div class="rwl ck-r"><span class="rw"><span class="goldCoin"><svg viewBox="0 0 24 24" fill="#8a5a00"><path d="M3 8l4.5 3.5L12 5l4.5 6.5L21 8l-2 10H5z"/></svg></span>+20</span><div class="tk-bs"><button class="tbtn join" type="button">Copy</button><button class="tbtn" type="button">Check</button></div></div></div></div>
+            <div class="bd"><b>Add @LootEmpireBot To Name</b><span class="rw"><span class="goldCoin"><svg viewBox="0 0 24 24" fill="#8a5a00"><path d="M3 8l4.5 3.5L12 5l4.5 6.5L21 8l-2 10H5z"/></svg></span>+20</span></div>
+            <button class="tbtn join ck-go ck-step" type="button">Copy</button></div>
           <div class="tk" data-r="20" style="--t1:#3fd08a;--t2:#138a52"><span class="ti"><svg viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.1 1.1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.1-1.1"/></svg></span>
-            <div class="bd"><b>Put Your Invite Link In Bio</b><div class="rwl ck-r"><span class="rw"><span class="goldCoin"><svg viewBox="0 0 24 24" fill="#8a5a00"><path d="M3 8l4.5 3.5L12 5l4.5 6.5L21 8l-2 10H5z"/></svg></span>+20</span><div class="tk-bs"><button class="tbtn join" type="button">Copy</button><button class="tbtn" type="button">Check</button></div></div></div></div>
+            <div class="bd"><b>Put Your Invite Link In Bio</b><span class="rw"><span class="goldCoin"><svg viewBox="0 0 24 24" fill="#8a5a00"><path d="M3 8l4.5 3.5L12 5l4.5 6.5L21 8l-2 10H5z"/></svg></span>+20</span></div>
+            <button class="tbtn join ck-go ck-step" type="button">Copy</button></div>
         </div>
         <div class="tk-pan" data-p="exclusive" hidden>
           <div class="tk-h" style="--k:#a98bff"><i></i><b>Exclusive</b><span class="dn">0/0 done</span></div>
@@ -763,6 +763,10 @@ tkCats.forEach(c=>{c.addEventListener('click',()=>tkShow(c.dataset.p));
   /* hold the pressed look ≥120 ms so even a quick tap visibly sinks */
   let t0=0;const up=()=>{if(!c.classList.contains('press'))return;setTimeout(()=>c.classList.remove('press'),Math.max(0,120-(performance.now()-t0)))};
   c.addEventListener('pointerdown',()=>{t0=performance.now();c.classList.add('press')});['pointerup','pointercancel','pointerleave'].forEach(e=>c.addEventListener(e,up))});
+/* Check-in: name / bio tasks use one button that steps Copy → Check → Claim (UI only, not wired yet) */
+document.querySelectorAll('.ck-step').forEach(b=>b.addEventListener('click',()=>{
+  if(b.textContent==='Copy'){b.textContent='Check';b.classList.remove('join')}
+  else if(b.textContent==='Check'){b.textContent='Claim';b.classList.add('claim')}}));
 tkRefresh();
 
 /* ---------- Canvas 2D art (planet + moon), drawn at 3x+ for crisp edges ---------- */
