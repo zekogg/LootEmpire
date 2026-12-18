@@ -511,6 +511,7 @@ box-shadow:0 0 0 4px var(--bg),0 4px 12px color-mix(in srgb,var(--i) 45%,transpa
 .ws-go{flex:none;height:34px;padding:0 14px;border-radius:12px;color:#fff;font:700 13px var(--font);background:linear-gradient(180deg,#5cb2f9,#2f88e6);box-shadow:0 3px 0 #1c5fa8,inset 0 1px 0 rgba(255,255,255,.4);transition:transform .1s,box-shadow .1s}.ws-go:active{transform:translateY(2px);box-shadow:0 1px 0 #1c5fa8}
 /* Convert sheet (Gold → USDT) */
 .ws-rate{display:flex;align-items:center;gap:6px;height:24px;padding:0 10px 0 4px;border-radius:12px;background:rgba(255,207,74,.1);border:1px solid rgba(255,207,74,.32);color:#ffcf4a;font:700 11.5px var(--font)}.ws-rate .goldCoin{width:17px;height:17px}.ws-rate .goldCoin svg{width:10px;height:10px}
+.ws-rate .cv-u{color:#3ddc96;font-weight:800;margin-left:-2px}
 .cv-wrap{position:relative;display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
 .cv-box{display:block;padding:12px 12px 13px 14px;border-radius:18px;background:#1f2935;border:1px solid rgba(255,255,255,.06)}
 .cv-top{display:flex;justify-content:space-between;align-items:center;color:var(--hint);font:600 12.5px var(--font)}.cv-top b{color:#cfd8e3;font-variant-numeric:tabular-nums}
@@ -763,7 +764,7 @@ box-shadow:0 0 0 4px var(--bg),0 4px 12px color-mix(in srgb,var(--i) 45%,transpa
     </div></div>
   <div class="ws ws-cv" id="wsCv" hidden><div class="ws-dim" data-ws-close></div>
     <div class="ws-sheet" role="dialog" aria-modal="true" aria-labelledby="wsCvT"><i class="ws-grab"></i><button class="ws-x" type="button" data-ws-close aria-label="Close"><svg viewBox="0 0 24 24" class="ws-s" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-      <div class="ws-hero"><span class="ws-big ws-bl"><svg viewBox="0 0 24 24" class="ws-s" aria-hidden="true"><path d="M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4"/></svg></span><b id="wsCvT">Convert Gold</b><span class="ws-rate"><span class="goldCoin"><svg viewBox="0 0 24 24" fill="#8a5a00"><path d="M3 8l4.5 3.5L12 5l4.5 6.5L21 8l-2 10H5z"/></svg></span>10,000 Gold = 0.1 USDT</span></div>
+      <div class="ws-hero"><span class="ws-big ws-bl"><svg viewBox="0 0 24 24" class="ws-s" aria-hidden="true"><path d="M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4"/></svg></span><b id="wsCvT">Convert Gold</b><span class="ws-rate"><span class="goldCoin"><svg viewBox="0 0 24 24" fill="#8a5a00"><path d="M3 8l4.5 3.5L12 5l4.5 6.5L21 8l-2 10H5z"/></svg></span>10,000 Gold = <span class="cv-u">0.1 USDT</span></span></div>
       <div class="cv-wrap">
         <label class="cv-box"><span class="cv-top"><span>You give</span><span>Balance: <b id="cvGoldBal">0</b><button class="cv-max" id="cvMax" type="button">Max</button></span></span>
           <span class="cv-row"><input class="ws-num" id="cvAmt" inputmode="numeric" placeholder="0" autocomplete="off"><span class="cv-tok"><span class="goldCoin"><svg viewBox="0 0 24 24" fill="#8a5a00"><path d="M3 8l4.5 3.5L12 5l4.5 6.5L21 8l-2 10H5z"/></svg></span>Gold</span></span></label>
@@ -771,7 +772,7 @@ box-shadow:0 0 0 4px var(--bg),0 4px 12px color-mix(in srgb,var(--i) 45%,transpa
         <div class="cv-box"><span class="cv-top"><span>You get</span><span>Balance: <b id="cvUsdtBal">0.000</b></span></span>
           <span class="cv-row"><b class="cv-get" id="cvGet">0</b><span class="cv-tok"><span class="usdtCoin"><svg viewBox="0 0 24 24" fill="#fff"><rect x="5.6" y="5" width="12.8" height="3" rx=".9"/><rect x="10.5" y="5" width="3" height="14" rx=".9"/><path d="M7.4 13.2 16.6 10.9" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg></span>USDT</span></span></div>
       </div>
-      <div class="ws-line ws-l2"><span>Minimum <b>1,000 Gold</b></span><span>Fee <b>0</b></span></div>
+      <div class="ws-line"><span>Minimum <b>1,000 Gold</b></span></div>
       <button class="ws-btn ws-bb" id="cvGo" type="button" disabled>Enter an amount</button>
     </div></div>
   <!-- Maintenance Screen -->
