@@ -465,13 +465,12 @@ box-shadow:0 0 0 4px var(--bg),0 4px 12px color-mix(in srgb,var(--i) 45%,transpa
 .ws[data-step="1"] .ws-back{display:none}
 .ws-hero{display:flex;flex-direction:column;align-items:center;gap:5px;margin:12px 0 14px}
 .ws-big{width:54px;height:54px;border-radius:18px;display:grid;place-items:center;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}.ws-big svg{width:27px;height:27px;stroke-width:2.4}
-.ws-g{background:linear-gradient(180deg,#3ddc96,#14a466);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 8px 20px rgba(20,164,102,.35)}
 .ws-bl{background:linear-gradient(135deg,#3dc9ff,#1463ff)}
 .ws-hero b{margin-top:4px;font:800 19px var(--font)}
 .ws-tn{display:flex;align-items:center;gap:6px;height:24px;padding:0 10px 0 4px;border-radius:12px;background:rgba(0,152,234,.13);border:1px solid rgba(0,152,234,.35);color:#7fd0ff;font:700 11.5px var(--font)}
 .ws-ton{width:17px;height:17px;flex:none}
 .ws-stp{display:flex;justify-content:center;gap:6px;margin:-4px 0 5px}.ws-stp span{width:26px;height:4px;border-radius:2px;background:#2c3747;transition:background .25s}
-.ws-dep .ws-stp .on{background:#3ddc96}.ws-wd .ws-stp .on{background:linear-gradient(90deg,#3dc9ff,#1463ff)}
+.ws-stp .on{background:linear-gradient(90deg,#3dc9ff,#1463ff)}
 .ws-stl{text-align:center;color:var(--hint);font:700 11px var(--font);letter-spacing:.06em;margin-bottom:12px}
 .ws-lb{color:var(--hint);font:700 11.5px var(--font);letter-spacing:.03em;margin:0 2px 6px}
 .ws-amt{display:block;border-radius:18px;background:#1f2935;padding:12px;margin-bottom:12px}
@@ -486,7 +485,6 @@ box-shadow:0 0 0 4px var(--bg),0 4px 12px color-mix(in srgb,var(--i) 45%,transpa
 .ws-mini{flex:none;display:flex;align-items:center;gap:5px;height:36px;padding:0 12px;border-radius:10px;background:#273242;color:#cfd8e3;font:700 12.5px var(--font)}.ws-mini svg{width:15px;height:15px}
 .ws-line{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:0 4px;margin-bottom:14px;color:var(--hint);font:600 11.5px var(--font);white-space:nowrap}.ws-line b{color:#fff}.ws-line i{width:3px;height:3px;border-radius:50%;background:#3a4658}.ws-line .ws-rcv{color:#3ddc96}
 .ws-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:50px;border-radius:15px;color:#fff;font:800 16px var(--font);transition:transform .1s,box-shadow .1s}.ws-btn svg{width:19px;height:19px;stroke-width:2.6}
-.ws-bg{background:linear-gradient(180deg,#3ddc96,#14a466);box-shadow:0 4px 0 #0c7046,inset 0 1px 0 rgba(255,255,255,.42)}.ws-bg:active{transform:translateY(3px);box-shadow:0 1px 0 #0c7046,inset 0 1px 0 rgba(255,255,255,.42)}
 .ws-bb{background:linear-gradient(90deg,#3dc9ff,#1463ff);box-shadow:0 4px 0 #0b45b5,inset 0 1px 0 rgba(255,255,255,.4)}.ws-bb:active{transform:translateY(3px);box-shadow:0 1px 0 #0b45b5,inset 0 1px 0 rgba(255,255,255,.4)}
 .ws-btn:disabled{filter:saturate(.55);opacity:.55;pointer-events:none}
 .ws-tip{margin:11px 0 0;text-align:center;color:#d9b26a;font:500 12px var(--font)}.ws-tip2{color:var(--hint)}
@@ -714,20 +712,20 @@ box-shadow:0 0 0 4px var(--bg),0 4px 12px color-mix(in srgb,var(--i) 45%,transpa
   <!-- Wallet sheets: Deposit and Withdraw, two steps each (UI only — address, memo, balance checks and payouts come from the backend later) -->
   <div class="ws ws-dep" id="wsDep" hidden><div class="ws-dim" data-ws-close></div>
     <div class="ws-sheet" role="dialog" aria-modal="true" aria-labelledby="wsDepT"><i class="ws-grab"></i><button class="ws-back" type="button" data-ws-back aria-label="Back"><svg viewBox="0 0 24 24" class="ws-s" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="ws-x" type="button" data-ws-close aria-label="Close"><svg viewBox="0 0 24 24" class="ws-s" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-      <div class="ws-hero"><span class="ws-big ws-g"><svg viewBox="0 0 24 24" class="ws-s" aria-hidden="true"><path d="M12 4v12M6.5 10.5 12 16l5.5-5.5M5 20h14"/></svg></span><b id="wsDepT">Deposit USDT</b><span class="ws-tn"><svg viewBox="0 0 24 24" class="ws-ton" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#0098ea"/><path d="M8.1 7h7.8c.9 0 1.4 1 .9 1.7l-4.2 7.1c-.3.5-.9.5-1.2 0L7.2 8.7C6.7 8 7.2 7 8.1 7zm3.3 1.5H8.7l2.7 4.9zm1.2 0v4.9l2.7-4.9z" fill="#fff"/></svg>TON network only</span></div>
+      <div class="ws-hero"><span class="ws-big ws-bl"><svg viewBox="0 0 24 24" class="ws-s" aria-hidden="true"><path d="M12 4v12M6.5 10.5 12 16l5.5-5.5M5 20h14"/></svg></span><b id="wsDepT">Deposit USDT</b><span class="ws-tn"><svg viewBox="0 0 24 24" class="ws-ton" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#0098ea"/><path d="M8.1 7h7.8c.9 0 1.4 1 .9 1.7l-4.2 7.1c-.3.5-.9.5-1.2 0L7.2 8.7C6.7 8 7.2 7 8.1 7zm3.3 1.5H8.7l2.7 4.9zm1.2 0v4.9l2.7-4.9z" fill="#fff"/></svg>TON network only</span></div>
       <div class="ws-stp"><span class="on"></span><span></span></div><div class="ws-stl">Step <span data-ws-n>1</span> of 2</div>
       <div class="ws-p1">
         <label class="ws-amt"><span class="ws-av"><span>How much do you want to deposit?</span></span><span class="ws-big-in"><input class="ws-num" id="depAmt" inputmode="decimal" placeholder="0.00" autocomplete="off"><span class="ws-cur"><span class="usdtCoin"><svg viewBox="0 0 24 24" fill="#fff"><rect x="5.6" y="5" width="12.8" height="3" rx=".9"/><rect x="10.5" y="5" width="3" height="14" rx=".9"/><path d="M7.4 13.2 16.6 10.9" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg></span>USDT</span></span></label>
         <div class="ws-line ws-l2"><span>Network <b>TON</b></span><span>Minimum <b>1 USDT</b></span></div>
-        <button class="ws-btn ws-bg" id="depNext" type="button" disabled>Continue<svg viewBox="0 0 24 24" class="ws-s" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <button class="ws-btn ws-bb" id="depNext" type="button" disabled>Continue<svg viewBox="0 0 24 24" class="ws-s" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
         <p class="ws-tip ws-tip2">Next you’ll get the address and memo to send to.</p>
       </div>
       <div class="ws-p2" hidden>
-        <div class="ws-send"><span>Send exactly</span><b><span class="usdtCoin"><svg viewBox="0 0 24 24" fill="#fff"><rect x="5.6" y="5" width="12.8" height="3" rx=".9"/><rect x="10.5" y="5" width="3" height="14" rx=".9"/><path d="M7.4 13.2 16.6 10.9" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg></span><span id="depShow">0.00 USDT</span></b></div>
+        <div class="ws-send ws-sendb"><span>Send exactly</span><b><span class="usdtCoin"><svg viewBox="0 0 24 24" fill="#fff"><rect x="5.6" y="5" width="12.8" height="3" rx=".9"/><rect x="10.5" y="5" width="3" height="14" rx=".9"/><path d="M7.4 13.2 16.6 10.9" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg></span><span id="depShow">0.00 USDT</span></b></div>
         <div class="ws-step"><span class="ws-n">1</span><div class="ws-sb"><div class="ws-lb">To this address</div><div class="ws-ph3" id="depAddr">address shown here</div></div><button class="ws-cpi" type="button" data-copy="depAddr" aria-label="Copy address"><svg viewBox="0 0 24 24" class="ws-s" aria-hidden="true"><rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2.6"/><path d="M15.5 8.5V6.6A2.6 2.6 0 0 0 12.9 4H6.6A2.6 2.6 0 0 0 4 6.6v6.3a2.6 2.6 0 0 0 2.6 2.6h1.9"/></svg></button></div>
         <div class="ws-step"><span class="ws-n">2</span><div class="ws-sb"><div class="ws-lb">With this memo (comment)</div><div class="ws-ph3" id="depMemo">memo shown here</div></div><button class="ws-cpi" type="button" data-copy="depMemo" aria-label="Copy memo"><svg viewBox="0 0 24 24" class="ws-s" aria-hidden="true"><rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2.6"/><path d="M15.5 8.5V6.6A2.6 2.6 0 0 0 12.9 4H6.6A2.6 2.6 0 0 0 4 6.6v6.3a2.6 2.6 0 0 0 2.6 2.6h1.9"/></svg></button></div>
         <div class="ws-warn"><svg viewBox="0 0 24 24" class="ws-s" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><circle cx="12" cy="7.6" r=".6" fill="currentColor"/></svg><p>Send <b>USDT on TON</b> only and always add the <b>memo</b>, or the deposit can’t be credited.</p></div>
-        <button class="ws-btn ws-bg" id="depCheck" type="button">I've Sent - Check</button>
+        <button class="ws-btn ws-bb" id="depCheck" type="button">I've Sent - Check</button>
         <p class="ws-tip">Tap Check after sending — required to confirm your deposit.</p>
       </div>
     </div></div>
