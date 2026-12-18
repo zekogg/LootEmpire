@@ -29,7 +29,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;paddin
 button:focus-visible{outline:2px solid var(--acc2);outline-offset:3px;border-radius:14px}
 svg.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .stagewrap{min-height:100%;display:flex;justify-content:center;align-items:center}
-.phone{position:relative;width:100%;max-width:440px;height:100vh;height:100dvh;overflow:hidden;background:var(--bg);--st:env(safe-area-inset-top,0px);--tb:48px}
+.phone{position:relative;width:100%;max-width:440px;height:100vh;height:var(--app-h,100dvh);overflow:hidden;background:var(--bg);--st:env(safe-area-inset-top,0px);--tb:48px}
 
 /* ---------- fixed top bar ---------- */
 .top{position:absolute;top:0;left:0;right:0;z-index:30;height:calc(var(--st) + var(--tb));padding:var(--st) max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));display:flex;align-items:center;justify-content:space-between;background:var(--bg)}
@@ -268,8 +268,6 @@ svg.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-l
 
 /* ---------- tab bar ---------- */
 .nav{position:absolute;left:max(14px,env(safe-area-inset-left,0px));right:max(14px,env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));height:72px;z-index:20}
-/* on-screen keyboard open (a text field is focused): hide the tab bar so it does not ride up above the keyboard */
-body.kb .nav{visibility:hidden}
 .nav svg.bg{position:absolute;left:0;top:-50px;width:100%;height:122px;overflow:visible;pointer-events:none;filter:drop-shadow(0 16px 26px rgba(0,0,0,.5))}
 .nav svg.bg path{fill:var(--bar);stroke:rgba(0,0,0,.8);stroke-width:1.2}
 .nav svg.bg path.hl{fill:none;stroke:rgba(255,255,255,.06);stroke-width:1}
@@ -573,6 +571,17 @@ box-shadow:0 0 0 4px var(--bg),0 4px 12px color-mix(in srgb,var(--i) 45%,transpa
 .cv-mid{position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:13px;display:grid;place-items:center;background:#273242;color:#fff;box-shadow:0 0 0 5px #17202b}.cv-mid svg{width:20px;height:20px;stroke-width:2.6}
 @media (prefers-reduced-motion:reduce){.ws-sheet,.ws-dim{transition:none}}
 </style>
+<script>
+/* App height: locked to the screen height, so the on-screen keyboard covers the tab bar instead of
+   shrinking the app and pushing the bar up. Only follow a shrink when no text field is focused. */
+(function(){var root=document.documentElement,aw=0,ah=0;
+ function typing(){var el=document.activeElement;return !!el&&(el.tagName==='INPUT'||el.tagName==='TEXTAREA'||el.isContentEditable)}
+ function apply(){var w=window.innerWidth,h=window.innerHeight;if(!w||!h)return;
+  if(w!==aw||h>ah||(h<ah&&!typing())){aw=w;ah=h;root.style.setProperty('--app-h',h+'px')}}
+ apply();window.addEventListener('resize',apply);
+ /* keyboard closed while the field kept focus, then the field is left: take the real height again */
+ document.addEventListener('focusout',function(){setTimeout(apply,120)})})();
+</script>
 </head>
 <body>
 
@@ -1022,12 +1031,6 @@ document.querySelectorAll('.ck-step').forEach(b=>b.addEventListener('click',()=>
  $('#wlPp').addEventListener('click',()=>{const h=$('#wsPp');h.querySelector('.ws-sheet').scrollTop=0;h.hidden=false;h.offsetHeight;h.classList.add('on')});
  document.querySelectorAll('.pp-tx').forEach(a=>a.addEventListener('click',e=>e.preventDefault()));
  $('#wlHs').addEventListener('click',()=>{const h=$('#wsHs');h.querySelector('.ws-sheet').scrollTop=0;h.hidden=false;h.offsetHeight;h.classList.add('on')})}
-/* ---------- keyboard: hide the tab bar while a text field is focused; Android can close the keyboard without blurring, so blur when the viewport grows back ---------- */
-{const isTxt=el=>!!el&&el.matches?.('input:not([type=checkbox]):not([type=radio]):not([type=button]),textarea');
- document.addEventListener('focusin',e=>{if(isTxt(e.target))document.body.classList.add('kb')});
- document.addEventListener('focusout',()=>setTimeout(()=>{if(!isTxt(document.activeElement))document.body.classList.remove('kb')},60));
- const vv=window.visualViewport;if(vv){let full=vv.height;vv.addEventListener('resize',()=>{if(!document.body.classList.contains('kb'))full=Math.max(full,vv.height);
-   else if(vv.height>=full-60)document.activeElement?.blur?.()})}}
 tkRefresh();
 
 /* ---------- Canvas 2D art (planet + moon), drawn at 3x+ for crisp edges ---------- */
