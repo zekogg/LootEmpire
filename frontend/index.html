@@ -268,6 +268,8 @@ svg.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-l
 
 /* ---------- tab bar ---------- */
 .nav{position:absolute;left:max(14px,env(safe-area-inset-left,0px));right:max(14px,env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));height:72px;z-index:20}
+/* on-screen keyboard open (a text field is focused): hide the tab bar so it does not ride up above the keyboard */
+body.kb .nav{visibility:hidden}
 .nav svg.bg{position:absolute;left:0;top:-50px;width:100%;height:122px;overflow:visible;pointer-events:none;filter:drop-shadow(0 16px 26px rgba(0,0,0,.5))}
 .nav svg.bg path{fill:var(--bar);stroke:rgba(0,0,0,.8);stroke-width:1.2}
 .nav svg.bg path.hl{fill:none;stroke:rgba(255,255,255,.06);stroke-width:1}
@@ -1020,6 +1022,12 @@ document.querySelectorAll('.ck-step').forEach(b=>b.addEventListener('click',()=>
  $('#wlPp').addEventListener('click',()=>{const h=$('#wsPp');h.querySelector('.ws-sheet').scrollTop=0;h.hidden=false;h.offsetHeight;h.classList.add('on')});
  document.querySelectorAll('.pp-tx').forEach(a=>a.addEventListener('click',e=>e.preventDefault()));
  $('#wlHs').addEventListener('click',()=>{const h=$('#wsHs');h.querySelector('.ws-sheet').scrollTop=0;h.hidden=false;h.offsetHeight;h.classList.add('on')})}
+/* ---------- keyboard: hide the tab bar while a text field is focused; Android can close the keyboard without blurring, so blur when the viewport grows back ---------- */
+{const isTxt=el=>!!el&&el.matches?.('input:not([type=checkbox]):not([type=radio]):not([type=button]),textarea');
+ document.addEventListener('focusin',e=>{if(isTxt(e.target))document.body.classList.add('kb')});
+ document.addEventListener('focusout',()=>setTimeout(()=>{if(!isTxt(document.activeElement))document.body.classList.remove('kb')},60));
+ const vv=window.visualViewport;if(vv){let full=vv.height;vv.addEventListener('resize',()=>{if(!document.body.classList.contains('kb'))full=Math.max(full,vv.height);
+   else if(vv.height>=full-60)document.activeElement?.blur?.()})}}
 tkRefresh();
 
 /* ---------- Canvas 2D art (planet + moon), drawn at 3x+ for crisp edges ---------- */
