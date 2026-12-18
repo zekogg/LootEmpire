@@ -23,13 +23,15 @@
   color-scheme:dark;
 }
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;background:#05080d;color:var(--text)}
+html,body{margin:0;height:100%;overflow:hidden;background:#05080d;color:var(--text)}
+/* keyboard open while typing: --kb is its height; the page gets that much extra room to scroll the field above it, and sheets sit on top of it */
+.scroll::after{content:"";display:block;height:var(--kb,0px)}
 body{font-family:var(--font);-webkit-font-smoothing:antialiased;letter-spacing:-.011em;-webkit-tap-highlight-color:transparent}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
 button:focus-visible{outline:2px solid var(--acc2);outline-offset:3px;border-radius:14px}
 svg.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .stagewrap{min-height:100%;display:flex;justify-content:center;align-items:center}
-.phone{position:relative;width:100%;max-width:440px;height:100vh;height:var(--app-h,100dvh);overflow:hidden;background:var(--bg);--st:env(safe-area-inset-top,0px);--tb:48px}
+.phone{position:fixed;top:0;left:0;right:0;margin:0 auto;width:100%;max-width:440px;height:100vh;height:var(--app-h,100dvh);overflow:hidden;background:var(--bg);--st:env(safe-area-inset-top,0px);--tb:48px}
 
 /* ---------- fixed top bar ---------- */
 .top{position:absolute;top:0;left:0;right:0;z-index:30;height:calc(var(--st) + var(--tb));padding:var(--st) max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));display:flex;align-items:center;justify-content:space-between;background:var(--bg)}
@@ -456,7 +458,7 @@ box-shadow:0 0 0 4px var(--bg),0 4px 12px color-mix(in srgb,var(--i) 45%,transpa
 .ws{position:absolute;inset:0;z-index:600}
 .ws-dim{position:absolute;inset:0;background:rgba(5,8,12,.62);opacity:0;transition:opacity .25s}
 .ws.on .ws-dim{opacity:1}
-.ws-sheet{position:absolute;left:0;right:0;bottom:0;max-height:calc(100% - 24px);overflow-y:auto;overscroll-behavior:contain;padding:8px 16px calc(16px + env(safe-area-inset-bottom,0px));border-radius:24px 24px 0 0;background:#17202b;border-top:1px solid rgba(255,255,255,.08);box-shadow:0 -12px 40px rgba(0,0,0,.45);color:#fff;transform:translateY(100%);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.ws-sheet{position:absolute;left:0;right:0;bottom:var(--kb,0px);max-height:calc(100% - 24px - var(--kb,0px));overflow-y:auto;overscroll-behavior:contain;padding:8px 16px calc(16px + env(safe-area-inset-bottom,0px));border-radius:24px 24px 0 0;background:#17202b;border-top:1px solid rgba(255,255,255,.08);box-shadow:0 -12px 40px rgba(0,0,0,.45);color:#fff;transform:translateY(100%);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
 .ws.on .ws-sheet{transform:none}
 .ws-sheet svg.ws-s{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .ws-grab{display:block;width:38px;height:4px;border-radius:2px;background:#3a4658;margin:0 auto 4px}
@@ -577,7 +579,11 @@ box-shadow:0 0 0 4px var(--bg),0 4px 12px color-mix(in srgb,var(--i) 45%,transpa
 (function(){var root=document.documentElement,aw=0,ah=0;
  function typing(){var el=document.activeElement;return !!el&&(el.tagName==='INPUT'||el.tagName==='TEXTAREA'||el.isContentEditable)}
  function apply(){var w=window.innerWidth,h=window.innerHeight;if(!w||!h)return;
-  if(w!==aw||h>ah||(h<ah&&!typing())){aw=w;ah=h;root.style.setProperty('--app-h',h+'px')}}
+  if(w!==aw||h>ah||(h<ah&&!typing())){aw=w;ah=h;root.style.setProperty('--app-h',h+'px')}
+  var kb=typing()?Math.max(0,ah-h):0;root.style.setProperty('--kb',kb+'px');
+  /* keep the field just above the keyboard by scrolling its own page or sheet, never the whole app */
+  if(kb>0)requestAnimationFrame(function(){var el=document.activeElement,sc=el&&el.closest&&el.closest('.scroll,.ws-sheet');if(!sc)return;
+   var r=el.getBoundingClientRect(),lim=h-16;if(r.bottom>lim)sc.scrollTop+=r.bottom-lim;window.scrollTo(0,0)})}
  apply();window.addEventListener('resize',apply);
  /* keyboard closed while the field kept focus, then the field is left: take the real height again */
  document.addEventListener('focusout',function(){setTimeout(apply,120)})})();
