@@ -393,6 +393,50 @@ box-shadow:0 0 0 4px var(--bg),0 4px 12px color-mix(in srgb,var(--i) 45%,transpa
 .f3 .fx-more svg{width:17px;height:17px;stroke-width:2.6;color:#5ec4f3}
 .f3 .fx-more:active{transform:translateY(2px);box-shadow:0 1px 0 #111923,inset 0 1px 0 rgba(255,255,255,.08)}
 @media (prefers-reduced-motion:reduce){.f3 .fx-tri,.f3 .fx-mf-b{transition:none}}
+/* ---------- VIP: gold pass, locked daily tasks, daily chest, monthly streak (all classes prefixed vp-) ---------- */
+.vp{display:flex;flex-direction:column;gap:10px;margin-top:-4px}
+.vp svg.vp-s{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.vp svg.vp-f{fill:currentColor}
+.vp .goldCoin{flex:none}
+.vp-pass{position:relative;overflow:hidden;border-radius:20px;padding:13px 15px 12px;color:#3a2400;background:linear-gradient(125deg,#fff0a6 0%,#f7c531 30%,#e8a000 62%,#ffd65c 100%);box-shadow:0 8px 22px rgba(245,180,0,.22),inset 0 1px 0 rgba(255,255,255,.7),inset 0 -2px 0 rgba(140,80,0,.25)}
+.vp-sh{position:absolute;inset:-40% -10%;background:repeating-linear-gradient(115deg,transparent 0 22px,rgba(255,255,255,.16) 22px 24px);opacity:.7}
+.vp-pass>*:not(.vp-sh){position:relative}
+.vp-r{display:flex;justify-content:space-between;align-items:center}
+.vp-lb{display:flex;align-items:center;gap:6px;font:900 12px var(--font);letter-spacing:.18em}.vp-lb svg{width:17px;height:17px}
+.vp-mo{padding:3px 8px;border-radius:8px;background:rgba(90,55,0,.16);font:800 9.5px var(--font);letter-spacing:.14em}
+.vp-pr{display:flex;align-items:baseline;gap:6px;margin-top:4px}.vp-pr b{font:900 36px/1 var(--font);letter-spacing:-.02em}.vp-pr span{font:700 14px var(--font);opacity:.75}
+.vp-pk{display:flex;align-items:center;gap:7px;margin-top:7px;font:700 11.5px var(--font);opacity:.85;white-space:nowrap}.vp-pk i{width:3px;height:3px;border-radius:50%;background:#5a3700}
+.vp-h{display:flex;align-items:center;justify-content:space-between;padding:0 2px;color:#fff;font:800 15px var(--font)}
+.vp-rw{display:flex;align-items:center;gap:4px;color:#ffcf4a;font:800 13px var(--font);white-space:nowrap;font-variant-numeric:tabular-nums}.vp-rw .goldCoin{width:15px;height:15px}.vp-rw .goldCoin svg{width:9px;height:9px}
+.vp-h .vp-rw .goldCoin{width:16px;height:16px}.vp-h .vp-rw .goldCoin svg{width:10px;height:10px}
+.vp-lst{border-radius:18px;background:#1f2935;padding:4px 10px}
+.vp-it{display:flex;align-items:center;gap:10px;padding:7px 0}.vp-it+.vp-it{border-top:1px solid rgba(255,255,255,.06)}
+.vp-ic{flex:none;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;color:var(--c);background:color-mix(in srgb,var(--c) 15%,transparent)}.vp-ic svg{width:17px;height:17px}
+.vp-nm{flex:1;min-width:0;color:#cfd8e3;font:600 13px/1.25 var(--font)}
+.vp-lk{flex:none;width:26px;height:26px;border-radius:9px;display:grid;place-items:center;color:#8794a6;background:#273242}.vp-lk svg{width:15px;height:15px}
+.vp-ch{display:flex;align-items:center;gap:11px;border-radius:18px;padding:9px 13px 9px 9px;background:radial-gradient(90% 140% at 10% 50%,rgba(245,180,0,.18),transparent 60%),#1f2935;border:1px solid rgba(245,180,0,.25)}
+.vp-chest{flex:none}
+.vp-tx{flex:1;min-width:0}.vp-tx b{display:block;font:800 15px var(--font)}.vp-tx span{color:var(--hint);font:600 11.5px var(--font)}
+.vp-up{display:flex;flex-direction:column;align-items:flex-end}.vp-up>span:first-child{color:var(--hint);font:600 10.5px var(--font)}
+.vp-stk{border-radius:18px;background:#1f2935;padding:10px 13px 11px}
+.vp-st{display:flex;align-items:center;gap:6px;font:800 13.5px var(--font)}.vp-st svg{width:16px;height:16px;color:#ff8a3d}
+.vp-trk{position:relative;display:grid;grid-template-columns:repeat(3,1fr);margin-top:10px}
+.vp-trk>i{position:absolute;left:16.6%;right:16.6%;top:5px;height:3px;border-radius:2px;background:#2c3747}
+.vp-m{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px}
+.vp-m::before{content:"";width:13px;height:13px;border-radius:50%;background:#1f2935;border:3px solid #3a4658;box-sizing:border-box}
+.vp-dt{color:var(--hint);font:700 11px var(--font)}
+.vp-btn{height:46px;border-radius:15px;display:flex;align-items:center;justify-content:center;gap:8px;font:800 15.5px var(--font);color:#3a2400;background:linear-gradient(180deg,#ffe07a,#f5b400 55%,#e79a00);box-shadow:0 4px 0 #a86a00,inset 0 1px 0 rgba(255,255,255,.55);transition:transform .1s,box-shadow .1s}
+.vp-btn:active{transform:translateY(3px);box-shadow:0 1px 0 #a86a00,inset 0 1px 0 rgba(255,255,255,.55)}
+.vp-btn svg{width:19px;height:19px}
+/* Check-in tasks: two buttons side by side (Join/Copy + Check), "Available" tag */
+.tk-bs{flex:none;display:flex;gap:6px}.tk-bs .tbtn{padding:0 11px}
+.tk-pan[data-p="checkin"] .tk{gap:10px}
+.tk-pan[data-p="checkin"] .rwl{gap:5px;flex-wrap:wrap;row-gap:5px}
+.tk-pan[data-p="checkin"] .ti{width:42px;height:42px;border-radius:13px}.tk-pan[data-p="checkin"] .ti svg{width:20px;height:20px}
+.tk-pan[data-p="checkin"] .rw{gap:4px;padding:0 7px 0 3px}.tk-pan[data-p="checkin"] .tk-bs .tbtn{padding:0 10px}
+.tbtn.join{background:linear-gradient(180deg,#b392ff,#7a4ff0);box-shadow:0 3px 0 #5230c0,inset 0 1px 0 rgba(255,255,255,.42)}
+.tbtn.join:active{box-shadow:0 1px 0 #5230c0}
+.tk .tbtn:disabled{filter:saturate(.5);opacity:.55;pointer-events:none}
+.tk-av{display:inline-flex;align-items:center;height:22px;padding:0 6px;border-radius:11px;background:rgba(63,208,138,.1);color:#5fd38d;font:700 11px var(--font)}
 </style>
 </head>
 <body>
@@ -471,9 +515,24 @@ box-shadow:0 0 0 4px var(--bg),0 4px 12px color-mix(in srgb,var(--i) 45%,transpa
         </div>
         <div class="tk-pan" data-p="checkin" hidden>
           <div class="tk-h" style="--k:#a3e635"><i></i><b>Check-in</b><span class="dn">0/0 done</span></div>
-          <div class="tk" data-r="25" style="--t1:#a3e635;--t2:#5d9a0c"><span class="ti"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><path d="m9.2 9.6 2 2 3.8-3.8"/></svg></span>
-            <div class="bd"><b>Daily check-in</b><p>Check in every day to keep your streak</p><span class="rw"><span class="goldCoin"><svg viewBox="0 0 24 24" fill="#8a5a00"><path d="M3 8l4.5 3.5L12 5l4.5 6.5L21 8l-2 10H5z"/></svg></span>+25</span></div>
-            <button class="tbtn claim" type="button">Claim</button></div>
+          <div class="tk" data-r="50" style="--t1:#5cb2f9;--t2:#2a7de1"><span class="ti"><svg viewBox="0 0 24 24"><path d="M21 4.5 3.5 11.2l6.3 2.3 8.2-6.2-6.2 7.5.2 4.7 3.1-3.3 4.2 3.1z"/></svg></span>
+            <div class="bd"><b>Join Our News Channel</b><div class="rwl"><span class="rw"><span class="goldCoin"><svg viewBox="0 0 24 24" fill="#8a5a00"><path d="M3 8l4.5 3.5L12 5l4.5 6.5L21 8l-2 10H5z"/></svg></span>+50</span><span class="tk-av">Available</span></div></div>
+            <div class="tk-bs"><button class="tbtn join" type="button">Join</button><button class="tbtn" type="button" disabled>Check</button></div></div>
+          <div class="tk" data-r="50" style="--t1:#b392ff;--t2:#7a4ff0"><span class="ti"><svg viewBox="0 0 24 24"><circle cx="18" cy="5.5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="18.5" r="2.6"/><path d="m8.3 10.8 7.4-4M8.3 13.2l7.4 4"/></svg></span>
+            <div class="bd"><b>Share with Friends</b><div class="rwl"><span class="rw"><span class="goldCoin"><svg viewBox="0 0 24 24" fill="#8a5a00"><path d="M3 8l4.5 3.5L12 5l4.5 6.5L21 8l-2 10H5z"/></svg></span>+50</span><span class="tk-av">Available</span></div></div>
+            <button class="tbtn" type="button">Go</button></div>
+          <div class="tk" data-r="50" style="--t1:#a3e635;--t2:#5d9a0c"><span class="ti"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><path d="m9.2 9.6 2 2 3.8-3.8"/></svg></span>
+            <div class="bd"><b>Check Our Partner Channel</b><div class="rwl"><span class="rw"><span class="goldCoin"><svg viewBox="0 0 24 24" fill="#8a5a00"><path d="M3 8l4.5 3.5L12 5l4.5 6.5L21 8l-2 10H5z"/></svg></span>+50</span><span class="tk-av">Available</span></div></div>
+            <div class="tk-bs"><button class="tbtn join" type="button">Join</button><button class="tbtn" type="button" disabled>Check</button></div></div>
+          <div class="tk" data-r="50" style="--t1:#3ee0d0;--t2:#119c9a"><span class="ti"><svg viewBox="0 0 24 24"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 3.5V17A2.5 2.5 0 0 1 4 14.5z"/><path d="M8.5 9h7M8.5 12.5h4.5"/></svg></span>
+            <div class="bd"><b>Join Our Community Chat</b><div class="rwl"><span class="rw"><span class="goldCoin"><svg viewBox="0 0 24 24" fill="#8a5a00"><path d="M3 8l4.5 3.5L12 5l4.5 6.5L21 8l-2 10H5z"/></svg></span>+50</span><span class="tk-av">Available</span></div></div>
+            <div class="tk-bs"><button class="tbtn join" type="button">Join</button><button class="tbtn" type="button" disabled>Check</button></div></div>
+          <div class="tk" data-r="200" style="--t1:#ff7ab8;--t2:#e0457f"><span class="ti"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.8"/><path d="M15.8 8.5v4.6a2.6 2.6 0 0 0 5.2 0V12a9 9 0 1 0-3.6 7.2"/></svg></span>
+            <div class="bd"><b>Put @LootEmpireBot In Your Name</b><div class="rwl"><span class="rw"><span class="goldCoin"><svg viewBox="0 0 24 24" fill="#8a5a00"><path d="M3 8l4.5 3.5L12 5l4.5 6.5L21 8l-2 10H5z"/></svg></span>+200</span><span class="tk-av">Available</span></div></div>
+            <div class="tk-bs"><button class="tbtn join" type="button">Copy</button><button class="tbtn" type="button">Check</button></div></div>
+          <div class="tk" data-r="200" style="--t1:#3fd08a;--t2:#138a52"><span class="ti"><svg viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.1 1.1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.1-1.1"/></svg></span>
+            <div class="bd"><b>Put Your Invite Link In Bio</b><div class="rwl"><span class="rw"><span class="goldCoin"><svg viewBox="0 0 24 24" fill="#8a5a00"><path d="M3 8l4.5 3.5L12 5l4.5 6.5L21 8l-2 10H5z"/></svg></span>+200</span><span class="tk-av">Available</span></div></div>
+            <div class="tk-bs"><button class="tbtn join" type="button">Copy</button><button class="tbtn" type="button">Check</button></div></div>
         </div>
         <div class="tk-pan" data-p="exclusive" hidden>
           <div class="tk-h" style="--k:#a98bff"><i></i><b>Exclusive</b><span class="dn">0/0 done</span></div>
@@ -512,6 +571,15 @@ box-shadow:0 0 0 4px var(--bg),0 4px 12px color-mix(in srgb,var(--i) 45%,transpa
           <path d="M60 52 66 64 60 76 54 64z" fill="#ff4f8b" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/>
           <path d="M34 54q6-14 18-22" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none" opacity=".55"/>
         </svg>
+      </div>
+      <!-- VIP (UI only, not wired yet): monthly pass, 7 locked daily tasks, daily chest, streak milestones -->
+      <div class="vp">
+        <div class="vp-pass"><i class="vp-sh"></i><div class="vp-r"><span class="vp-lb"><svg viewBox="0 0 24 24" class="vp-f"><path d="M3 8l4.5 3.5L12 5l4.5 6.5L21 8l-2 10H5z"/></svg>VIP PASS</span><span class="vp-mo">MONTHLY</span></div><div class="vp-pr"><b>$3</b><span>/ month</span></div><div class="vp-pk"><span>7 daily tasks</span><i></i><span>Daily chest</span><i></i><span>Streak rewards</span></div></div>
+        <div class="vp-h">Today's VIP tasks<span class="vp-rw"><span class="goldCoin"><svg viewBox="0 0 24 24" fill="#8a5a00"><path d="M3 8l4.5 3.5L12 5l4.5 6.5L21 8l-2 10H5z"/></svg></span>6,000</span></div>
+        <div class="vp-lst" id="vipTasks"><div class="vp-it" style="--c:#5ec4f3"><span class="vp-ic"><svg viewBox="0 0 24 24" class="vp-s"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4M9 15l2 2 4-4"/></svg></span><span class="vp-nm">VIP check-in</span><span class="vp-rw"><span class="goldCoin"><svg viewBox="0 0 24 24" fill="#8a5a00"><path d="M3 8l4.5 3.5L12 5l4.5 6.5L21 8l-2 10H5z"/></svg></span>+250</span><span class="vp-lk"><svg viewBox="0 0 24 24" class="vp-s"><rect x="5" y="10.5" width="14" height="10" rx="2.6"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><path d="M12 14.5v2.2"/></svg></span></div><div class="vp-it" style="--c:#ff7ab8"><span class="vp-ic"><svg viewBox="0 0 24 24" class="vp-s"><rect x="3" y="4.5" width="18" height="13" rx="3"/><path d="M10.2 8.4v5.2l4.4-2.6z" fill="currentColor"/><path d="M8.5 20.5h7"/></svg></span><span class="vp-nm">Watch 5 ads</span><span class="vp-rw"><span class="goldCoin"><svg viewBox="0 0 24 24" fill="#8a5a00"><path d="M3 8l4.5 3.5L12 5l4.5 6.5L21 8l-2 10H5z"/></svg></span>+1,250</span><span class="vp-lk"><svg viewBox="0 0 24 24" class="vp-s"><rect x="5" y="10.5" width="14" height="10" rx="2.6"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><path d="M12 14.5v2.2"/></svg></span></div><div class="vp-it" style="--c:#a98bff"><span class="vp-ic"><svg viewBox="0 0 24 24" class="vp-s"><rect x="2.5" y="7" width="19" height="11" rx="5.5"/><path d="M7 10.5v4M5 12.5h4"/><circle cx="15.5" cy="11.3" r=".9" fill="currentColor"/><circle cx="17.6" cy="13.7" r=".9" fill="currentColor"/></svg></span><span class="vp-nm">Play 3 games</span><span class="vp-rw"><span class="goldCoin"><svg viewBox="0 0 24 24" fill="#8a5a00"><path d="M3 8l4.5 3.5L12 5l4.5 6.5L21 8l-2 10H5z"/></svg></span>+750</span><span class="vp-lk"><svg viewBox="0 0 24 24" class="vp-s"><rect x="5" y="10.5" width="14" height="10" rx="2.6"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><path d="M12 14.5v2.2"/></svg></span></div><div class="vp-it" style="--c:#f5b400"><span class="vp-ic"><svg viewBox="0 0 24 24" class="vp-s"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3"/><path d="M12 3.5v3M12 17.5v3M3.5 12h3M17.5 12h3"/></svg></span><span class="vp-nm">Collect Earn twice</span><span class="vp-rw"><span class="goldCoin"><svg viewBox="0 0 24 24" fill="#8a5a00"><path d="M3 8l4.5 3.5L12 5l4.5 6.5L21 8l-2 10H5z"/></svg></span>+500</span><span class="vp-lk"><svg viewBox="0 0 24 24" class="vp-s"><rect x="5" y="10.5" width="14" height="10" rx="2.6"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><path d="M12 14.5v2.2"/></svg></span></div><div class="vp-it" style="--c:#ff8a3d"><span class="vp-ic"><svg viewBox="0 0 24 24" class="vp-s"><path d="M12 21.5c-4.2 0-6.8-2.8-6.8-6.5 0-3.9 3.1-5.9 3.8-9.8 2.7 1.7 3.6 3.9 3.7 5.9 1-.8 1.7-2.1 1.8-3.5 2.3 1.9 4.3 4.5 4.3 7.5 0 3.6-2.6 6.4-6.8 6.4z"/></svg></span><span class="vp-nm">Claim the daily streak today</span><span class="vp-rw"><span class="goldCoin"><svg viewBox="0 0 24 24" fill="#8a5a00"><path d="M3 8l4.5 3.5L12 5l4.5 6.5L21 8l-2 10H5z"/></svg></span>+1,000</span><span class="vp-lk"><svg viewBox="0 0 24 24" class="vp-s"><rect x="5" y="10.5" width="14" height="10" rx="2.6"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><path d="M12 14.5v2.2"/></svg></span></div><div class="vp-it" style="--c:#ff5fa2"><span class="vp-ic"><svg viewBox="0 0 24 24" class="vp-s"><rect x="3" y="4.5" width="18" height="13" rx="3"/><path d="M8.5 8.6v4.8l3.6-2.4zM12.6 8.6v4.8l3.6-2.4z" fill="currentColor"/><path d="M8.5 20.5h7"/></svg></span><span class="vp-nm">Watch 10 ads</span><span class="vp-rw"><span class="goldCoin"><svg viewBox="0 0 24 24" fill="#8a5a00"><path d="M3 8l4.5 3.5L12 5l4.5 6.5L21 8l-2 10H5z"/></svg></span>+1,750</span><span class="vp-lk"><svg viewBox="0 0 24 24" class="vp-s"><rect x="5" y="10.5" width="14" height="10" rx="2.6"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><path d="M12 14.5v2.2"/></svg></span></div><div class="vp-it" style="--c:#3ddc96"><span class="vp-ic"><svg viewBox="0 0 24 24" class="vp-s"><path d="M4 6.5l1.6 1.6L8.5 5M4 12.5l1.6 1.6 2.9-3.1M4 18.5l1.6 1.6 2.9-3.1M11.5 7h8.5M11.5 13h8.5M11.5 19h8.5"/></svg></span><span class="vp-nm">Finish Check-in tasks</span><span class="vp-rw"><span class="goldCoin"><svg viewBox="0 0 24 24" fill="#8a5a00"><path d="M3 8l4.5 3.5L12 5l4.5 6.5L21 8l-2 10H5z"/></svg></span>+500</span><span class="vp-lk"><svg viewBox="0 0 24 24" class="vp-s"><rect x="5" y="10.5" width="14" height="10" rx="2.6"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><path d="M12 14.5v2.2"/></svg></span></div></div>
+        <div class="vp-ch"><svg class="vp-chest" viewBox="0 0 64 56" width="54" aria-hidden="true"><defs><linearGradient id="vp-cw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9772c"/><stop offset="1" stop-color="#7c3f12"/></linearGradient><linearGradient id="vp-cl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e59a48"/><stop offset="1" stop-color="#a8581d"/></linearGradient><linearGradient id="vp-cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0a8"/><stop offset=".5" stop-color="#f5c21b"/><stop offset="1" stop-color="#c88a00"/></linearGradient></defs><ellipse cx="32" cy="52" rx="24" ry="3.5" fill="rgba(0,0,0,.35)"/><rect x="7" y="24" width="50" height="26" rx="4" fill="url(#vp-cw)"/><path d="M7 25c0-11 7-17 17-17h16c10 0 17 6 17 17z" fill="url(#vp-cl)"/><path d="M12 21c1-6 6-9.5 12-9.5h16" stroke="#ffd59a" stroke-width="2" fill="none" opacity=".5" stroke-linecap="round"/><rect x="7" y="23" width="50" height="5" fill="url(#vp-cg)"/><rect x="28" y="8" width="8" height="42" fill="url(#vp-cg)"/><rect x="26" y="25" width="12" height="12" rx="3" fill="url(#vp-cg)" stroke="#7a4d00" stroke-width="1.4"/><circle cx="32" cy="30" r="1.8" fill="#5a3600"/><path d="M32 31v3" stroke="#5a3600" stroke-width="1.6" stroke-linecap="round"/><path d="M50 6l1.2 3 3 1.2-3 1.2-1.2 3-1.2-3-3-1.2 3-1.2z" fill="#fff3c4"/></svg><div class="vp-tx"><b>Daily chest</b><span>Finish all tasks to open</span></div><div class="vp-up"><span>up to</span><span class="vp-rw"><span class="goldCoin"><svg viewBox="0 0 24 24" fill="#8a5a00"><path d="M3 8l4.5 3.5L12 5l4.5 6.5L21 8l-2 10H5z"/></svg></span>10,000</span></div></div>
+        <div class="vp-stk"><div class="vp-st"><svg viewBox="0 0 24 24" class="vp-f"><path d="M12 21.5c-4.2 0-6.8-2.8-6.8-6.5 0-3.9 3.1-5.9 3.8-9.8 2.7 1.7 3.6 3.9 3.7 5.9 1-.8 1.7-2.1 1.8-3.5 2.3 1.9 4.3 4.5 4.3 7.5 0 3.6-2.6 6.4-6.8 6.4z"/></svg>Monthly streak</div><div class="vp-trk"><i></i><div class="vp-m"><span class="vp-dt">Day 7</span><span class="vp-rw"><span class="goldCoin"><svg viewBox="0 0 24 24" fill="#8a5a00"><path d="M3 8l4.5 3.5L12 5l4.5 6.5L21 8l-2 10H5z"/></svg></span>8,000</span></div><div class="vp-m"><span class="vp-dt">Day 14</span><span class="vp-rw"><span class="goldCoin"><svg viewBox="0 0 24 24" fill="#8a5a00"><path d="M3 8l4.5 3.5L12 5l4.5 6.5L21 8l-2 10H5z"/></svg></span>12,000</span></div><div class="vp-m"><span class="vp-dt">Day 30</span><span class="vp-rw"><span class="goldCoin"><svg viewBox="0 0 24 24" fill="#8a5a00"><path d="M3 8l4.5 3.5L12 5l4.5 6.5L21 8l-2 10H5z"/></svg></span>35,000</span></div></div></div>
+        <button class="vp-btn" id="vipBuy" type="button"><svg viewBox="0 0 24 24" class="vp-f"><path d="M3 8l4.5 3.5L12 5l4.5 6.5L21 8l-2 10H5z"/></svg>Unlock VIP · $3 / month</button>
       </div>
     </section>
     <section class="view" data-v="wallet">
@@ -604,9 +672,9 @@ const Mascot={players:{},hold:false,
   resume(){this.hold=false;orb.classList.remove('paused');this.set(orb.dataset.s)}};
 window.Mascot=Mascot;
 
-/* ---------- mining: 50 Gold per 5 min cycle, 5 cycles × 5 min, each cycle started by the user ----------
+/* ---------- mining: 50 Gold per 10 min cycle, 5 cycles × 10 min, each cycle started by the user ----------
   button modes: start → mining (disabled, "Collect in MM:SS") → collect ("Collect Rewards") → start … → done */
-const GOLD_PER_CYCLE=50,CYCLES=5,LEN=300,GOLD_RATE=GOLD_PER_CYCLE/LEN;
+const GOLD_PER_CYCLE=50,CYCLES=5,LEN=600,GOLD_RATE=GOLD_PER_CYCLE/LEN;
 const st={done:0,running:false,left:LEN,uncGold:0,goldBal:0,usdtBal:0};
 const fmtT=s=>(s>=3600?[s/3600|0,(s/60|0)%60,s%60]:[s/60|0,s%60]).map(v=>String(v).padStart(2,'0')).join(':');
 const fmtGold=v=>Math.floor(v).toLocaleString('en-US');
