@@ -236,6 +236,11 @@ svg.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-l
 .rwl{display:flex;align-items:center;gap:8px;margin-top:7px}.rwl .rw{margin:0}
 /* icon with its reward right below it (Daily tasks) */
 .tk-col{flex:none;display:flex;flex-direction:column;align-items:center;gap:6px}.tk-col .rw{margin:0}
+/* Adsgram / GigaPub: icon at the top, small reward at the bottom in line with "Next ad" */
+.tk-ad{align-items:stretch}.tk-ad .bd{align-self:center}.tk-ad>.tbtn{align-self:center}
+.tk-ad .tk-col{justify-content:space-between}.tk-ad .tk-col .rw{margin-bottom:-3px}
+.tk-col .rw{height:20px;gap:3px;padding:0 7px 0 2px;border-radius:10px;font-size:11px}.tk-col .rw .goldCoin{width:15px;height:15px}.tk-col .rw .goldCoin svg{width:9px;height:9px}
+.tk-watch svg{width:16px;height:16px}
 .tk-next{display:block;margin-top:5px;font-style:normal;color:#ffcf4a;font:700 11.5px var(--font);white-space:nowrap}
 .rwl em{font-style:normal;color:#ffcf4a;font:700 11.5px var(--font);white-space:nowrap}
 .tbtn{flex:none;display:flex;align-items:center;gap:6px;height:36px;padding:0 15px;border-radius:12px;color:#fff;font:700 13.5px var(--font);font-variant-numeric:tabular-nums;
@@ -512,12 +517,12 @@ box-shadow:0 0 0 4px var(--bg),0 4px 12px color-mix(in srgb,var(--i) 45%,transpa
             <button class="tbtn" type="button">Start</button></div>
           </div>
           <div style="height:10px"></div>
-          <div class="tk" data-r="200" style="--t1:#4f9cff;--t2:#1f5fd6"><span class="tk-col"><span class="ti"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9.5 4.5 2.5-4.5 2.5z"/></svg></span><span class="rw"><span class="goldCoin"><svg viewBox="0 0 24 24" fill="#8a5a00"><path d="M3 8l4.5 3.5L12 5l4.5 6.5L21 8l-2 10H5z"/></svg></span>+200</span></span>
-            <div class="bd"><b>Adsgram</b><p>Watch Adsgram ads and earn Gold</p><div class="prg"><span class="bar"></span>0/15 ads</div><em class="tk-next">Next ad +20</em></div>
-            <button class="tbtn" type="button"><svg viewBox="0 0 24 24"><path d="M7 4.8v14.4a1 1 0 0 0 1.5.86l12-7.2a1 1 0 0 0 0-1.72l-12-7.2A1 1 0 0 0 7 4.8z"/></svg>0/15</button></div>
-          <div class="tk" data-r="200" style="--t1:#3fd08a;--t2:#138a52"><span class="tk-col"><span class="ti"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12.5" rx="2.5"/><path d="m8 2.5 4 3.5 4-3.5M10.5 10.2l3.5 2-3.5 2z"/></svg></span><span class="rw"><span class="goldCoin"><svg viewBox="0 0 24 24" fill="#8a5a00"><path d="M3 8l4.5 3.5L12 5l4.5 6.5L21 8l-2 10H5z"/></svg></span>+200</span></span>
+          <div class="tk tk-ad" data-r="200" style="--t1:#4f9cff;--t2:#1f5fd6"><span class="tk-col"><span class="ti"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9.5 4.5 2.5-4.5 2.5z"/></svg></span><span class="rw"><span class="goldCoin"><svg viewBox="0 0 24 24" fill="#8a5a00"><path d="M3 8l4.5 3.5L12 5l4.5 6.5L21 8l-2 10H5z"/></svg></span>+200</span></span>
+            <div class="bd"><b>Adsgram</b><p>Watch Adsgram ads and earn Gold</p><div class="prg"><span class="bar"></span>0/10 ads</div><em class="tk-next">Next ad +20</em></div>
+            <button class="tbtn tk-watch" type="button"><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M4.5 3.5h15A2.5 2.5 0 0 1 22 6v9.5a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 15.5V6a2.5 2.5 0 0 1 2.5-2.5zM10 7.6v6.3l5.2-3.15z"/><rect x="7.5" y="19.6" width="9" height="2.2" rx="1.1"/></svg>Watch</button></div>
+          <div class="tk tk-ad" data-r="200" style="--t1:#3fd08a;--t2:#138a52"><span class="tk-col"><span class="ti"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12.5" rx="2.5"/><path d="m8 2.5 4 3.5 4-3.5M10.5 10.2l3.5 2-3.5 2z"/></svg></span><span class="rw"><span class="goldCoin"><svg viewBox="0 0 24 24" fill="#8a5a00"><path d="M3 8l4.5 3.5L12 5l4.5 6.5L21 8l-2 10H5z"/></svg></span>+200</span></span>
             <div class="bd"><b>GigaPub</b><p>Watch GigaPub ads and earn Gold</p><div class="prg"><span class="bar"></span>0/10 ads</div><em class="tk-next">Next ad +20</em></div>
-            <button class="tbtn" type="button"><svg viewBox="0 0 24 24"><path d="M7 4.8v14.4a1 1 0 0 0 1.5.86l12-7.2a1 1 0 0 0 0-1.72l-12-7.2A1 1 0 0 0 7 4.8z"/></svg>0/10</button></div>
+            <button class="tbtn tk-watch" type="button"><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M4.5 3.5h15A2.5 2.5 0 0 1 22 6v9.5a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 15.5V6a2.5 2.5 0 0 1 2.5-2.5zM10 7.6v6.3l5.2-3.15z"/><rect x="7.5" y="19.6" width="9" height="2.2" rx="1.1"/></svg>Watch</button></div>
         </div>
         <div class="tk-pan" data-p="checkin" hidden>
           <div class="tk-h" style="--k:#a3e635"><i></i><b>Check-in</b><span class="dn">0/0 done</span></div>
